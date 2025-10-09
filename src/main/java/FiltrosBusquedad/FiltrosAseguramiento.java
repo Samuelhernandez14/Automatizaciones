@@ -1,0 +1,304 @@
+package FiltrosBusquedad;
+
+import com.microsoft.playwright.Page;
+import Utils.genericos.FiltrosUtils;
+import Locators.aseguramiento;
+
+import java.util.Arrays;
+import java.util.List;
+
+import static Utils.execQuery.executeSingleStringQuery;
+
+public class FiltrosAseguramiento {
+
+    private final aseguramiento.AfiliadosLocatorsFiltros locatorsAfiliadosFiltros;
+    private final aseguramiento.PortabilidadLocatorsFiltros locatorsPortabilidadFiltros;
+    private final FiltrosUtils filtrosUtils;
+
+    // The constructor initializes the Page, Locators, and the utility class.
+    public FiltrosAseguramiento(Page page) {
+        this.locatorsAfiliadosFiltros = new aseguramiento.AfiliadosLocatorsFiltros(page);
+        this.locatorsPortabilidadFiltros =new aseguramiento.PortabilidadLocatorsFiltros(page);
+        this.filtrosUtils = new FiltrosUtils(page);
+    }
+
+    public void Afiliados() {
+        // -- FILTRO ESTADO AFILIACION --
+        List<String> estadosAfiliacion = Arrays.asList(
+                "Activo", "Inactivo", "Suspendido", "Retirado", "Fallecido",
+                "Traslado anulado", "Duplicado", "Retiro por resolución del municipio",
+                "Pendiente de Soporte", "Activo por Emergencia",
+                "Protección Laboral", "--"
+        );
+        filtrosUtils.applyAndValidateDropdownFilter(
+                estadosAfiliacion,
+                locatorsAfiliadosFiltros.ESTADO_AFILIACION_DROPDOWN,
+                "//*[@id=\"frmAfiliados:tablaRegistros_data\"]/tr[REPLACE_INDEX]/td[2]/span[2]",
+                "estado"
+        );
+
+        // -- FILTROS REGIMEN AFILIACION --
+        List<String> regimenAfiliacion = Arrays.asList("SUBSIDIADO", "CONTRIBUTIVO", "--");
+        filtrosUtils.applyAndValidateDropdownFilter(
+                regimenAfiliacion,
+                locatorsAfiliadosFiltros.REGIMEN_AFILIACION_DROPDOWN,
+                "//*[@id=\"frmAfiliados:tablaRegistros_data\"]/tr[REPLACE_INDEX]/td[3]/span[2]",
+                "régimen"
+        );
+
+        // Filtro de ID Afiliado
+        filtrosUtils.applyAndValidateUniqueTextFieldFilter(
+                locatorsAfiliadosFiltros.ID_AFILIADO_HEADER,
+                locatorsAfiliadosFiltros.CAMPO_ID_AFILIADO,
+                executeSingleStringQuery("SELECT id FROM gs_afiliados ga ORDER BY RAND() LIMIT 1;"),
+                "//*[@id=\"frmAfiliados:tablaRegistros_data\"]/tr[1]/td[4]/span[2]",
+                "ID de Afiliado",
+                locatorsAfiliadosFiltros.TABLE_ROWS
+        );
+
+        // Filtro de Contrato
+        filtrosUtils.applyAndValidateUniqueTextFieldFilter(
+                locatorsAfiliadosFiltros.CONTRATO_HEADER,
+                locatorsAfiliadosFiltros.CAMPO_CONTRATO,
+                executeSingleStringQuery("SELECT id_afiliado  FROM aseg_afiliados aa WHERE id_afiliado IS NOT NULL ORDER BY RAND() LIMIT 1;"),
+                "//*[@id=\"frmAfiliados:tablaRegistros_data\"]/tr[1]/td[5]/span[2]",
+                "Contrato",
+                locatorsAfiliadosFiltros.TABLE_ROWS
+        );
+
+        // Filtro de BDUA
+        filtrosUtils.applyAndValidateMultipleTextFieldFilter(
+                locatorsAfiliadosFiltros.BDUA_HEADER,
+                locatorsAfiliadosFiltros.CAMPO_BDUA,
+                executeSingleStringQuery("SELECT serial_bdua  FROM aseg_afiliados aa WHERE serial_bdua IS NOT NULL ORDER BY RAND() LIMIT 1;"),
+                "//*[@id=\"frmAfiliados:tablaRegistros_data\"]/tr[1]/td[6]/span[2]",
+                "BDUA"
+        );
+
+        // Filtro de TIPO DOCUMENTO
+        List<String> tipoDocumento = Arrays.asList(
+                "Adulto sin Identificacion", "Cedula Ciudadania", "Carné Diplomático",
+                "Cédula Extranjería", "Certificado de nacido vivo", "Menor sin Identificación",
+                "Pasaporte", "Permiso Especial Permanencia", "Permiso por Protección Temporal",
+                "Registro Civil", "Salvoconducto", "Tarjeta Identidad", "--"
+        );
+        filtrosUtils.applyAndValidateDropdownFilter(
+                tipoDocumento,
+                locatorsAfiliadosFiltros.TIPO_DOCUMENTO_DROPDOWN,
+                "//*[@id=\"frmAfiliados:tablaRegistros_data\"]/tr[1]/td[7]/span[2]",
+                "Tipo Documento"
+        );
+
+        // Filtro de Documento
+        filtrosUtils.applyAndValidateUniqueTextFieldFilter(
+                locatorsAfiliadosFiltros.DOCUMENTO_HEADER,
+                locatorsAfiliadosFiltros.CAMPO_DOCUMENTO,
+                executeSingleStringQuery("SELECT numero_documento FROM aseg_afiliados aa WHERE numero_documento IS NOT NULL ORDER BY RAND() LIMIT 1;"),
+                "//*[@id=\"frmAfiliados:tablaRegistros_data\"]/tr[1]/td[8]/span[2]",
+                "Numero Documento",
+                locatorsAfiliadosFiltros.TABLE_ROWS
+        );
+
+        // Filtro de Primer Nombre
+        filtrosUtils.applyAndValidateMultipleTextFieldFilter(
+                locatorsAfiliadosFiltros.PRIMER_NOMBRE_HEADER,
+                locatorsAfiliadosFiltros.CAMPO_PRIMER_NOMBRE,
+                executeSingleStringQuery("SELECT primer_nombre FROM aseg_afiliados aa WHERE primer_nombre IS NOT NULL ORDER BY RAND() LIMIT 1;"),
+                "//*[@id=\"frmAfiliados:tablaRegistros_data\"]/tr[1]/td[9]/span[2]",
+                "Primer Nombre"
+        );
+
+        // Filtro de Segundo Nombre
+        filtrosUtils.applyAndValidateMultipleTextFieldFilter(
+                locatorsAfiliadosFiltros.SEGUNDO_NOMBRE_HEADER,
+                locatorsAfiliadosFiltros.CAMPO_SEGUNDO_NOMBRE,
+                executeSingleStringQuery("SELECT segundo_nombre FROM aseg_afiliados aa WHERE segundo_nombre IS NOT NULL  ORDER BY RAND() LIMIT 1;"),
+                "//*[@id=\"frmAfiliados:tablaRegistros_data\"]/tr[1]/td[10]/span[2]",
+                "Segundo Nombre"
+        );
+
+        // Filtro de Primer Apellido
+        filtrosUtils.applyAndValidateMultipleTextFieldFilter(
+                locatorsAfiliadosFiltros.PRIMER_APELLIDO_HEADER,
+                locatorsAfiliadosFiltros.CAMPO_PRIMER_APELLIDO,
+                executeSingleStringQuery("SELECT primer_apellido FROM aseg_afiliados aa WHERE primer_apellido IS NOT NULL ORDER BY RAND() LIMIT 1;"),
+                "//*[@id=\"frmAfiliados:tablaRegistros_data\"]/tr[1]/td[11]/span[2]",
+                "Primer Apellido"
+        );
+
+        // Filtro de Segundo Apellido
+        filtrosUtils.applyAndValidateMultipleTextFieldFilter(
+                locatorsAfiliadosFiltros.SEGUNDO_APELLIDO_HEADER,
+                locatorsAfiliadosFiltros.CAMPO_SEGUNDO_APELLIDO,
+                executeSingleStringQuery("SELECT segundo_apellido FROM aseg_afiliados aa WHERE segundo_apellido IS NOT NULL ORDER BY RAND() LIMIT 1;"),
+                "//*[@id=\"frmAfiliados:tablaRegistros_data\"]/tr[1]/td[12]/span[2]",
+                "Segundo Apellido"
+        );
+
+        // Filtro de Genero
+        List<String> genero = Arrays.asList(
+                "Femenino", "Masculino", "Sin Identificar", "--"
+        );
+        filtrosUtils.applyAndValidateDropdownFilter(
+                genero,
+                locatorsAfiliadosFiltros.GENERO_DROPDOWN,
+                "//*[@id=\"frmAfiliados:tablaRegistros_data\"]/tr[1]/td[13]/span[2]",
+                "Genero"
+        );
+
+        //Filtro de Municipio de Afiliación
+        filtrosUtils.applyAndValidateJustTextField(
+                locatorsAfiliadosFiltros.CAMPO_MUNICIPIO_AFILIACION,
+                executeSingleStringQuery("SELECT barrio FROM aseg_afiliados aa WHERE barrio IS NOT NULL ORDER BY RAND() LIMIT 1;"),
+                "//*[@id=\"frmAfiliados:tablaRegistros_data\"]/tr[1]/td[15]/span[2]",
+                "Municipio de Afiliacion"
+        );
+
+        // Filtro de Nivel Sisbén
+        List<String> sisben = Arrays.asList(
+                "Nivel 1", "Nivel 2", "Nivel 3", "Categoria A", "Categoria B", "Categoria C",
+                "C-Solidaria", "No Aplica", "Categoria O", "--"
+        );
+        filtrosUtils.applyAndValidateDropdownFilter(
+                sisben,
+                locatorsAfiliadosFiltros.NIVEL_SISBEN_DROPDOWN,
+                "//*[@id=\"frmAfiliados:tablaRegistros_data\"]/tr[1]/td[16]/span[2]",
+                "Nivel Sisben"
+        );
+
+        // Filtro de Modelo Contrato
+        List<String> modeloContrato = Arrays.asList(
+                "CAPITA", "EVENTO", "--"
+        );
+        filtrosUtils.applyAndValidateDropdownFilter(
+                modeloContrato,
+                locatorsAfiliadosFiltros.MODELO_CONTRATO_DROPDOWN,
+                "//*[@id=\"frmAfiliados:tablaRegistros_data\"]/tr[1]/td[20]/span[2]",
+                "Modelo Contrato"
+        );
+
+        // Filtro de IPS Capacitacion
+        filtrosUtils.applyAndValidateJustTextField(
+                locatorsAfiliadosFiltros.CAMPO_IPS_CAPITACION,
+                executeSingleStringQuery("SELECT razon_social FROM cnt_prestadores WHERE mae_tipo_documento_codigo = 'NI' AND prefijo = 'NA' ORDER BY RAND() LIMIT 1;"),
+                "//*[@id=\"frmAfiliados:tablaRegistros_data\"]/tr[1]/td[21]/span[2]",
+                "IPS Capacitacion"
+        );
+    }
+
+    public void Portabilidad() {
+
+        // Radicado
+        filtrosUtils.applyAndValidateMultipleTextFieldFilter(
+                locatorsPortabilidadFiltros.RADICADO_HEADER,
+                locatorsPortabilidadFiltros.RADICADO_TEXTBOX,
+                executeSingleStringQuery("SELECT id FROM aseg_portabilidades ap WHERE id IS NOT NULL ORDER BY RAND() LIMIT 1;"),
+                "//*[@id=\"frmPortabilidad:tablaRegistros_data\"]/tr[1]/td[2]/span[2]",
+                "Radicado"
+        );
+
+        // Estado Portabilidad
+        List<String> estadosPortabilidad = Arrays.asList(
+                "EN TRAMITE", "APROBADA", "RECHAZADA", "CANCELADA POR USUARIO",
+                "FINALIZADA", "PRORROGA", "--"
+        );
+        filtrosUtils.applyAndValidateDropdownFilter(
+                estadosPortabilidad,
+                locatorsPortabilidadFiltros.ESTADO_PORTABILIDAD_COMBOBOX,
+                "//*[@id=\"frmPortabilidad:tablaRegistros_data\"]/tr[1]/td[3]/span[2]",
+                "Estado portabilidad"
+        );
+
+        // Tipo Documento
+        List<String> tipoDocumento = Arrays.asList(
+                "Adulto sin Identificacion", "Cedula Ciudadania", "Carné Diplomático",
+                "Cédula Extranjería", "Certificado de nacido vivo", "Menor sin Identificación",
+                "Pasaporte", "Permiso Especial Permanencia", "Permiso por Protección Temporal",
+                "Registro Civil", "Salvoconducto", "Tarjeta Identidad", "--"
+        );
+        filtrosUtils.applyAndValidateDropdownFilter(
+                tipoDocumento,
+                locatorsPortabilidadFiltros.TIPO_DOCUMENTO_COMBOBOX,
+                "//*[@id=\"frmPortabilidad:tablaRegistros_data\"]/tr[1]/td[4]/span[2]",
+                "Tipo documento"
+        );
+
+        //Documento
+        filtrosUtils.applyAndValidateMultipleTextFieldFilter(
+                locatorsPortabilidadFiltros.DOCUMENTO_HEADER,
+                locatorsPortabilidadFiltros.DOCUMENTO_TEXTBOX,
+                executeSingleStringQuery("SELECT numero_documento FROM aseg_afiliados aa WHERE numero_documento IS NOT NULL ORDER BY RAND() LIMIT 1;"),
+                "//*[@id=\"frmPortabilidad:tablaRegistros_data\"]/tr[1]/td[5]/span[2]",
+                "Documento"
+        );
+
+        //Nombres
+        filtrosUtils.applyAndValidateMultipleTextFieldFilter(
+                locatorsPortabilidadFiltros.NOMBRES_HEADER,
+                locatorsPortabilidadFiltros.NOMBRES_TEXTBOX,
+                executeSingleStringQuery("SELECT CONCAT(primer_nombre, \" \", segundo_nombre)  FROM aseg_afiliados aa ORDER BY RAND() LIMIT 1;"),
+                "//*[@id=\"frmPortabilidad:tablaRegistros_data\"]/tr[1]/td[6]/span[2]",
+                "Nombres"
+        );
+
+        // Apellidos
+        filtrosUtils.applyAndValidateMultipleTextFieldFilter(
+                locatorsPortabilidadFiltros.APELLIDOS_HEADER,
+                locatorsPortabilidadFiltros.APELLIDOS_TEXTBOX,
+                executeSingleStringQuery("SELECT CONCAT(primer_apellido, \" \", segundo_apellido)  FROM aseg_afiliados aa ORDER BY RAND() LIMIT 1;"),
+                "//*[@id=\"frmPortabilidad:tablaRegistros_data\"]/tr[1]/td[7]/span[2]",
+                "Apellidos"
+        );
+
+        // Genero
+        List<String> genero = Arrays.asList(
+                "Femenino", "Masculino", "Sin Identificar", "--"
+        );
+        filtrosUtils.applyAndValidateDropdownFilter(
+                genero,
+                locatorsAfiliadosFiltros.GENERO_DROPDOWN,
+                "//*[@id=\"frmPortabilidad:tablaRegistros_data\"]/tr[1]/td[8]/span[2]",
+                "Genero"
+        );
+
+        // Municipio Portabilidad
+        filtrosUtils.applyAndValidateMultipleTextFieldFilter(
+                locatorsPortabilidadFiltros.MUNICIPIO_PORTABILIDAD_HEADER,
+                locatorsPortabilidadFiltros.MUNICIPIO_PORTABILIDAD_TEXTBOX,
+                executeSingleStringQuery("SELECT nombre FROM gn_ubicaciones gu WHERE tipo = 3 ORDER BY RAND() LIMIT 1;"),
+                "//*[@id=\"frmPortabilidad:tablaRegistros_data\"]/tr[1]/td[9]/span[2]",
+                "Municipio Portabilidad"
+        );
+
+        // IPS Portabilidad
+        filtrosUtils.applyAndValidateMultipleTextFieldFilter(
+                locatorsPortabilidadFiltros.IPS_PORTABILIDAD_HEADER,
+                locatorsPortabilidadFiltros.IPS_PORTABILIDAD_TEXTBOX,
+                executeSingleStringQuery("SELECT razon_social FROM cnt_prestadores WHERE mae_tipo_documento_codigo = 'NI' AND prefijo = 'NA' ORDER BY RAND() LIMIT 1;"),
+                "//*[@id=\"frmPortabilidad:tablaRegistros_data\"]/tr[1]/td[10]/span[2]",
+                "IPS Portabilidad"
+        );
+
+        // Tipo Portabilidad
+        List<String> tipoPortabilidad = Arrays.asList(
+                "Ocasional", "Temporal", "Permanente", "--"
+        );
+        filtrosUtils.applyAndValidateDropdownFilter(
+                tipoPortabilidad,
+                locatorsPortabilidadFiltros.TIPO_PORTABILIDAD_COMBOBOX,
+                "//*[@id=\"frmPortabilidad:tablaRegistros_data\"]/tr[1]/td[14]/span[2]",
+                "Tipo portabilidad"
+        );
+
+        // Origen Solicitud
+        List<String> origenSolicitud = Arrays.asList(
+                "CORREO ELECTRONICO", "TELEFONO", "PAGINA WEB", "SOLICITUD PERSONAL", "--"
+        );
+        filtrosUtils.applyAndValidateDropdownFilter(
+                origenSolicitud,
+                locatorsPortabilidadFiltros.ORIGEN_SOLICITUD_COMBOBOX,
+                "//*[@id=\"frmPortabilidad:tablaRegistros_data\"]/tr[1]/td[15]/span[2]",
+                "Origen portabilidad"
+        );
+    }
+}
