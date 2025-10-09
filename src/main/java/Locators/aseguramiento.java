@@ -1,0 +1,423 @@
+package Locators;
+
+import com.microsoft.playwright.Locator;
+import com.microsoft.playwright.Page;
+import com.microsoft.playwright.options.AriaRole;
+
+public class aseguramiento {
+    public static class AfiliadosLocatorsFiltros {
+
+        // --- Localizadores ---
+        public final Locator ESTADO_AFILIACION_DROPDOWN;
+        public final Locator REGIMEN_AFILIACION_DROPDOWN;
+        public final Locator TIPO_DOCUMENTO_DROPDOWN;
+        public final Locator GENERO_DROPDOWN;
+        public final Locator NIVEL_SISBEN_DROPDOWN;
+        public final Locator RANGO_COTIZACION_DROPDOWN;
+        public final Locator RANGO_COTIZACION_SPAN;
+        public final Locator MODELO_CONTRATO_DROPDOWN;
+        public final Locator CAMPO_ID_AFILIADO;
+        public final Locator CAMPO_CONTRATO;
+        public final Locator CAMPO_BDUA;
+        public final Locator CAMPO_DOCUMENTO;
+        public final Locator CAMPO_PRIMER_NOMBRE;
+        public final Locator CAMPO_SEGUNDO_NOMBRE;
+        public final Locator CAMPO_PRIMER_APELLIDO;
+        public final Locator CAMPO_SEGUNDO_APELLIDO;
+        public final Locator CAMPO_MUNICIPIO_AFILIACION;
+        public final Locator CAMPO_IPS_CAPITACION;
+        public final Locator ID_AFILIADO_HEADER;
+        public final Locator CONTRATO_HEADER;
+        public final Locator BDUA_HEADER;
+        public final Locator DOCUMENTO_HEADER;
+        public final Locator PRIMER_NOMBRE_HEADER;
+        public final Locator SEGUNDO_NOMBRE_HEADER;
+        public final Locator PRIMER_APELLIDO_HEADER;
+        public final Locator SEGUNDO_APELLIDO_HEADER;
+        public final Locator FECHA_NACIMIENTO_HEADER;
+        public final Locator FECHA_AFILIACION_HEADER;
+        public final Locator FECHA_RETIRO_HEADER;
+        public final Locator TABLE_ROWS;
+
+        // Constructor para inicializar la página y los localizadores
+        public AfiliadosLocatorsFiltros(Page page) {
+
+            // --- Inicialización de los localizadores dentro del constructor ---
+            this.ESTADO_AFILIACION_DROPDOWN = page.locator("[id=\"frmAfiliados:tablaRegistros:j_idt54\"] span").nth(1);
+            this.REGIMEN_AFILIACION_DROPDOWN = page.getByLabel("Régimen Afiliación").locator("div").nth(3);
+            this.TIPO_DOCUMENTO_DROPDOWN = page.locator("[id=\"frmAfiliados:tablaRegistros:j_idt73\"] span").nth(1);
+            this.GENERO_DROPDOWN = page.getByLabel("Género").locator("div").nth(3);
+            this.NIVEL_SISBEN_DROPDOWN = page.getByLabel("Nivel Sisbén").locator("div").nth(3);
+            this.RANGO_COTIZACION_DROPDOWN = page.getByLabel("Rango Cotización").locator("div").nth(3);
+            this.RANGO_COTIZACION_SPAN = page.getByLabel("Rango Cotización").locator("span").nth(2);
+            this.MODELO_CONTRATO_DROPDOWN = page.getByLabel("Modelo Contrato").locator("div").nth(3);
+            this.CAMPO_ID_AFILIADO = page.locator("[id=\"frmAfiliados:tablaRegistros:j_idt64\"]");
+            this.CAMPO_CONTRATO = page.locator("[id=\"frmAfiliados:tablaRegistros:j_idt67\"]");
+            this.CAMPO_BDUA = page.locator("[id=\"frmAfiliados:tablaRegistros:j_idt70\"]");
+            this.CAMPO_DOCUMENTO = page.locator("[id=\"frmAfiliados:tablaRegistros:j_idt78\"]");
+            this.CAMPO_PRIMER_NOMBRE = page.locator("[id=\"frmAfiliados:tablaRegistros:j_idt81\"]");
+            this.CAMPO_SEGUNDO_NOMBRE = page.locator("[id=\"frmAfiliados:tablaRegistros:j_idt84\"]");
+            this.CAMPO_PRIMER_APELLIDO = page.locator("[id=\"frmAfiliados:tablaRegistros:j_idt87\"]");
+            this.CAMPO_SEGUNDO_APELLIDO = page.locator("[id=\"frmAfiliados:tablaRegistros:j_idt90\"]");
+            this.CAMPO_MUNICIPIO_AFILIACION = page.locator("[id=\"frmAfiliados:tablaRegistros:j_idt100\"]");
+            this.CAMPO_IPS_CAPITACION = page.locator("[id=\"frmAfiliados:tablaRegistros:j_idt122\"]");
+            this.ID_AFILIADO_HEADER = page.getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName("Id Afiliado: activate to sort"));
+            this.CONTRATO_HEADER = page.getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName("Contrato: activate to sort"));
+            this.BDUA_HEADER = page.getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName("BDUA: activate to sort column"));
+            this.DOCUMENTO_HEADER = page.getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName("Documento: activate to sort"));
+            this.PRIMER_NOMBRE_HEADER = page.getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName("Primer Nombre: activate to"));
+            this.SEGUNDO_NOMBRE_HEADER = page.getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName("Segundo Nombre: activate to"));
+            this.PRIMER_APELLIDO_HEADER = page.getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName("Primer Apellido: activate to"));
+            this.SEGUNDO_APELLIDO_HEADER = page.getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName("Segundo Apellido: activate to"));
+            this.FECHA_NACIMIENTO_HEADER = page.getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName("Fecha de Nacimiento: activate"));
+            this.FECHA_AFILIACION_HEADER = page.getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName("Fecha de Afiliación EPS:"));
+            this.FECHA_RETIRO_HEADER = page.getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName("Fecha de Retiro: activate to"));
+            this.TABLE_ROWS = page.locator("#frmAfiliados\\:tablaRegistros_data tr");
+        }
+    }
+
+    public static class AfiliadosLocatorsCrear {
+
+        // --- Localizadores ---
+        public final Locator BOTON_NUEVO;
+        public final Locator TIPO_DOCUMENTO_COMBOBOX;
+        public final Locator NUMERO_DOCUMENTO_TEXTBOX;
+        public final Locator FECHA_EXPEDICION_DOCUMENTO_TEXTBOX;
+        public final Locator PRIMER_APELLIDO_TEXTBOX;
+        public final Locator SEGUNDO_APELLIDO_TEXTBOX;
+        public final Locator PRIMER_NOMBRE_TEXTBOX;
+        public final Locator SEGUNDO_NOMBRE_TEXTBOX;
+        public final Locator FECHA_NACIMIENTO_TEXTBOX;
+        public final Locator PAIS_NACIMIENTO_COMBOBOX;
+        public final Locator LUGAR_NACIMIENTO_COMBOBOX;
+        public final Locator PAIS_NACIONALIDAD_COMBOBOX;
+        public final Locator GENERO_COMBOBOX;
+        public final Locator GENERO_IDENTIFICACION_COMBOBOX;
+        public final Locator ESTADO_CIVIL_COMBOBOX;
+        public final Locator TIPO_AFILIADO_COMBOBOX;
+        public final Locator PARENTESCO_CON_CF_COMBOBOX;
+        public final Locator ORIGEN_AFILIADO_COMBOBOX;
+        public final Locator TIPO_DOCUMENTO_CF_COMBOBOX;
+        public final Locator NUMERO_DOCUMENTO_CF_TEXTBOX;
+        public final Locator NOMBRES_CF_TEXTBOX;
+        public final Locator APELLIDOS_CF_TEXTBOX;
+        public final Locator EPS_TEXTBOX;
+        public final Locator FECHA_AFILIACION_SGSSS_TEXTBOX;
+        public final Locator FECHA_AFILIACION_EPSS_TEXTBOX;
+        public final Locator MUNICIPIO_AFILIACION_TEXTBOX;
+        public final Locator DIRECCION_BUTTON;
+        public final Locator TIPO_VIA_COMBOBOX;
+        public final Locator NUMERO_VIA_TEXTBOX;
+        public final Locator COMPLEMENTO_COMBOBOX;
+        public final Locator CUADRANTE_COMBOBOX;
+        public final Locator NUMERO_VIA_GENERADORA_TEXTBOX;
+        public final Locator COMPLEMENTO_2_COMBOBOX;
+        public final Locator CUADRANTE_2_COMBOBOX;
+        public final Locator NUMERO_VIA_GENERADORA_2_TEXTBOX;
+        public final Locator DESCRIPCION_DIRECCION_TEXTBOX;
+        public final Locator ACTUALIZAR_UBICACION_BUTTON;
+        public final Locator ACTUALIZAR_DIRECCION_BUTTON;
+        public final Locator BARRIO_BUTTON;
+        public final Locator BARRIO_TEXTBOX;
+        public final Locator BARRIO_COMBOBOX;
+        public final Locator ACTUALIZAR_BARRIO_BUTTON;
+        public final Locator ZONA_COMBOBOX;
+        public final Locator CORREO_ELECTRONICO_TEXTBOX;
+        public final Locator AGREGAR_CONTACTO_BUTTON;
+        public final Locator TIPO_CONTACTO_COMBOBOX;
+        public final Locator NUMERO_CONTACTO_TEXTBOX;
+        public final Locator OBSERVACION_CONTACTO_TEXTBOX;
+        public final Locator GUARDAR_CONTACTO_BUTTON;
+        public final Locator AUTORIZO_SMS_BUTTON;
+        public final Locator AUTORIZO_CORREO_BUTTON;
+        public final Locator IPS_ATENCION_PRIMARIA_COMBOBOX;
+        public final Locator IPS_ATENCION_PRIMARIA_SELECCION_BUTTON;
+        public final Locator GRUPO_POBLACIONAL_COMBOBOX;
+        public final Locator GRUPO_ETNICO_COMBOBOX;
+        public final Locator COMUNIDAD_ETNICA_COMBOBOX;
+        public final Locator GRUPO_SISBEN_COMBOBOX;
+        public final Locator SUBGRUPO_SISBEN_COMBOBOX;
+        public final Locator VICTIMA_NO_BUTTON;
+        public final Locator METODOLOGIA_GRUPO_POBLACIONAL_COMBOBOX;
+        public final Locator NIVEL_COMBOBOX;
+        public final Locator CAUSA_NOVEDAD_COMBOBOX;
+        public final Locator GUARDAR_BUTTON;
+
+
+        // Constructor para inicializar la página y los localizadores
+        public AfiliadosLocatorsCrear(Page page) {
+
+            // --- Inicialización de los localizadores dentro del constructor ---
+            this.BOTON_NUEVO = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Nuevo"));
+            this.TIPO_DOCUMENTO_COMBOBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Tipo Documento*"));
+            this.NUMERO_DOCUMENTO_TEXTBOX = page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Número Documento*"));
+            this.FECHA_EXPEDICION_DOCUMENTO_TEXTBOX = page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Fecha Expedición Documento"));
+            this.PRIMER_APELLIDO_TEXTBOX = page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Primer Apellido*"));
+            this.SEGUNDO_APELLIDO_TEXTBOX = page.getByRole(AriaRole.REGION, new Page.GetByRoleOptions().setName("Datos Personales Toggle Panel")).getByLabel("Segundo Apellido");
+            this.PRIMER_NOMBRE_TEXTBOX = page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Primer Nombre*"));
+            this.SEGUNDO_NOMBRE_TEXTBOX = page.getByRole(AriaRole.REGION, new Page.GetByRoleOptions().setName("Datos Personales Toggle Panel")).getByLabel("Segundo Nombre");
+            this.FECHA_NACIMIENTO_TEXTBOX = page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Fecha Nacimiento*"));
+            this.PAIS_NACIMIENTO_COMBOBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("País de Nacimiento*"));
+            this.LUGAR_NACIMIENTO_COMBOBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Lugar de Nacimiento"));
+            this.PAIS_NACIONALIDAD_COMBOBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("País Nacionalidad*"));
+            this.GENERO_COMBOBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Género*"));
+            this.GENERO_IDENTIFICACION_COMBOBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Género Identificación*"));
+            this.ESTADO_CIVIL_COMBOBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Estado Civil*"));
+            this.TIPO_AFILIADO_COMBOBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Tipo Afiliado*"));
+            this.PARENTESCO_CON_CF_COMBOBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Parentesco con el CF"));
+            this.ORIGEN_AFILIADO_COMBOBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Origen Afiliado*"));
+            this.TIPO_DOCUMENTO_CF_COMBOBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Tipo Documento CF"));
+            this.NUMERO_DOCUMENTO_CF_TEXTBOX = page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Número Documento CF"));
+            this.NOMBRES_CF_TEXTBOX = page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Nombres"));
+            this.APELLIDOS_CF_TEXTBOX = page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Apellidos"));
+            this.EPS_TEXTBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("EPS"));
+            this.FECHA_AFILIACION_SGSSS_TEXTBOX = page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Fecha Afiliacion SGSSS *"));
+            this.FECHA_AFILIACION_EPSS_TEXTBOX = page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Fecha Afiliación EPSS*"));
+            this.MUNICIPIO_AFILIACION_TEXTBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Municipio de Afiliación"));
+            this.DIRECCION_BUTTON = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Dirección").setExact(true));
+            this.TIPO_VIA_COMBOBOX = page.locator("[id=\"frmDireccion:j_idt858_label\"]");
+            this.NUMERO_VIA_TEXTBOX = page.locator("[id=\"frmDireccion:numeroDirecion\"]");
+            this.COMPLEMENTO_COMBOBOX = page.locator("[id=\"frmDireccion:j_idt868_label\"]");
+            this.CUADRANTE_COMBOBOX = page.locator("[id=\"frmDireccion:j_idt899_label\"]");
+            this.NUMERO_VIA_GENERADORA_TEXTBOX = page.locator("[id=\"frmDireccion:placa\"]");
+            this.COMPLEMENTO_2_COMBOBOX = page.locator("[id=\"frmDireccion:j_idt907_label\"]");
+            this.CUADRANTE_2_COMBOBOX = page.locator("[id=\"frmDireccion:j_idt938_label\"]");
+            this.NUMERO_VIA_GENERADORA_2_TEXTBOX = page.locator("[id=\"frmDireccion:placa2\"]");
+            this.DESCRIPCION_DIRECCION_TEXTBOX = page.locator("[id=\"frmDireccion:j_idt947\"]");
+            this.ACTUALIZAR_UBICACION_BUTTON = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Actualizar Ubicación"));
+            this.ACTUALIZAR_DIRECCION_BUTTON = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Actualizar").setExact(true));
+            this.BARRIO_BUTTON = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Barrio"));
+            this.BARRIO_TEXTBOX = page.locator("[id=\"frmBarrio:textBarrio\"]");
+            this.BARRIO_COMBOBOX = page.locator("[id=\"frmBarrio:selectBarrio_label\"]");
+            this.ACTUALIZAR_BARRIO_BUTTON = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Actualizar"));
+            this.ZONA_COMBOBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Zona*"));
+            this.CORREO_ELECTRONICO_TEXTBOX = page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Correo Electrónico"));
+            this.AGREGAR_CONTACTO_BUTTON = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Agregar Contacto"));
+            this.TIPO_CONTACTO_COMBOBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Tipo*"));
+            this.NUMERO_CONTACTO_TEXTBOX = page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Número de Contacto*"));
+            this.OBSERVACION_CONTACTO_TEXTBOX = page.getByRole(AriaRole.DIALOG, new Page.GetByRoleOptions().setName("Crear Contacto")).getByLabel("Observación");
+            this.GUARDAR_CONTACTO_BUTTON = page.getByLabel("Crear Contacto").getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName("Guardar"));
+            this.AUTORIZO_SMS_BUTTON = page.locator("[id=\"frmCrear:autorizoSMS\"]").getByText("No");
+            this.AUTORIZO_CORREO_BUTTON = page.locator("[id=\"frmCrear:autorizoEmail\"]").getByText("No");
+            this.IPS_ATENCION_PRIMARIA_COMBOBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("IPS Atención Primaria*"));
+            this.IPS_ATENCION_PRIMARIA_SELECCION_BUTTON = page.locator("#frmCrear\\:sedeIpsPrimaria_1");
+            this.GRUPO_POBLACIONAL_COMBOBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Grupo Poblacional*"));
+            this.GRUPO_ETNICO_COMBOBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Grupo Etnico*"));
+            this.COMUNIDAD_ETNICA_COMBOBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Comunidad Etnica"));
+            this.VICTIMA_NO_BUTTON = page.locator("[id=\"frmCrear:victima\"]").getByText("No");
+            this.GRUPO_SISBEN_COMBOBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Grupo SISBEN").setExact(true));
+            this.SUBGRUPO_SISBEN_COMBOBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Sub-Grupo SISBEN"));
+            this.METODOLOGIA_GRUPO_POBLACIONAL_COMBOBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Metodología Grupo Poblacional"));
+            this.NIVEL_COMBOBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Nivel*"));
+            this.CAUSA_NOVEDAD_COMBOBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Causa Novedad*"));
+            this.GUARDAR_BUTTON = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Guardar"));
+        }
+    }
+
+    public static class AfiliadosLocatorsAcciones {
+
+        // Localizadores
+        public final Locator VER_BUTTON;
+        public final Locator VER_VENTANA;
+        public final Locator VER_CERRAR;
+        public final Locator EDITAR_BUTTON;
+        public final Locator EDITAR_VENTANA;
+        public final Locator EDITAR_CERRAR;
+        public final Locator HISTORICO_REGISTRO_NOVEDADES_BUTTON;
+        public final Locator HISTORICO_REGISTRO_NOVEDADES_VENTANA;
+        public final Locator HISTORICO_REGISTRO_NOVEDADES_CERRAR;
+        public final Locator ADJUNTOS_BUTTON;
+        public final Locator ADJUNTOS_VENTANA;
+        public final Locator ADJUNTOS_CERRAR;
+        public final Locator BORRAR_BUTTON;
+        public final Locator BORRAR_VENTANA;
+        public final Locator BORRAR_CONFIRMACION_BUTTON;
+        public final Locator REPORTES_BUTTON;
+        public final Locator REPORTES_VENTANA;
+        public final Locator REPORTES_CERRAR;
+        public final Locator CERTIFICADO_CONTACTOS_BUTTON;
+        public final Locator CERTIFICADO_COTACTOS_VENTANA;
+        public final Locator CERTIFICADO_CONTACTOS_CERRAR;
+
+        public AfiliadosLocatorsAcciones(Page page) {
+            this.VER_BUTTON = page.locator("[id=\"frmAfiliados:tablaRegistros:0:j_idt45\"]");
+            this.VER_VENTANA = page.getByRole(AriaRole.DIALOG, new Page.GetByRoleOptions().setName("Ver"));
+            this.VER_CERRAR = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Cerrar"));
+            this.EDITAR_BUTTON = page.locator("[id=\"frmAfiliados:tablaRegistros:0:j_idt46\"]");
+            this.EDITAR_VENTANA = page.getByRole(AriaRole.DIALOG, new Page.GetByRoleOptions().setName("Editar"));
+            this.EDITAR_CERRAR = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Cerrar"));
+            this.HISTORICO_REGISTRO_NOVEDADES_BUTTON = page.locator("[id=\"frmAfiliados:tablaRegistros:0:j_idt47\"]");
+            this.HISTORICO_REGISTRO_NOVEDADES_VENTANA = page.getByRole(AriaRole.DIALOG, new Page.GetByRoleOptions().setName("Historial de Novedades"));
+            this.HISTORICO_REGISTRO_NOVEDADES_CERRAR = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Close"));
+            this.ADJUNTOS_BUTTON = page.locator("[id=\"frmAfiliados:tablaRegistros:0:j_idt48\"]");
+            this.ADJUNTOS_VENTANA = page.getByRole(AriaRole.DIALOG, new Page.GetByRoleOptions().setName("Adjuntos"));
+            this.ADJUNTOS_CERRAR = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Close"));
+            this.BORRAR_BUTTON = page.locator("[id=\"frmAfiliados:tablaRegistros:0:j_idt49\"]");
+            this.BORRAR_VENTANA = page.getByRole(AriaRole.ALERTDIALOG, new Page.GetByRoleOptions().setName("Confirmación"));
+            this.BORRAR_CONFIRMACION_BUTTON = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Si").setExact(true));
+            this.REPORTES_BUTTON = page.locator("[id=\"frmAfiliados:tablaRegistros:0:j_idt50\"]");
+            this.REPORTES_VENTANA = page.getByRole(AriaRole.DIALOG, new Page.GetByRoleOptions().setName("Reportes"));
+            this.REPORTES_CERRAR = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Cerrar"));
+            this.CERTIFICADO_CONTACTOS_BUTTON = page.locator("[id=\"frmAfiliados:tablaRegistros:0:j_idt52\"]");
+            this.CERTIFICADO_COTACTOS_VENTANA =  page.getByRole(AriaRole.DIALOG, new Page.GetByRoleOptions().setName("Certificado de Contactos"));
+            this.CERTIFICADO_CONTACTOS_CERRAR = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Cancelar"));
+
+        }
+    }
+
+    public static class PortabilidadLocatorsFiltros {
+
+        //  Localizadores
+        public final Locator RADICADO_HEADER;
+        public final Locator RADICADO_TEXTBOX;
+        public final Locator ESTADO_PORTABILIDAD_COMBOBOX;
+        public final Locator TIPO_DOCUMENTO_COMBOBOX;
+        public final Locator DOCUMENTO_HEADER;
+        public final Locator DOCUMENTO_TEXTBOX;
+        public final Locator NOMBRES_HEADER;
+        public final Locator NOMBRES_TEXTBOX;
+        public final Locator APELLIDOS_HEADER;
+        public final Locator APELLIDOS_TEXTBOX;
+        public final Locator GENERO_COMBOBOX;
+        public final Locator MUNICIPIO_PORTABILIDAD_HEADER;
+        public final Locator MUNICIPIO_PORTABILIDAD_TEXTBOX;
+        public final Locator IPS_PORTABILIDAD_HEADER;
+        public final Locator IPS_PORTABILIDAD_TEXTBOX;
+        public final Locator TIPO_PORTABILIDAD_COMBOBOX;
+        public final Locator ORIGEN_SOLICITUD_COMBOBOX;
+
+        public PortabilidadLocatorsFiltros(Page page) {
+            this.RADICADO_HEADER = page.getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName("Radicado: activate to sort"));
+            this.RADICADO_TEXTBOX = page.locator("[id=\"frmPortabilidad:tablaRegistros:j_idt51\"]");
+            this.ESTADO_PORTABILIDAD_COMBOBOX = page.locator("[id=\"frmPortabilidad:tablaRegistros:j_idt54_label\"]");
+            this.TIPO_DOCUMENTO_COMBOBOX = page.locator("[id=\"frmPortabilidad:tablaRegistros:j_idt59_label\"]");
+            this.DOCUMENTO_HEADER = page.getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName("Documento: activate to sort")).locator("span").nth(1);
+            this.DOCUMENTO_TEXTBOX = page.locator("[id=\"frmPortabilidad:tablaRegistros:j_idt64\"]");
+            this.NOMBRES_HEADER = page.getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName("Nombres: activate to sort"));
+            this.NOMBRES_TEXTBOX = page.locator("[id=\"frmPortabilidad:tablaRegistros:j_idt67\"]");
+            this.APELLIDOS_HEADER = page.getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName("Apellidos: activate to sort"));
+            this.APELLIDOS_TEXTBOX = page.locator("[id=\"frmPortabilidad:tablaRegistros:j_idt70\"]");
+            this.GENERO_COMBOBOX = page.locator("[id=\"frmPortabilidad:tablaRegistros:j_idt73_label\"]");
+            this.MUNICIPIO_PORTABILIDAD_HEADER = page.getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName("Municipio Portabilidad:"));
+            this.MUNICIPIO_PORTABILIDAD_TEXTBOX = page.locator("[id=\"frmPortabilidad:tablaRegistros:j_idt78\"]");
+            this.IPS_PORTABILIDAD_HEADER = page.getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName("IPS Portabilidad: activate to"));
+            this.IPS_PORTABILIDAD_TEXTBOX = page.locator("[id=\"frmPortabilidad:tablaRegistros:j_idt81\"]");
+            this.TIPO_PORTABILIDAD_COMBOBOX = page.locator("[id=\"frmPortabilidad:tablaRegistros:j_idt90_label\"]");
+            this.ORIGEN_SOLICITUD_COMBOBOX = page.locator("[id=\"frmPortabilidad:tablaRegistros:j_idt95_label\"]");
+        }
+    }
+
+    public static class PortabilidadLocatorsCrear {
+
+        //Localizadores
+        public final Locator CREAR_PORTABILIDAD_BUTTON;
+        public final Locator VENTANA_CREAR_DIALOG;
+        public final Locator AFILIADO_BUTTON;
+        public final Locator CONSULTAR_AFILIADO_DIALOG;
+        public final Locator NUMERO_DOCUMENTO_TEXTBOX;
+        public final Locator SELECCION_AFILIADO_BUTTON;
+        public final Locator MOTIVO_PORTABILIDAD_COMBOBOX;
+        public final Locator PERIODO_INCIAL_TEXTBOX;
+        public final Locator PERIODO_FINAL_TEXTBOX;
+        public final Locator ORIGEN_COMBOBOX;
+        public final Locator MUNICIPIO_PORTABILIDAD_TEXTBOX;
+        public final Locator DIRECCION_BUTTON;
+        public final Locator TIPO_VIA_COMBOBOX;
+        public final Locator NUMERO_VIA_TEXTBOX;
+        public final Locator COMPLEMENTO_COMBOBOX;
+        public final Locator CUADRANTE_COMBOBOX;
+        public final Locator NUMERO_VIA_GENERADORA_TEXTBOX;
+        public final Locator COMPLEMENTO_2_COMBOBOX;
+        public final Locator CUADRANTE_2_COMBOBOX;
+        public final Locator NUMERO_VIA_GENERADORA_2_TEXTBOX;
+        public final Locator DESCRIPCION_DIRECCION_TEXTBOX;
+        public final Locator ACTUALIZAR_DIRECCION_BUTTON;
+        public final Locator TELEFONO_TEXTBOX;
+        public final Locator CELULAR_TEXTBOX;
+        public final Locator CORREO_ELECTRONICO_TEXTBOX;
+        public final Locator OBSERVACION_TEXTBOX;
+        public final Locator IPS_ASIGNADA_COMBOBOX;
+        public final Locator IPS_ASIGNADA_OPCION_BUTTON;
+        public final Locator ESTADO_PORTABILIDAD;
+        public final Locator OBSERVACION_ASEGURAMIENTO_TEXTBOX;
+        public final Locator GUARDAR_PORTABILIDAD_BUTTON;
+
+        public PortabilidadLocatorsCrear(Page page) {
+            this.CREAR_PORTABILIDAD_BUTTON = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Crear"));
+            this.VENTANA_CREAR_DIALOG = page.getByRole(AriaRole.DIALOG, new Page.GetByRoleOptions().setName("Crear"));
+            this.AFILIADO_BUTTON = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Afiliado").setExact(true));
+            this.CONSULTAR_AFILIADO_DIALOG = page.getByRole(AriaRole.DIALOG, new Page.GetByRoleOptions().setName("Consultar Afiliados"));
+            this.NUMERO_DOCUMENTO_TEXTBOX = page.locator("[id=\"frmAfiliadoBusqueda:tablaRegistrosAfiliados:j_idt344\"]");
+            this.SELECCION_AFILIADO_BUTTON = page.locator("//*[@id=\"frmAfiliadoBusqueda:tablaRegistrosAfiliados_data\"]/tr[1]");
+            this.MOTIVO_PORTABILIDAD_COMBOBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Motivo Portabilidad"));
+            this.PERIODO_INCIAL_TEXTBOX = page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Periodo Inicial*"));
+            this.PERIODO_FINAL_TEXTBOX = page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Periodo Final*"));
+            this.ORIGEN_COMBOBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Origen*"));
+            this.MUNICIPIO_PORTABILIDAD_TEXTBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Municipio Portabilidad*"));
+            this.DIRECCION_BUTTON = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Dirección"));
+            this.TIPO_VIA_COMBOBOX = page.locator("[id=\"frmDireccion:j_idt302_label\"]");
+            this.NUMERO_VIA_TEXTBOX = page.locator("[id=\"frmDireccion:j_idt305\"]");
+            this.COMPLEMENTO_COMBOBOX = page.locator("[id=\"frmDireccion:j_idt306_label\"]");
+            this.CUADRANTE_COMBOBOX = page.locator("[id=\"frmDireccion:j_idt309_label\"]");
+            this.NUMERO_VIA_GENERADORA_TEXTBOX = page.locator("[id=\"frmDireccion:j_idt313\"]");
+            this.COMPLEMENTO_2_COMBOBOX = page.locator("[id=\"frmDireccion:j_idt314_label\"]");
+            this.CUADRANTE_2_COMBOBOX = page.locator("[id=\"frmDireccion:j_idt317_label\"]");
+            this.NUMERO_VIA_GENERADORA_2_TEXTBOX = page.locator("[id=\"frmDireccion:j_idt321\"]");
+            this.DESCRIPCION_DIRECCION_TEXTBOX = page.locator("[id=\"frmDireccion:j_idt323\"]");
+            this.ACTUALIZAR_DIRECCION_BUTTON = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Actualizar"));
+            this.TELEFONO_TEXTBOX = page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Teléfono"));
+            this.CELULAR_TEXTBOX = page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Celular"));
+            this.CORREO_ELECTRONICO_TEXTBOX = page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Correo Electrónico*"));
+            this.OBSERVACION_TEXTBOX = page.locator("[id=\"frmCrear:j_idt212\"]");
+            this.IPS_ASIGNADA_COMBOBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Sede IPS Asignada*"));
+            this.ESTADO_PORTABILIDAD = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Estado Portabilidad*"));
+            this.OBSERVACION_ASEGURAMIENTO_TEXTBOX = page.locator("[id=\"frmCrear:j_idt221\"]");
+            this.GUARDAR_PORTABILIDAD_BUTTON = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Guardar"));
+            this.IPS_ASIGNADA_OPCION_BUTTON = page.locator("//*[@id=\"frmCrear:sedeIpsPrimaria_1\"]");
+        }
+    }
+
+    public static class PortabilidadLocatorsAcciones {
+
+        // Localizadores
+        public final Locator VER_PORTABILIDAD_BUTTON;
+        public final Locator VER_PORTABILIDAD_DIALOG;
+        public final Locator CERRAR_VER_PORTABILIDAD_BUTTON;
+        public final Locator EDITAR_PORTABILIDAD_BUTTON;
+        public final Locator EDITAR_PORTABILIDAD_DIALOG;
+        public final Locator CERRAR_EDITAR_PORTABILIDAD_BUTTON;
+        public final Locator BORRAR_PORTABILIDAD_BUTTON;
+        public final Locator BORRAR_PORTABILIDAD_DIALOG;
+        public final Locator CONFIRMAR_BORRAR_BUTTON;
+        public final Locator GENERAR_FORMULARIO_PORTABILIDAD_BUTTON;
+
+        public PortabilidadLocatorsAcciones(Page page) {
+            this.VER_PORTABILIDAD_BUTTON = page.locator("[id=\"frmPortabilidad:tablaRegistros:0:j_idt46\"]");
+            this.VER_PORTABILIDAD_DIALOG = page.getByRole(AriaRole.DIALOG, new Page.GetByRoleOptions().setName("Ver"));
+            this.CERRAR_VER_PORTABILIDAD_BUTTON = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Cancelar"));
+            this.EDITAR_PORTABILIDAD_BUTTON = page.locator("[id=\"frmPortabilidad:tablaRegistros:0:j_idt47\"]");
+            this.EDITAR_PORTABILIDAD_DIALOG = page.getByRole(AriaRole.DIALOG, new Page.GetByRoleOptions().setName("Editar"));
+            this.CERRAR_EDITAR_PORTABILIDAD_BUTTON = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Cancelar"));
+            this.BORRAR_PORTABILIDAD_BUTTON = page.locator("[id=\"frmPortabilidad:tablaRegistros:0:j_idt48\"]");
+            this.BORRAR_PORTABILIDAD_DIALOG = page.getByRole(AriaRole.ALERTDIALOG, new Page.GetByRoleOptions().setName("Confirmación"));
+            this.CONFIRMAR_BORRAR_BUTTON = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Si").setExact(true));
+            this.GENERAR_FORMULARIO_PORTABILIDAD_BUTTON = page.locator("[id=\"frmPortabilidad:tablaRegistros:0:j_idt49\"]");
+        }
+    }
+
+    public static class ConsultarAfiliadoLocatorsBusqueda {
+
+        // Localizadores
+        public final Locator DOCUMENTO_TEXTBOX;
+        public final Locator BUSCAR_BUTTON;
+        public final Locator VER_BUSCAR_AFILIADO_DIALOG;
+        public final Locator CERRAR_BUTTON;
+
+        public ConsultarAfiliadoLocatorsBusqueda(Page page) {
+            this.DOCUMENTO_TEXTBOX = page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Documento"));
+            this.BUSCAR_BUTTON = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Buscar"));
+            this.VER_BUSCAR_AFILIADO_DIALOG = page.getByRole(AriaRole.DIALOG, new Page.GetByRoleOptions().setName("Ver"));
+            this.CERRAR_BUTTON = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Cerrar"));
+        }
+    }
+}
