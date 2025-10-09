@@ -532,4 +532,316 @@ public class TestModularUnificado {
             throw e;
         }
     }
+    @Test
+    @Order(3)
+    void testGestionDelRiesgo() {
+        if (!modulosSeleccionados.containsKey("Gestión del Riesgo")) {
+            System.out.println("⏭️ Módulo 'Gestión del Riesgo' no seleccionado");
+            Assumptions.assumeTrue(false);
+            return;
+        }
+
+        System.out.println("\n╔════════════════════════════════════════════╗");
+        System.out.println("║  EJECUTANDO: GESTIÓN DEL RIESGO          ║");
+        System.out.println("╚════════════════════════════════════════════╝\n");
+
+        try {
+            Login login = new Login(page);
+            page.navigate("http://10.250.3.66:8080/savia/login.faces");
+            login.realizarLogin();
+
+            List<Map<String, List<String>>> subModulos = modulosSeleccionados.get("Gestión del Riesgo");
+
+            for (Map<String, List<String>> subModulo : subModulos) {
+                for (Map.Entry<String, List<String>> entry : subModulo.entrySet()) {
+                    String nombreSubModulo = entry.getKey();
+                    List<String> acciones = entry.getValue();
+
+                    System.out.println("▸ " + nombreSubModulo);
+
+                    switch (nombreSubModulo) {
+                        case "Programas":
+                            login.navegarAModulo("Gestión del Riesgo", "Programas");
+                            new Programas(page).ejecutar(acciones);
+                            break;
+                        case "Afiliados":
+                            login.navegarAModulo("Gestión del Riesgo", "Afiliados");
+                            new AfiliadosGestionRiesgo(page).ejecutar(acciones);
+                            break;
+                        case "Carga Masiva":
+                            login.navegarAModulo("Gestión del Riesgo", "Carga masiva");
+                            new CargaMasivaGestionRiesgo(page).ejecutar(acciones);
+                            break;
+                        case "Direccionados":
+                            login.navegarAModulo("Gestión del Riesgo", "Direccionados");
+                            new Direccionados(page).ejecutar(acciones);
+                            break;
+                        case "Sugeridos":
+                            login.navegarAModulo("Gestión del Riesgo", "Sugeridos");
+                            new Sugeridos(page).ejecutar(acciones);
+                            break;
+                        case "Carga Masiva Gestiones":
+                            login.navegarAModulo("Gestión del Riesgo", "Carga masiva gestiones");
+                            new CargaMasivaGestiones(page).ejecutar(acciones);
+                            break;
+                        case "Variables Específicas":
+                            login.navegarAModulo("Gestión del Riesgo", "Variables específicas");
+                            new VariablesEspecificas(page).ejecutar(acciones);
+                            break;
+                        case "Carga Masiva Variables":
+                            login.navegarAModulo("Gestión del Riesgo", "Carga masiva variables");
+                            new CargaMasivaVariables(page).ejecutar(acciones);
+                            break;
+                        case "Control Cierres":
+                            login.navegarAModulo("Gestión del Riesgo", "Control cierres");
+                            new ControlCierres(page).ejecutar(acciones);
+                            break;
+                    }
+                }
+            }
+
+            System.out.println("\n✅ Gestión del Riesgo completada");
+
+        } catch (Exception e) {
+            System.err.println("❌ Error: " + e.getMessage());
+            throw e;
+        }
+    }
+
+    @Test
+    @Order(4)
+    void testAseguramiento() {
+        if (!modulosSeleccionados.containsKey("Aseguramiento")) {
+            System.out.println("⏭️ Módulo 'Aseguramiento' no seleccionado");
+            Assumptions.assumeTrue(false);
+            return;
+        }
+
+        System.out.println("\n╔════════════════════════════════════════════╗");
+        System.out.println("║  EJECUTANDO: ASEGURAMIENTO                ║");
+        System.out.println("╚════════════════════════════════════════════╝\n");
+
+        try {
+            Login login = new Login(page);
+            page.navigate("http://10.250.3.66:8080/savia/login.faces");
+            login.realizarLogin();
+
+            List<Map<String, List<String>>> subModulos = modulosSeleccionados.get("Aseguramiento");
+
+            for (Map<String, List<String>> subModulo : subModulos) {
+                for (Map.Entry<String, List<String>> entry : subModulo.entrySet()) {
+                    String nombreSubModulo = entry.getKey();
+                    List<String> acciones = entry.getValue();
+
+                    System.out.println("▸ " + nombreSubModulo);
+
+                    switch (nombreSubModulo) {
+                        case "Afiliados":
+                            login.navegarAModulo("Aseguramiento", "Afiliados");
+                            new AfiliadosAseguramiento(page).ejecutar(acciones);
+                            break;
+                        case "Portabilidad":
+                            login.navegarAModulo("Aseguramiento", "Portabilidad");
+                            new Portabilidad(page).ejecutar(acciones);
+                            break;
+                        case "Consultar Afiliado":
+                            login.navegarAModulo("Aseguramiento", "Consultar afiliado");
+                            new ConsultarAfiliado(page).ejecutar(acciones);
+                            break;
+                        case "Reportes":
+                            login.navegarAModulo("Aseguramiento", "Reportes");
+                            new ReportesAseguramiento(page).ejecutar(acciones);
+                            break;
+                        case "Cargas Masivas":
+                            login.navegarAModulo("Aseguramiento", "Cargas masivas");
+                            new CargasMasivasAseguramiento(page).ejecutar(acciones);
+                            break;
+                        case "Validación Masiva Afiliados":
+                            login.navegarAModulo("Aseguramiento", "Validación masiva afiliados");
+                            new ValidacionMasivaAfiliados(page).ejecutar(acciones);
+                            break;
+                        case "Certificado de Aseguramiento":
+                            login.navegarAModulo("Aseguramiento", "Certificado de aseguramiento");
+                            new CertificadoAseguramiento(page).ejecutar(acciones);
+                            break;
+                        case "Anexo 1":
+                            login.navegarAModulo("Aseguramiento", "Anexo 1");
+                            new Anexo1(page).ejecutar(acciones);
+                            break;
+                    }
+                }
+            }
+
+            System.out.println("\n✅ Aseguramiento completado");
+
+        } catch (Exception e) {
+            System.err.println("❌ Error: " + e.getMessage());
+            throw e;
+        }
+    }
+
+    @Test
+    @Order(5)
+    void testCuentasMedicas() {
+        if (!modulosSeleccionados.containsKey("Cuentas Médicas")) {
+            System.out.println("⏭️ Módulo 'Cuentas Médicas' no seleccionado");
+            Assumptions.assumeTrue(false);
+            return;
+        }
+
+        System.out.println("\n╔════════════════════════════════════════════╗");
+        System.out.println("║  EJECUTANDO: CUENTAS MÉDICAS              ║");
+        System.out.println("╚════════════════════════════════════════════╝\n");
+
+        try {
+            Login login = new Login(page);
+            page.navigate("http://10.250.3.66:8080/savia/login.faces");
+            login.realizarLogin();
+
+            List<Map<String, List<String>>> subModulos = modulosSeleccionados.get("Cuentas Médicas");
+
+            for (Map<String, List<String>> subModulo : subModulos) {
+                for (Map.Entry<String, List<String>> entry : subModulo.entrySet()) {
+                    String nombreSubModulo = entry.getKey();
+                    List<String> acciones = entry.getValue();
+
+                    System.out.println("▸ " + nombreSubModulo);
+
+                    switch (nombreSubModulo) {
+                        case "Grupos y Usuarios":
+                            login.navegarAModulo("Cuentas Médicas", "Grupos y usuarios");
+                            new GruposYUsuarios(page).ejecutar(acciones);
+                            break;
+                        case "Facturas":
+                            login.navegarAModulo("Cuentas Médicas", "Facturas");
+                            new Facturas(page).ejecutar(acciones);
+                            break;
+                        case "Facturas Usuario":
+                            login.navegarAModulo("Cuentas Médicas", "Facturas usuario");
+                            new FacturasUsuario(page).ejecutar(acciones);
+                            break;
+                        case "Respuesta Glosa Masiva":
+                            login.navegarAModulo("Cuentas Médicas", "Respuesta glosa masiva");
+                            new RespuestaGlosaMasiva(page).ejecutar(acciones);
+                            break;
+                        case "Auditoría":
+                            login.navegarAModulo("Cuentas Médicas", "Auditoría");
+                            new AuditoriaCuentasMedicas(page).ejecutar(acciones);
+                            break;
+                        case "Auditoría Masiva":
+                            login.navegarAModulo("Cuentas Médicas", "Auditoría masiva");
+                            new AuditoriaMasiva(page).ejecutar(acciones);
+                            break;
+                        case "Control Auditoría Masiva":
+                            login.navegarAModulo("Cuentas Médicas", "Control auditoría masiva");
+                            new ControlAuditoriaMasiva(page).ejecutar(acciones);
+                            break;
+                        case "Respuesta Glosas":
+                            login.navegarAModulo("Cuentas Médicas", "Respuesta glosas");
+                            new RespuestaGlosas(page).ejecutar(acciones);
+                            break;
+                        case "Conciliaciones":
+                            login.navegarAModulo("Cuentas Médicas", "Conciliaciones");
+                            new Conciliaciones(page).ejecutar(acciones);
+                            break;
+                        case "Carga Masiva Conciliaciones":
+                            login.navegarAModulo("Cuentas Médicas", "Carga masiva conciliaciones");
+                            new CargaMasivaConciliaciones(page).ejecutar(acciones);
+                            break;
+                        case "Reasignar":
+                            login.navegarAModulo("Cuentas Médicas", "Reasignar");
+                            new Reasignar(page).ejecutar(acciones);
+                            break;
+                        case "Reintento Envío SAP":
+                            login.navegarAModulo("Cuentas Médicas", "Reintento envío SAP");
+                            new ReintentoEnvioSAP(page).ejecutar(acciones);
+                            break;
+                        case "Marcación Masiva IPS":
+                            login.navegarAModulo("Cuentas Médicas", "Marcación masiva IPS");
+                            new MarcacionMasivaIPS(page).ejecutar(acciones);
+                            break;
+                    }
+                }
+            }
+
+            System.out.println("\n✅ Cuentas Médicas completadas");
+
+        } catch (Exception e) {
+            System.err.println("❌ Error: " + e.getMessage());
+            throw e;
+        }
+    }
+
+    @Test
+    @Order(6)
+    void testContratacionJuridica() {
+        if (!modulosSeleccionados.containsKey("Contratación Jurídica")) {
+            System.out.println("⏭️ Módulo 'Contratación Jurídica' no seleccionado");
+            Assumptions.assumeTrue(false);
+            return;
+        }
+
+        System.out.println("\n╔════════════════════════════════════════════╗");
+        System.out.println("║  EJECUTANDO: CONTRATACIÓN JURÍDICA        ║");
+        System.out.println("╚════════════════════════════════════════════╝\n");
+
+        try {
+            Login login = new Login(page);
+            page.navigate("http://10.250.3.66:8080/savia/login.faces");
+            login.realizarLogin();
+
+            List<Map<String, List<String>>> subModulos = modulosSeleccionados.get("Contratación Jurídica");
+
+            for (Map<String, List<String>> subModulo : subModulos) {
+                for (Map.Entry<String, List<String>> entry : subModulo.entrySet()) {
+                    String nombreSubModulo = entry.getKey();
+                    List<String> acciones = entry.getValue();
+
+                    System.out.println("▸ " + nombreSubModulo);
+
+                    switch (nombreSubModulo) {
+                        case "Procesos":
+                            login.navegarAModulo("Contratación Jurídica", "Procesos");
+                            new Procesos(page).ejecutar(acciones);
+                            break;
+                        case "Plantillas":
+                            login.navegarAModulo("Contratación Jurídica", "Plantillas");
+                            new Plantillas(page).ejecutar(acciones);
+                            break;
+                        case "Grupos":
+                            login.navegarAModulo("Contratación Jurídica", "Grupos");
+                            new GruposContratacion(page).ejecutar(acciones);
+                            break;
+                        case "Terceros":
+                            login.navegarAModulo("Contratación Jurídica", "Terceros");
+                            new Terceros(page).ejecutar(acciones);
+                            break;
+                        case "Comités":
+                            login.navegarAModulo("Contratación Jurídica", "Comités");
+                            new Comites(page).ejecutar(acciones);
+                            break;
+                        case "Expedientes":
+                            login.navegarAModulo("Contratación Jurídica", "Expedientes");
+                            new Expedientes(page).ejecutar(acciones);
+                            break;
+                        case "Contratos":
+                            login.navegarAModulo("Contratación Jurídica", "Contratos");
+                            new Contratos(page).ejecutar(acciones);
+                            break;
+                        case "Tareas":
+                            login.navegarAModulo("Contratación Jurídica", "Tareas");
+                            new Tareas(page).ejecutar(acciones);
+                            break;
+                    }
+                }
+            }
+
+            System.out.println("\n✅ Contratación Jurídica completada");
+
+        } catch (Exception e) {
+            System.err.println("❌ Error: " + e.getMessage());
+            throw e;
+        }
+    }
+}
 }

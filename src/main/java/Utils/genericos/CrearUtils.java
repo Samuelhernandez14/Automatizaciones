@@ -91,7 +91,7 @@ public class CrearUtils {
 
         long min = (long) Math.pow(10, longitud - 1);
         long max = (long) Math.pow(10, longitud) - 1;
-        long numeroAleatorio = min + new Random().nextLong(max - min + 1);
+        long numeroAleatorio = min + new Random().nextLong();
         String numeroDocumento = String.valueOf(numeroAleatorio);
 
         System.out.println("Generando número de documento para '" + tipoDocumento + "': " + numeroDocumento);
