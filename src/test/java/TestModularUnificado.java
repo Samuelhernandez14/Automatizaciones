@@ -1,7 +1,10 @@
 import Login.Login;
 
+import Module.Aseguramiento.Afiliados;
+import Module.Aseguramiento.Portabilidad;
 import Module.Autorizaciones.*;
 import Module.Anticipos.*;
+import Module.CuentasMedicas.Auditoria;
 import com.microsoft.playwright.*;
 import org.junit.jupiter.api.*;
 import javax.swing.*;
@@ -567,7 +570,7 @@ public class TestModularUnificado {
                             break;
                         case "Afiliados":
                             login.navegarAModulo("Gestión del Riesgo", "Afiliados");
-                            new Afiliados(page).ejecutar(acciones);
+                            new Module.GestionDelRiesgo.Afiliados(page).ejecutar(acciones);
                             break;
                         case "Carga Masiva":
                             login.navegarAModulo("Gestión del Riesgo", "Carga masiva");
@@ -639,7 +642,7 @@ public class TestModularUnificado {
                     switch (nombreSubModulo) {
                         case "Afiliados":
                             login.navegarAModulo("Aseguramiento", "Afiliados");
-                            new AfiliadosAseguramiento(page).ejecutar(acciones);
+                            new Afiliados(page).ejecutar(acciones);
                             break;
                         case "Portabilidad":
                             login.navegarAModulo("Aseguramiento", "Portabilidad");
@@ -727,7 +730,7 @@ public class TestModularUnificado {
                             break;
                         case "Auditoría":
                             login.navegarAModulo("Cuentas Médicas", "Auditoría");
-                            new AuditoriaCuentasMedicas(page).ejecutar(acciones);
+                            new Auditoria().ejecutar(acciones);
                             break;
                         case "Auditoría Masiva":
                             login.navegarAModulo("Cuentas Médicas", "Auditoría masiva");
