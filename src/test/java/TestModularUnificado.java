@@ -9,6 +9,7 @@ import java.awt.*;
 import java.awt.event.*;
 import java.util.*;
 import java.util.List;
+import Module.GestionDelRiesgo.*;
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 public class TestModularUnificado {
@@ -240,8 +241,8 @@ public class TestModularUnificado {
             List<Modulo> todosLosModulos) {
 
         System.out.println("\n╔════════════════════════════════════════════╗");
-        System.out.println("║  ESTADO DE SELECCIONES (true/false)       ║");
-        System.out.println("╚════════════════════════════════════════════╝\n");
+        System.out.println("  ║  ESTADO DE SELECCIONES (true/false)        ║");
+        System.out.println("  ╚════════════════════════════════════════════╝\n");
 
         for (Modulo modulo : todosLosModulos) {
             boolean moduloSeleccionado = modulosSeleccionados.containsKey(modulo.nombre);
@@ -288,8 +289,8 @@ public class TestModularUnificado {
     @BeforeAll
     static void configurarPlaywright() {
         System.out.println("\n╔════════════════════════════════════════════╗");
-        System.out.println("║  SELECTOR DE MÓDULOS - AUTOMATIZACIÓN     ║");
-        System.out.println("╚════════════════════════════════════════════╝\n");
+        System.out.println("  ║  SELECTOR DE MÓDULOS - AUTOMATIZACIÓN      ║");
+        System.out.println("  ╚════════════════════════════════════════════╝\n");
 
         todosLosModulos = new ArrayList<>();
 
@@ -400,8 +401,8 @@ public class TestModularUnificado {
         }
 
         System.out.println("\n╔════════════════════════════════════════════╗");
-        System.out.println("║  EJECUTANDO: AUTORIZACIONES               ║");
-        System.out.println("╚════════════════════════════════════════════╝\n");
+        System.out.println("  ║  EJECUTANDO: AUTORIZACIONES                ║");
+        System.out.println("  ╚════════════════════════════════════════════╝\n");
 
         try {
             Login login = new Login(page);
@@ -504,8 +505,8 @@ public class TestModularUnificado {
         }
 
         System.out.println("\n╔════════════════════════════════════════════╗");
-        System.out.println("║  EJECUTANDO: ANTICIPOS                    ║");
-        System.out.println("╚════════════════════════════════════════════╝\n");
+        System.out.println("  ║  EJECUTANDO: ANTICIPOS                     ║");
+        System.out.println("  ╚════════════════════════════════════════════╝\n");
 
         try {
             Login login = new Login(page);
@@ -542,8 +543,8 @@ public class TestModularUnificado {
         }
 
         System.out.println("\n╔════════════════════════════════════════════╗");
-        System.out.println("║  EJECUTANDO: GESTIÓN DEL RIESGO          ║");
-        System.out.println("╚════════════════════════════════════════════╝\n");
+        System.out.println("  ║  EJECUTANDO: GESTIÓN DEL RIESGO            ║");
+        System.out.println("  ╚════════════════════════════════════════════╝\n");
 
         try {
             Login login = new Login(page);
@@ -566,11 +567,11 @@ public class TestModularUnificado {
                             break;
                         case "Afiliados":
                             login.navegarAModulo("Gestión del Riesgo", "Afiliados");
-                            new AfiliadosGestionRiesgo(page).ejecutar(acciones);
+                            new Afiliados(page).ejecutar(acciones);
                             break;
                         case "Carga Masiva":
                             login.navegarAModulo("Gestión del Riesgo", "Carga masiva");
-                            new CargaMasivaGestionRiesgo(page).ejecutar(acciones);
+                            new CargaMasiva(page).ejecutar(acciones);
                             break;
                         case "Direccionados":
                             login.navegarAModulo("Gestión del Riesgo", "Direccionados");
@@ -618,8 +619,8 @@ public class TestModularUnificado {
         }
 
         System.out.println("\n╔════════════════════════════════════════════╗");
-        System.out.println("║  EJECUTANDO: ASEGURAMIENTO                ║");
-        System.out.println("╚════════════════════════════════════════════╝\n");
+        System.out.println("  ║  EJECUTANDO: ASEGURAMIENTO                 ║");
+        System.out.println("  ╚════════════════════════════════════════════╝\n");
 
         try {
             Login login = new Login(page);
@@ -690,8 +691,8 @@ public class TestModularUnificado {
         }
 
         System.out.println("\n╔════════════════════════════════════════════╗");
-        System.out.println("║  EJECUTANDO: CUENTAS MÉDICAS              ║");
-        System.out.println("╚════════════════════════════════════════════╝\n");
+        System.out.println("  ║  EJECUTANDO: CUENTAS MÉDICAS               ║");
+        System.out.println("  ╚════════════════════════════════════════════╝\n");
 
         try {
             Login login = new Login(page);
@@ -782,8 +783,8 @@ public class TestModularUnificado {
         }
 
         System.out.println("\n╔════════════════════════════════════════════╗");
-        System.out.println("║  EJECUTANDO: CONTRATACIÓN JURÍDICA        ║");
-        System.out.println("╚════════════════════════════════════════════╝\n");
+        System.out.println("  ║  EJECUTANDO: CONTRATACIÓN JURÍDICA         ║");
+        System.out.println("  ╚════════════════════════════════════════════╝\n");
 
         try {
             Login login = new Login(page);
