@@ -3,8 +3,6 @@ package Module.Autorizaciones;
 import com.microsoft.playwright.Page;
 import Login.Login;
 import FiltrosBusquedad.FiltrosAutorizaciones;
-import Create.CreateGestionDelRiesgo;
-import Acciones.Edit.EdirGestionDelRiesgo;
 
 public class Cotizacion {
     private Page page;

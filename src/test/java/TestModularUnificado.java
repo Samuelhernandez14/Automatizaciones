@@ -10,6 +10,7 @@ import java.awt.event.*;
 import java.util.*;
 import java.util.List;
 import Module.GestionDelRiesgo.*;
+import Module.aseguramiento.*;
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 public class TestModularUnificado {
@@ -639,7 +640,7 @@ public class TestModularUnificado {
                     switch (nombreSubModulo) {
                         case "Afiliados":
                             login.navegarAModulo("Aseguramiento", "Afiliados");
-                            new AfiliadosAseguramiento(page).ejecutar(acciones);
+                            new Afiliados(page).ejecutar(acciones);
                             break;
                         case "Portabilidad":
                             login.navegarAModulo("Aseguramiento", "Portabilidad");

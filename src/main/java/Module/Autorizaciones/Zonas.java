@@ -1,12 +1,8 @@
 package Module.Autorizaciones;
 
 import FiltrosBusquedad.FiltrosAutorizaciones;
-import com.microsoft.playwright.*;
 import com.microsoft.playwright.Page;
 import Login.Login;
-import Acciones.Edit.EdirGestionDelRiesgo;
-import FiltrosBusquedad.FiltrosGestionDelRiesgo;
-import Create.CreateGestionDelRiesgo;
 
 public class Zonas {
 
