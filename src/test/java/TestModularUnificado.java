@@ -1,7 +1,10 @@
 import Login.Login;
 
+import Module.Aseguramiento.Afiliados;
+import Module.Aseguramiento.Portabilidad;
 import Module.Autorizaciones.*;
 import Module.Anticipos.*;
+import Module.CuentasMedicas.Auditoria;
 import com.microsoft.playwright.*;
 import org.junit.jupiter.api.*;
 import javax.swing.*;
@@ -568,7 +571,7 @@ public class TestModularUnificado {
                             break;
                         case "Afiliados":
                             login.navegarAModulo("Gestión del Riesgo", "Afiliados");
-                            new Afiliados(page).ejecutar(acciones);
+                            new Module.GestionDelRiesgo.Afiliados(page).ejecutar(acciones);
                             break;
                         case "Carga Masiva":
                             login.navegarAModulo("Gestión del Riesgo", "Carga masiva");
@@ -692,8 +695,8 @@ public class TestModularUnificado {
         }
 
         System.out.println("\n╔════════════════════════════════════════════╗");
-        System.out.println("  ║  EJECUTANDO: CUENTAS MÉDICAS               ║");
-        System.out.println("  ╚════════════════════════════════════════════╝\n");
+        System.out.println("║  EJECUTANDO: CUENTAS MÉDICAS              ║");
+        System.out.println("╚════════════════════════════════════════════╝\n");
 
         try {
             Login login = new Login(page);
@@ -784,8 +787,8 @@ public class TestModularUnificado {
         }
 
         System.out.println("\n╔════════════════════════════════════════════╗");
-        System.out.println("  ║  EJECUTANDO: CONTRATACIÓN JURÍDICA         ║");
-        System.out.println("  ╚════════════════════════════════════════════╝\n");
+        System.out.println("║  EJECUTANDO: CONTRATACIÓN JURÍDICA        ║");
+        System.out.println("╚════════════════════════════════════════════╝\n");
 
         try {
             Login login = new Login(page);
