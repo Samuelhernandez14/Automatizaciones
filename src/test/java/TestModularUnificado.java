@@ -1,7 +1,10 @@
 import Login.Login;
 
+import Module.Aseguramiento.Afiliados;
+import Module.Aseguramiento.Portabilidad;
 import Module.Autorizaciones.*;
 import Module.Anticipos.*;
+import Module.CuentasMedicas.Auditoria;
 import com.microsoft.playwright.*;
 import org.junit.jupiter.api.*;
 import javax.swing.*;
@@ -9,6 +12,7 @@ import java.awt.*;
 import java.awt.event.*;
 import java.util.*;
 import java.util.List;
+import Module.GestionDelRiesgo.*;
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 public class TestModularUnificado {
@@ -240,8 +244,8 @@ public class TestModularUnificado {
             List<Modulo> todosLosModulos) {
 
         System.out.println("\n╔════════════════════════════════════════════╗");
-        System.out.println("║  ESTADO DE SELECCIONES (true/false)       ║");
-        System.out.println("╚════════════════════════════════════════════╝\n");
+        System.out.println("  ║  ESTADO DE SELECCIONES (true/false)        ║");
+        System.out.println("  ╚════════════════════════════════════════════╝\n");
 
         for (Modulo modulo : todosLosModulos) {
             boolean moduloSeleccionado = modulosSeleccionados.containsKey(modulo.nombre);
@@ -288,8 +292,8 @@ public class TestModularUnificado {
     @BeforeAll
     static void configurarPlaywright() {
         System.out.println("\n╔════════════════════════════════════════════╗");
-        System.out.println("║  SELECTOR DE MÓDULOS - AUTOMATIZACIÓN     ║");
-        System.out.println("╚════════════════════════════════════════════╝\n");
+        System.out.println("  ║  SELECTOR DE MÓDULOS - AUTOMATIZACIÓN      ║");
+        System.out.println("  ╚════════════════════════════════════════════╝\n");
 
         todosLosModulos = new ArrayList<>();
 
@@ -400,8 +404,8 @@ public class TestModularUnificado {
         }
 
         System.out.println("\n╔════════════════════════════════════════════╗");
-        System.out.println("║  EJECUTANDO: AUTORIZACIONES               ║");
-        System.out.println("╚════════════════════════════════════════════╝\n");
+        System.out.println("  ║  EJECUTANDO: AUTORIZACIONES                ║");
+        System.out.println("  ╚════════════════════════════════════════════╝\n");
 
         try {
             Login login = new Login(page);
@@ -504,8 +508,8 @@ public class TestModularUnificado {
         }
 
         System.out.println("\n╔════════════════════════════════════════════╗");
-        System.out.println("║  EJECUTANDO: ANTICIPOS                    ║");
-        System.out.println("╚════════════════════════════════════════════╝\n");
+        System.out.println("  ║  EJECUTANDO: ANTICIPOS                     ║");
+        System.out.println("  ╚════════════════════════════════════════════╝\n");
 
         try {
             Login login = new Login(page);
@@ -533,6 +537,82 @@ public class TestModularUnificado {
         }
     }
     @Test
+    @Order(3)
+    void testGestionDelRiesgo() {
+        if (!modulosSeleccionados.containsKey("Gestión del Riesgo")) {
+            System.out.println("⏭️ Módulo 'Gestión del Riesgo' no seleccionado");
+            Assumptions.assumeTrue(false);
+            return;
+        }
+
+        System.out.println("\n╔════════════════════════════════════════════╗");
+        System.out.println("  ║  EJECUTANDO: GESTIÓN DEL RIESGO            ║");
+        System.out.println("  ╚════════════════════════════════════════════╝\n");
+
+        try {
+            Login login = new Login(page);
+            page.navigate("http://10.250.3.66:8080/savia/login.faces");
+            login.realizarLogin();
+
+            List<Map<String, List<String>>> subModulos = modulosSeleccionados.get("Gestión del Riesgo");
+
+            for (Map<String, List<String>> subModulo : subModulos) {
+                for (Map.Entry<String, List<String>> entry : subModulo.entrySet()) {
+                    String nombreSubModulo = entry.getKey();
+                    List<String> acciones = entry.getValue();
+
+                    System.out.println("▸ " + nombreSubModulo);
+
+                    switch (nombreSubModulo) {
+                        case "Programas":
+                            login.navegarAModulo("Gestión del Riesgo", "Programas");
+                            new Programas(page).ejecutar(acciones);
+                            break;
+                        case "Afiliados":
+                            login.navegarAModulo("Gestión del Riesgo", "Afiliados");
+                            new Module.GestionDelRiesgo.Afiliados(page).ejecutar(acciones);
+                            break;
+                        case "Carga Masiva":
+                            login.navegarAModulo("Gestión del Riesgo", "Carga masiva");
+                            new CargaMasiva(page).ejecutar(acciones);
+                            break;
+                        case "Direccionados":
+                            login.navegarAModulo("Gestión del Riesgo", "Direccionados");
+                            new Direccionados(page).ejecutar(acciones);
+                            break;
+                        case "Sugeridos":
+                            login.navegarAModulo("Gestión del Riesgo", "Sugeridos");
+                            new Sugeridos(page).ejecutar(acciones);
+                            break;
+                        case "Carga Masiva Gestiones":
+                            login.navegarAModulo("Gestión del Riesgo", "Carga masiva gestiones");
+                            new CargaMasivaGestiones(page).ejecutar(acciones);
+                            break;
+                        case "Variables Específicas":
+                            login.navegarAModulo("Gestión del Riesgo", "Variables específicas");
+                            new VariablesEspecificas(page).ejecutar(acciones);
+                            break;
+                        case "Carga Masiva Variables":
+                            login.navegarAModulo("Gestión del Riesgo", "Carga masiva variables");
+                            new CargaMasivaVariables(page).ejecutar(acciones);
+                            break;
+                        case "Control Cierres":
+                            login.navegarAModulo("Gestión del Riesgo", "Control cierres");
+                            new ControlCierres(page).ejecutar(acciones);
+                            break;
+                    }
+                }
+            }
+
+            System.out.println("\n✅ Gestión del Riesgo completada");
+
+        } catch (Exception e) {
+            System.err.println("❌ Error: " + e.getMessage());
+            throw e;
+        }
+    }
+
+    @Test
     @Order(4)
     void testAseguramiento() {
         if (!modulosSeleccionados.containsKey("Aseguramiento")) {
@@ -542,8 +622,8 @@ public class TestModularUnificado {
         }
 
         System.out.println("\n╔════════════════════════════════════════════╗");
-        System.out.println("║  EJECUTANDO: ASEGURAMIENTO                ║");
-        System.out.println("╚════════════════════════════════════════════╝\n");
+        System.out.println("  ║  EJECUTANDO: ASEGURAMIENTO                 ║");
+        System.out.println("  ╚════════════════════════════════════════════╝\n");
 
         try {
             Login login = new Login(page);

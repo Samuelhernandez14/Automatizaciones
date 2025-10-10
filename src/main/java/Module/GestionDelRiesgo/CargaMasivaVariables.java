@@ -16,7 +16,7 @@ public class CargaMasivaVariables {
         this.page = page;
     }
 
-    public void ejecutar() {
+    public void ejecutar(java.util.List<String> acciones) {
         try {
             // Instanciar las clases necesarias
             FiltrosGestionDelRiesgo filtros = new FiltrosGestionDelRiesgo(page);
