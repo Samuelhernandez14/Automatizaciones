@@ -642,7 +642,7 @@ public class TestModularUnificado {
                     switch (nombreSubModulo) {
                         case "Afiliados":
                             login.navegarAModulo("Aseguramiento", "Afiliados");
-                            new Afiliados(page).ejecutar(acciones);
+                            new AfiliadosAseguramiento(page).ejecutar(acciones);
                             break;
                         case "Portabilidad":
                             login.navegarAModulo("Aseguramiento", "Portabilidad");
@@ -694,8 +694,8 @@ public class TestModularUnificado {
         }
 
         System.out.println("\n╔════════════════════════════════════════════╗");
-        System.out.println("  ║  EJECUTANDO: CUENTAS MÉDICAS               ║");
-        System.out.println("  ╚════════════════════════════════════════════╝\n");
+        System.out.println("║  EJECUTANDO: CUENTAS MÉDICAS              ║");
+        System.out.println("╚════════════════════════════════════════════╝\n");
 
         try {
             Login login = new Login(page);
@@ -730,7 +730,7 @@ public class TestModularUnificado {
                             break;
                         case "Auditoría":
                             login.navegarAModulo("Cuentas Médicas", "Auditoría");
-                            new Auditoria().ejecutar(acciones);
+                            new AuditoriaCuentasMedicas(page).ejecutar(acciones);
                             break;
                         case "Auditoría Masiva":
                             login.navegarAModulo("Cuentas Médicas", "Auditoría masiva");
@@ -786,8 +786,8 @@ public class TestModularUnificado {
         }
 
         System.out.println("\n╔════════════════════════════════════════════╗");
-        System.out.println("  ║  EJECUTANDO: CONTRATACIÓN JURÍDICA         ║");
-        System.out.println("  ╚════════════════════════════════════════════╝\n");
+        System.out.println("║  EJECUTANDO: CONTRATACIÓN JURÍDICA        ║");
+        System.out.println("╚════════════════════════════════════════════╝\n");
 
         try {
             Login login = new Login(page);
