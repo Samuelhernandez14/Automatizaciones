@@ -1,15 +1,10 @@
 import Login.Login;
 
-<<<<<<< HEAD
-=======
+
 import Module.Aseguramiento.Afiliados;
-import Module.Aseguramiento.ConsultarAfiliado;
 import Module.Aseguramiento.Portabilidad;
->>>>>>> 7776253ffabf614c2403f69b42a22289c5cc3055
 import Module.Autorizaciones.*;
 import Module.Anticipos.*;
-import Module.GestionDelRiesgo.*;
-import Module.Aseguramiento.*;
 import Module.CuentasMedicas.*;
 //import Module.ContratacionJuridica.*;
 import com.microsoft.playwright.*;
