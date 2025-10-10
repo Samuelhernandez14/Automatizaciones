@@ -420,4 +420,48 @@ public class aseguramiento {
             this.CERRAR_BUTTON = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Cerrar"));
         }
     }
+    
+    public static class ReportesLocatorsFiltros {
+        
+        // Localizadores
+        public final Locator ID_ARCHIVO_TEXTBOX;
+        public final Locator ID_ARCHIVO_HEADER;
+        public final Locator TIPO_ARCHIVO_COMBOBOX;
+        public final Locator NOMBRE_ARCHIVO_TEXTBOX;
+        public final Locator NOMBRE_ARCHIVO_HEADER;
+        public final Locator ESTADO_PROCESO_COMBOBOX;
+        public final Locator USUARIO_RESPONSABLE_TEXTBOX;
+        public final Locator USUARIO_RESPONSABLE_HEADER;
+
+        public ReportesLocatorsFiltros(Page page) {
+            this.ID_ARCHIVO_TEXTBOX = page.locator("[id=\"frmReportes:tablaRegistros:j_idt46\"]");
+            this.ID_ARCHIVO_HEADER = page.getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName("Id Archivo: activate to sort"));
+            this.TIPO_ARCHIVO_COMBOBOX = page.locator("[id=\"frmReportes:tablaRegistros:j_idt49_label\"]");
+            this.NOMBRE_ARCHIVO_TEXTBOX = page.locator("[id=\"frmReportes:tablaRegistros:j_idt61\"]");
+            this.NOMBRE_ARCHIVO_HEADER = page.getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName("Nombre Archivo: activate to"));
+            this.ESTADO_PROCESO_COMBOBOX = page.locator("[id=\"frmReportes:tablaRegistros:j_idt64_label\"]");
+            this.USUARIO_RESPONSABLE_TEXTBOX = page.locator("[id=\"frmReportes:tablaRegistros:j_idt83\"]");
+            this.USUARIO_RESPONSABLE_HEADER = page.getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName("Usuario Responsable: activate"));
+        }
+    }
+    
+    public static class ReportesLocatorsCrear {
+
+        // Localizadores
+        public final Locator CREAR_REPORTE_BUTTON;
+        public final Locator CREAR_REPORTE_DIALOG;
+        public final Locator TIPO_REPORTE_COMBOBOX;
+        public final Locator FECHA_INICIAL_TEXTBOX;
+        public final Locator FECHA_FINAL_TEXTBOX;
+        public final Locator GUARDAR_REPORTE_BUTTON;
+        
+        public ReportesLocatorsCrear(Page page) {
+            this.CREAR_REPORTE_BUTTON = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Crear Reporte"));
+            this.CREAR_REPORTE_DIALOG = page.getByRole(AriaRole.DIALOG, new Page.GetByRoleOptions().setName("Generar Reporte"));
+            this.TIPO_REPORTE_COMBOBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Tipo Reporte*"));
+            this.FECHA_INICIAL_TEXTBOX = page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Fecha Inicial*"));
+            this.FECHA_FINAL_TEXTBOX = page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Fecha Final*"));
+            this.GUARDAR_REPORTE_BUTTON = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Guardar"));
+        }
+    }
 }

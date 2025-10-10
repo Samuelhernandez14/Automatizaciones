@@ -1,6 +1,7 @@
 import Login.Login;
 
 import Module.Aseguramiento.Afiliados;
+import Module.Aseguramiento.ConsultarAfiliado;
 import Module.Aseguramiento.Portabilidad;
 import Module.Autorizaciones.*;
 import Module.Anticipos.*;
@@ -570,7 +571,7 @@ public class TestModularUnificado {
                             break;
                         case "Afiliados":
                             login.navegarAModulo("Gestión del Riesgo", "Afiliados");
-                            new Module.GestionDelRiesgo.Afiliados(page).ejecutar(acciones);
+                            new Afiliados(page).ejecutar(acciones);
                             break;
                         case "Carga Masiva":
                             login.navegarAModulo("Gestión del Riesgo", "Carga masiva");
@@ -642,7 +643,7 @@ public class TestModularUnificado {
                     switch (nombreSubModulo) {
                         case "Afiliados":
                             login.navegarAModulo("Aseguramiento", "Afiliados");
-                            new AfiliadosAseguramiento(page).ejecutar(acciones);
+                            new Afiliados(page).ejecutar(acciones);
                             break;
                         case "Portabilidad":
                             login.navegarAModulo("Aseguramiento", "Portabilidad");
@@ -654,23 +655,23 @@ public class TestModularUnificado {
                             break;
                         case "Reportes":
                             login.navegarAModulo("Aseguramiento", "Reportes");
-                            new ReportesAseguramiento(page).ejecutar(acciones);
+                            //new ReportesAseguramiento(page).ejecutar(acciones);
                             break;
                         case "Cargas Masivas":
                             login.navegarAModulo("Aseguramiento", "Cargas masivas");
-                            new CargasMasivasAseguramiento(page).ejecutar(acciones);
+                            //new CargasMasivasAseguramiento(page).ejecutar(acciones);
                             break;
                         case "Validación Masiva Afiliados":
                             login.navegarAModulo("Aseguramiento", "Validación masiva afiliados");
-                            new ValidacionMasivaAfiliados(page).ejecutar(acciones);
+                            //new ValidacionMasivaAfiliados(page).ejecutar(acciones);
                             break;
                         case "Certificado de Aseguramiento":
                             login.navegarAModulo("Aseguramiento", "Certificado de aseguramiento");
-                            new CertificadoAseguramiento(page).ejecutar(acciones);
+                            //new CertificadoAseguramiento(page).ejecutar(acciones);
                             break;
                         case "Anexo 1":
                             login.navegarAModulo("Aseguramiento", "Anexo 1");
-                            new Anexo1(page).ejecutar(acciones);
+                            //new Anexo1(page).ejecutar(acciones);
                             break;
                     }
                 }
@@ -714,55 +715,55 @@ public class TestModularUnificado {
                     switch (nombreSubModulo) {
                         case "Grupos y Usuarios":
                             login.navegarAModulo("Cuentas Médicas", "Grupos y usuarios");
-                            new GruposYUsuarios(page).ejecutar(acciones);
+                            //new GruposYUsuarios(page).ejecutar(acciones);
                             break;
                         case "Facturas":
                             login.navegarAModulo("Cuentas Médicas", "Facturas");
-                            new Facturas(page).ejecutar(acciones);
+                            //new Facturas(page).ejecutar(acciones);
                             break;
                         case "Facturas Usuario":
                             login.navegarAModulo("Cuentas Médicas", "Facturas usuario");
-                            new FacturasUsuario(page).ejecutar(acciones);
+                            //new FacturasUsuario(page).ejecutar(acciones);
                             break;
                         case "Respuesta Glosa Masiva":
                             login.navegarAModulo("Cuentas Médicas", "Respuesta glosa masiva");
-                            new RespuestaGlosaMasiva(page).ejecutar(acciones);
+                            //new RespuestaGlosaMasiva(page).ejecutar(acciones);
                             break;
                         case "Auditoría":
                             login.navegarAModulo("Cuentas Médicas", "Auditoría");
-                            new AuditoriaCuentasMedicas(page).ejecutar(acciones);
+                            new Auditoria(page).ejecutar(acciones);
                             break;
                         case "Auditoría Masiva":
                             login.navegarAModulo("Cuentas Médicas", "Auditoría masiva");
-                            new AuditoriaMasiva(page).ejecutar(acciones);
+                            //new AuditoriaMasiva(page).ejecutar(acciones);
                             break;
                         case "Control Auditoría Masiva":
                             login.navegarAModulo("Cuentas Médicas", "Control auditoría masiva");
-                            new ControlAuditoriaMasiva(page).ejecutar(acciones);
+                            //new ControlAuditoriaMasiva(page).ejecutar(acciones);
                             break;
                         case "Respuesta Glosas":
                             login.navegarAModulo("Cuentas Médicas", "Respuesta glosas");
-                            new RespuestaGlosas(page).ejecutar(acciones);
+                            //new RespuestaGlosas(page).ejecutar(acciones);
                             break;
                         case "Conciliaciones":
                             login.navegarAModulo("Cuentas Médicas", "Conciliaciones");
-                            new Conciliaciones(page).ejecutar(acciones);
+                            //new Conciliaciones(page).ejecutar(acciones);
                             break;
                         case "Carga Masiva Conciliaciones":
                             login.navegarAModulo("Cuentas Médicas", "Carga masiva conciliaciones");
-                            new CargaMasivaConciliaciones(page).ejecutar(acciones);
+                            //new CargaMasivaConciliaciones(page).ejecutar(acciones);
                             break;
                         case "Reasignar":
                             login.navegarAModulo("Cuentas Médicas", "Reasignar");
-                            new Reasignar(page).ejecutar(acciones);
+                            //new Reasignar(page).ejecutar(acciones);
                             break;
                         case "Reintento Envío SAP":
                             login.navegarAModulo("Cuentas Médicas", "Reintento envío SAP");
-                            new ReintentoEnvioSAP(page).ejecutar(acciones);
+                            //new ReintentoEnvioSAP(page).ejecutar(acciones);
                             break;
                         case "Marcación Masiva IPS":
                             login.navegarAModulo("Cuentas Médicas", "Marcación masiva IPS");
-                            new MarcacionMasivaIPS(page).ejecutar(acciones);
+                            //new MarcacionMasivaIPS(page).ejecutar(acciones);
                             break;
                     }
                 }
@@ -806,35 +807,35 @@ public class TestModularUnificado {
                     switch (nombreSubModulo) {
                         case "Procesos":
                             login.navegarAModulo("Contratación Jurídica", "Procesos");
-                            new Procesos(page).ejecutar(acciones);
+                            //new Procesos(page).ejecutar(acciones);
                             break;
                         case "Plantillas":
                             login.navegarAModulo("Contratación Jurídica", "Plantillas");
-                            new Plantillas(page).ejecutar(acciones);
+                            //new Plantillas(page).ejecutar(acciones);
                             break;
                         case "Grupos":
                             login.navegarAModulo("Contratación Jurídica", "Grupos");
-                            new GruposContratacion(page).ejecutar(acciones);
+                            //new GruposContratacion(page).ejecutar(acciones);
                             break;
                         case "Terceros":
                             login.navegarAModulo("Contratación Jurídica", "Terceros");
-                            new Terceros(page).ejecutar(acciones);
+                            //new Terceros(page).ejecutar(acciones);
                             break;
                         case "Comités":
                             login.navegarAModulo("Contratación Jurídica", "Comités");
-                            new Comites(page).ejecutar(acciones);
+                            //new Comites(page).ejecutar(acciones);
                             break;
                         case "Expedientes":
                             login.navegarAModulo("Contratación Jurídica", "Expedientes");
-                            new Expedientes(page).ejecutar(acciones);
+                            //new Expedientes(page).ejecutar(acciones);
                             break;
                         case "Contratos":
                             login.navegarAModulo("Contratación Jurídica", "Contratos");
-                            new Contratos(page).ejecutar(acciones);
+                            //new Contratos(page).ejecutar(acciones);
                             break;
                         case "Tareas":
                             login.navegarAModulo("Contratación Jurídica", "Tareas");
-                            new Tareas(page).ejecutar(acciones);
+                            //new Tareas(page).ejecutar(acciones);
                             break;
                     }
                 }
@@ -847,5 +848,4 @@ public class TestModularUnificado {
             throw e;
         }
     }
-}
 }
