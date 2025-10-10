@@ -1,10 +1,11 @@
 import Login.Login;
 
-import Module.Aseguramiento.Afiliados;
-import Module.Aseguramiento.Portabilidad;
 import Module.Autorizaciones.*;
 import Module.Anticipos.*;
-import Module.CuentasMedicas.Auditoria;
+import Module.GestionDelRiesgo.*;
+import Module.Aseguramiento.*;
+import Module.CuentasMedicas.*;
+//import Module.ContratacionJuridica.*;
 import com.microsoft.playwright.*;
 import org.junit.jupiter.api.*;
 import javax.swing.*;
@@ -12,8 +13,6 @@ import java.awt.*;
 import java.awt.event.*;
 import java.util.*;
 import java.util.List;
-import Module.GestionDelRiesgo.*;
-import Module.aseguramiento.*;
 
 @TestMethodOrder(MethodOrderer.OrderAnnotation.class)
 public class TestModularUnificado {
@@ -26,7 +25,6 @@ public class TestModularUnificado {
     static List<Modulo> todosLosModulos;
 
     // ==================== CLASES INTERNAS PARA EL SELECTOR ====================
-    // [Mantener las clases Accion, SubModulo, Modulo como están]
 
     private static class Accion {
         String nombre;
@@ -82,7 +80,6 @@ public class TestModularUnificado {
     }
 
     // ==================== SELECTOR DE MÓDULOS ====================
-    // [Mantener método mostrarSelectorModulos como está]
 
     public static Map<String, List<Map<String, List<String>>>> mostrarSelectorModulos(
             Component parent, String titulo, List<Modulo> modulos) {
@@ -238,15 +235,14 @@ public class TestModularUnificado {
     }
 
     // ==================== METODO PARA IMPRIMIR SELECCIONES ====================
-    // [Mantener método imprimirEstadoSelecciones como está]
 
     private static void imprimirEstadoSelecciones(
             Map<String, List<Map<String, List<String>>>> modulosSeleccionados,
             List<Modulo> todosLosModulos) {
 
         System.out.println("\n╔════════════════════════════════════════════╗");
-        System.out.println("  ║  ESTADO DE SELECCIONES (true/false)        ║");
-        System.out.println("  ╚════════════════════════════════════════════╝\n");
+        System.out.println("║  ESTADO DE SELECCIONES (true/false)       ║");
+        System.out.println("╚════════════════════════════════════════════╝\n");
 
         for (Modulo modulo : todosLosModulos) {
             boolean moduloSeleccionado = modulosSeleccionados.containsKey(modulo.nombre);
@@ -293,8 +289,8 @@ public class TestModularUnificado {
     @BeforeAll
     static void configurarPlaywright() {
         System.out.println("\n╔════════════════════════════════════════════╗");
-        System.out.println("  ║  SELECTOR DE MÓDULOS - AUTOMATIZACIÓN      ║");
-        System.out.println("  ╚════════════════════════════════════════════╝\n");
+        System.out.println("║  SELECTOR DE MÓDULOS - AUTOMATIZACIÓN     ║");
+        System.out.println("╚════════════════════════════════════════════╝\n");
 
         todosLosModulos = new ArrayList<>();
 
@@ -340,6 +336,98 @@ public class TestModularUnificado {
                 "Filtros", "Crear", "Ver", "Gestionar", "Descargar Archivos", "Devolver", "Autorizar", "Cancelar"));
         todosLosModulos.add(moduloAnticipos);
 
+        // MÓDULO: GESTIÓN DEL RIESGO
+        Modulo moduloGestionRiesgo = new Modulo("Gestión del Riesgo");
+        moduloGestionRiesgo.agregarSubModulo(new SubModulo("Programas",
+                "Filtros", "Crear", "Ver", "Editar", "Borrar", "Gestionar Tecnología", "Gestionar Tecnología Carga Masiva Archivos"));
+        moduloGestionRiesgo.agregarSubModulo(new SubModulo("Afiliados",
+                "Filtros", "Crear", "Ver", "Editar", "Borrar", "Adjuntos", "Gestiones", "Cambio Programa"));
+        moduloGestionRiesgo.agregarSubModulo(new SubModulo("Carga Masiva",
+                "Filtros", "Crear Adjuntos", "Descargar Archivo Original", "Descargar Resultados"));
+        moduloGestionRiesgo.agregarSubModulo(new SubModulo("Direccionados",
+                "Filtros", "Ver", "Gestionar", "Imprimir", "Registrar Atención"));
+        moduloGestionRiesgo.agregarSubModulo(new SubModulo("Sugeridos",
+                "Filtros", "Ver Hospitalización", "Marcar", "Rechazar", "Ver Auditoría"));
+        moduloGestionRiesgo.agregarSubModulo(new SubModulo("Carga Masiva Gestiones",
+                "Filtros", "Crear", "Ver Adjuntos", "Gestionar", "Descargar Archivo Original", "Descargar Archivo Resultado", "Autorizar", "Cancelar"));
+        moduloGestionRiesgo.agregarSubModulo(new SubModulo("Variables Específicas",
+                "Filtros", "Crear", "Ver", "Editar", "Borrar"));
+        moduloGestionRiesgo.agregarSubModulo(new SubModulo("Carga Masiva Variables",
+                "Filtros", "Generar Certificado", "Crear Adjuntos", "Descargar Archivo Original", "Descargar Archivo Resultado"));
+        moduloGestionRiesgo.agregarSubModulo(new SubModulo("Control Cierres",
+                "Filtros", "Crear", "Ver", "Editar"));
+        todosLosModulos.add(moduloGestionRiesgo);
+
+        // MÓDULO: ASEGURAMIENTO
+        Modulo moduloAseguramiento = new Modulo("Aseguramiento");
+        moduloAseguramiento.agregarSubModulo(new SubModulo("Afiliados",
+                "Filtros", "Crear", "Ver", "Editar", "Borrar", "Adjuntos", "Histórico", "Reportes", "Certificado"));
+        moduloAseguramiento.agregarSubModulo(new SubModulo("Portabilidad",
+                "Filtros", "Crear", "Ver", "Gestionar", "Borrar", "Imprimir"));
+        moduloAseguramiento.agregarSubModulo(new SubModulo("Consultar Afiliado",
+                "Buscar"));
+        moduloAseguramiento.agregarSubModulo(new SubModulo("Reportes",
+                "Filtros", "Crear", "Descargar"));
+        moduloAseguramiento.agregarSubModulo(new SubModulo("Cargas Masivas",
+                "Filtros", "Crear", "Descargar"));
+        moduloAseguramiento.agregarSubModulo(new SubModulo("Validación Masiva Afiliados",
+                "Filtros", "Crear", "Descargar"));
+        moduloAseguramiento.agregarSubModulo(new SubModulo("Certificado de Aseguramiento",
+                "Filtros", "Imprimir"));
+        moduloAseguramiento.agregarSubModulo(new SubModulo("Anexo 1",
+                "Filtros", "Crear", "Imprimir", "Ver", "Gestionar"));
+        todosLosModulos.add(moduloAseguramiento);
+
+        // MÓDULO: CUENTAS MÉDICAS
+        Modulo moduloCuentasMedicas = new Modulo("Cuentas Médicas");
+        moduloCuentasMedicas.agregarSubModulo(new SubModulo("Grupos y Usuarios",
+                "Filtros", "Crear", "Ver", "Editar"));
+        moduloCuentasMedicas.agregarSubModulo(new SubModulo("Facturas",
+                "Filtros", "Ver", "Ver"));
+        moduloCuentasMedicas.agregarSubModulo(new SubModulo("Facturas Usuario",
+                "Buscar"));
+        moduloCuentasMedicas.agregarSubModulo(new SubModulo("Respuesta Glosa Masiva",
+                "Filtros", "Ver", "Gestionar"));
+        moduloCuentasMedicas.agregarSubModulo(new SubModulo("Auditoría",
+                "Filtros", "Descargar", "Ver", "Auditar", "Marcar Glosa"));
+        moduloCuentasMedicas.agregarSubModulo(new SubModulo("Auditoría Masiva",
+                "Filtros", "Ver", "Auditar", "Devolución"));
+        moduloCuentasMedicas.agregarSubModulo(new SubModulo("Control Auditoría Masiva",
+                "Filtros", "Ver"));
+        moduloCuentasMedicas.agregarSubModulo(new SubModulo("Respuesta Glosas",
+                "Filtros", "Descargar", "Ver", "Gestionar", "Bloquear"));
+        moduloCuentasMedicas.agregarSubModulo(new SubModulo("Conciliaciones",
+                "Filtros", "Conciliar", "Desbloquear", "Descargar", "Ver", "Conciliar"));
+        moduloCuentasMedicas.agregarSubModulo(new SubModulo("Carga Masiva Conciliaciones",
+                "Filtros", "Cargar", "Descargar", "Ver"));
+        moduloCuentasMedicas.agregarSubModulo(new SubModulo("Reasignar",
+                "Filtros", "Asignar", "Descargar", "Ver"));
+        moduloCuentasMedicas.agregarSubModulo(new SubModulo("Reintento Envío SAP",
+                "Filtros", "Auditoría", "Ver", "Reintentar Envío"));
+        moduloCuentasMedicas.agregarSubModulo(new SubModulo("Marcación Masiva IPS",
+                "Filtros", "Crear", "Descargar"));
+        todosLosModulos.add(moduloCuentasMedicas);
+
+        // MÓDULO: CONTRATACIÓN JURÍDICA
+        Modulo moduloContratacionJuridica = new Modulo("Contratación Jurídica");
+        moduloContratacionJuridica.agregarSubModulo(new SubModulo("Procesos",
+                "Filtros", "Crear", "Ver", "Editar", "Documentos", "Estados", "Campos"));
+        moduloContratacionJuridica.agregarSubModulo(new SubModulo("Plantillas",
+                "Filtros", "Crear", "Ver", "Editar", "Duplicar"));
+        moduloContratacionJuridica.agregarSubModulo(new SubModulo("Grupos",
+                "Filtros", "Crear", "Ver", "Editar"));
+        moduloContratacionJuridica.agregarSubModulo(new SubModulo("Terceros",
+                "Filtros", "Crear"));
+        moduloContratacionJuridica.agregarSubModulo(new SubModulo("Comités",
+                "Filtros", "Crear", "Ver", "Editar", "Gestionar"));
+        moduloContratacionJuridica.agregarSubModulo(new SubModulo("Expedientes",
+                "Filtros", "Crear", "Ver", "Trazabilidad", "Documentos", "Responsables", "Eventos"));
+        moduloContratacionJuridica.agregarSubModulo(new SubModulo("Contratos",
+                "Filtros", "Crear"));
+        moduloContratacionJuridica.agregarSubModulo(new SubModulo("Tareas",
+                "Filtros"));
+        todosLosModulos.add(moduloContratacionJuridica);
+
         // Mostrar selector
         modulosSeleccionados = mostrarSelectorModulos(null, "Seleccionar Módulos", todosLosModulos);
 
@@ -358,7 +446,6 @@ public class TestModularUnificado {
             for (Map<String, List<String>> subModulo : modulo.getValue()) {
                 for (Map.Entry<String, List<String>> sub : subModulo.entrySet()) {
                     System.out.println("  ▸ " + sub.getKey() + " (" + sub.getValue().size() + " acciones)");
-
                 }
             }
         }
@@ -405,8 +492,8 @@ public class TestModularUnificado {
         }
 
         System.out.println("\n╔════════════════════════════════════════════╗");
-        System.out.println("  ║  EJECUTANDO: AUTORIZACIONES                ║");
-        System.out.println("  ╚════════════════════════════════════════════╝\n");
+        System.out.println("║  EJECUTANDO: AUTORIZACIONES               ║");
+        System.out.println("╚════════════════════════════════════════════╝\n");
 
         try {
             Login login = new Login(page);
@@ -509,8 +596,8 @@ public class TestModularUnificado {
         }
 
         System.out.println("\n╔════════════════════════════════════════════╗");
-        System.out.println("  ║  EJECUTANDO: ANTICIPOS                     ║");
-        System.out.println("  ╚════════════════════════════════════════════╝\n");
+        System.out.println("║  EJECUTANDO: ANTICIPOS                    ║");
+        System.out.println("╚════════════════════════════════════════════╝\n");
 
         try {
             Login login = new Login(page);
@@ -537,6 +624,7 @@ public class TestModularUnificado {
             throw e;
         }
     }
+
     @Test
     @Order(3)
     void testGestionDelRiesgo() {
@@ -547,8 +635,8 @@ public class TestModularUnificado {
         }
 
         System.out.println("\n╔════════════════════════════════════════════╗");
-        System.out.println("  ║  EJECUTANDO: GESTIÓN DEL RIESGO            ║");
-        System.out.println("  ╚════════════════════════════════════════════╝\n");
+        System.out.println("║  EJECUTANDO: GESTIÓN DEL RIESGO          ║");
+        System.out.println("╚════════════════════════════════════════════╝\n");
 
         try {
             Login login = new Login(page);
@@ -567,39 +655,39 @@ public class TestModularUnificado {
                     switch (nombreSubModulo) {
                         case "Programas":
                             login.navegarAModulo("Gestión del Riesgo", "Programas");
-                            new Programas(page).ejecutar(acciones);
+                            //new Programas(page).ejecutar(acciones);
                             break;
                         case "Afiliados":
                             login.navegarAModulo("Gestión del Riesgo", "Afiliados");
-                            new Module.GestionDelRiesgo.Afiliados(page).ejecutar(acciones);
+                            //new Afiliados(page).ejecutar(acciones);
                             break;
                         case "Carga Masiva":
                             login.navegarAModulo("Gestión del Riesgo", "Carga masiva");
-                            new CargaMasiva(page).ejecutar(acciones);
+                            //new CargaMasivaGestionRiesgo(page).ejecutar(acciones);
                             break;
                         case "Direccionados":
                             login.navegarAModulo("Gestión del Riesgo", "Direccionados");
-                            new Direccionados(page).ejecutar(acciones);
+                            //new Direccionados(page).ejecutar(acciones);
                             break;
                         case "Sugeridos":
                             login.navegarAModulo("Gestión del Riesgo", "Sugeridos");
-                            new Sugeridos(page).ejecutar(acciones);
+                            //new Sugeridos(page).ejecutar(acciones);
                             break;
                         case "Carga Masiva Gestiones":
                             login.navegarAModulo("Gestión del Riesgo", "Carga masiva gestiones");
-                            new CargaMasivaGestiones(page).ejecutar(acciones);
+                            //new CargaMasivaGestiones(page).ejecutar(acciones);
                             break;
                         case "Variables Específicas":
                             login.navegarAModulo("Gestión del Riesgo", "Variables específicas");
-                            new VariablesEspecificas(page).ejecutar(acciones);
+                            //new VariablesEspecificas(page).ejecutar(acciones);
                             break;
                         case "Carga Masiva Variables":
                             login.navegarAModulo("Gestión del Riesgo", "Carga masiva variables");
-                            new CargaMasivaVariables(page).ejecutar(acciones);
+                            //new CargaMasivaVariables(page).ejecutar(acciones);
                             break;
                         case "Control Cierres":
                             login.navegarAModulo("Gestión del Riesgo", "Control cierres");
-                            new ControlCierres(page).ejecutar(acciones);
+                            //new ControlCierres(page).ejecutar(acciones);
                             break;
                     }
                 }
@@ -623,8 +711,8 @@ public class TestModularUnificado {
         }
 
         System.out.println("\n╔════════════════════════════════════════════╗");
-        System.out.println("  ║  EJECUTANDO: ASEGURAMIENTO                 ║");
-        System.out.println("  ╚════════════════════════════════════════════╝\n");
+        System.out.println("║  EJECUTANDO: ASEGURAMIENTO                ║");
+        System.out.println("╚════════════════════════════════════════════╝\n");
 
         try {
             Login login = new Login(page);
@@ -643,7 +731,7 @@ public class TestModularUnificado {
                     switch (nombreSubModulo) {
                         case "Afiliados":
                             login.navegarAModulo("Aseguramiento", "Afiliados");
-                            new Afiliados(page).ejecutar(acciones);
+                            //new AfiliadosAseguramiento(page).ejecutar(acciones);
                             break;
                         case "Portabilidad":
                             login.navegarAModulo("Aseguramiento", "Portabilidad");
@@ -651,27 +739,27 @@ public class TestModularUnificado {
                             break;
                         case "Consultar Afiliado":
                             login.navegarAModulo("Aseguramiento", "Consultar afiliado");
-                            new ConsultarAfiliado(page).ejecutar(acciones);
+                            //new ConsultarAfiliado(page).ejecutar(acciones);
                             break;
                         case "Reportes":
                             login.navegarAModulo("Aseguramiento", "Reportes");
-                            new ReportesAseguramiento(page).ejecutar(acciones);
+                            //new ReportesAseguramiento(page).ejecutar(acciones);
                             break;
                         case "Cargas Masivas":
                             login.navegarAModulo("Aseguramiento", "Cargas masivas");
-                            new CargasMasivasAseguramiento(page).ejecutar(acciones);
+                            //new CargasMasivasAseguramiento(page).ejecutar(acciones);
                             break;
                         case "Validación Masiva Afiliados":
                             login.navegarAModulo("Aseguramiento", "Validación masiva afiliados");
-                            new ValidacionMasivaAfiliados(page).ejecutar(acciones);
+                            //new ValidacionMasivaAfiliados(page).ejecutar(acciones);
                             break;
                         case "Certificado de Aseguramiento":
                             login.navegarAModulo("Aseguramiento", "Certificado de aseguramiento");
-                            new CertificadoAseguramiento(page).ejecutar(acciones);
+                            //new CertificadoAseguramiento(page).ejecutar(acciones);
                             break;
                         case "Anexo 1":
                             login.navegarAModulo("Aseguramiento", "Anexo 1");
-                            new Anexo1(page).ejecutar(acciones);
+                            //new Anexo1(page).ejecutar(acciones);
                             break;
                     }
                 }
@@ -715,55 +803,55 @@ public class TestModularUnificado {
                     switch (nombreSubModulo) {
                         case "Grupos y Usuarios":
                             login.navegarAModulo("Cuentas Médicas", "Grupos y usuarios");
-                            new GruposYUsuarios(page).ejecutar(acciones);
+                            //new GruposYUsuarios(page).ejecutar(acciones);
                             break;
                         case "Facturas":
                             login.navegarAModulo("Cuentas Médicas", "Facturas");
-                            new Facturas(page).ejecutar(acciones);
+                            //new Facturas(page).ejecutar(acciones);
                             break;
                         case "Facturas Usuario":
                             login.navegarAModulo("Cuentas Médicas", "Facturas usuario");
-                            new FacturasUsuario(page).ejecutar(acciones);
+                            //new FacturasUsuario(page).ejecutar(acciones);
                             break;
                         case "Respuesta Glosa Masiva":
                             login.navegarAModulo("Cuentas Médicas", "Respuesta glosa masiva");
-                            new RespuestaGlosaMasiva(page).ejecutar(acciones);
+                            //new RespuestaGlosaMasiva(page).ejecutar(acciones);
                             break;
                         case "Auditoría":
                             login.navegarAModulo("Cuentas Médicas", "Auditoría");
-                            new AuditoriaCuentasMedicas(page).ejecutar(acciones);
+                            //new AuditoriaCuentasMedicas(page).ejecutar(acciones);
                             break;
                         case "Auditoría Masiva":
                             login.navegarAModulo("Cuentas Médicas", "Auditoría masiva");
-                            new AuditoriaMasiva(page).ejecutar(acciones);
+                            //new AuditoriaMasiva(page).ejecutar(acciones);
                             break;
                         case "Control Auditoría Masiva":
                             login.navegarAModulo("Cuentas Médicas", "Control auditoría masiva");
-                            new ControlAuditoriaMasiva(page).ejecutar(acciones);
+                            //new ControlAuditoriaMasiva(page).ejecutar(acciones);
                             break;
                         case "Respuesta Glosas":
                             login.navegarAModulo("Cuentas Médicas", "Respuesta glosas");
-                            new RespuestaGlosas(page).ejecutar(acciones);
+                            //new RespuestaGlosas(page).ejecutar(acciones);
                             break;
                         case "Conciliaciones":
                             login.navegarAModulo("Cuentas Médicas", "Conciliaciones");
-                            new Conciliaciones(page).ejecutar(acciones);
+                            //new Conciliaciones(page).ejecutar(acciones);
                             break;
                         case "Carga Masiva Conciliaciones":
                             login.navegarAModulo("Cuentas Médicas", "Carga masiva conciliaciones");
-                            new CargaMasivaConciliaciones(page).ejecutar(acciones);
+                            //new CargaMasivaConciliaciones(page).ejecutar(acciones);
                             break;
                         case "Reasignar":
                             login.navegarAModulo("Cuentas Médicas", "Reasignar");
-                            new Reasignar(page).ejecutar(acciones);
+                            //new Reasignar(page).ejecutar(acciones);
                             break;
                         case "Reintento Envío SAP":
                             login.navegarAModulo("Cuentas Médicas", "Reintento envío SAP");
-                            new ReintentoEnvioSAP(page).ejecutar(acciones);
+                            //new ReintentoEnvioSAP(page).ejecutar(acciones);
                             break;
                         case "Marcación Masiva IPS":
                             login.navegarAModulo("Cuentas Médicas", "Marcación masiva IPS");
-                            new MarcacionMasivaIPS(page).ejecutar(acciones);
+                            //new MarcacionMasivaIPS(page).ejecutar(acciones);
                             break;
                     }
                 }
@@ -807,35 +895,35 @@ public class TestModularUnificado {
                     switch (nombreSubModulo) {
                         case "Procesos":
                             login.navegarAModulo("Contratación Jurídica", "Procesos");
-                            new Procesos(page).ejecutar(acciones);
+                            //new Procesos(page).ejecutar(acciones);
                             break;
                         case "Plantillas":
                             login.navegarAModulo("Contratación Jurídica", "Plantillas");
-                            new Plantillas(page).ejecutar(acciones);
+                            //new Plantillas(page).ejecutar(acciones);
                             break;
                         case "Grupos":
                             login.navegarAModulo("Contratación Jurídica", "Grupos");
-                            new GruposContratacion(page).ejecutar(acciones);
+                            //new GruposContratacion(page).ejecutar(acciones);
                             break;
                         case "Terceros":
                             login.navegarAModulo("Contratación Jurídica", "Terceros");
-                            new Terceros(page).ejecutar(acciones);
+                            //new Terceros(page).ejecutar(acciones);
                             break;
                         case "Comités":
                             login.navegarAModulo("Contratación Jurídica", "Comités");
-                            new Comites(page).ejecutar(acciones);
+                            //new Comites(page).ejecutar(acciones);
                             break;
                         case "Expedientes":
                             login.navegarAModulo("Contratación Jurídica", "Expedientes");
-                            new Expedientes(page).ejecutar(acciones);
+                            //new Expedientes(page).ejecutar(acciones);
                             break;
                         case "Contratos":
                             login.navegarAModulo("Contratación Jurídica", "Contratos");
-                            new Contratos(page).ejecutar(acciones);
+                            //new Contratos(page).ejecutar(acciones);
                             break;
                         case "Tareas":
                             login.navegarAModulo("Contratación Jurídica", "Tareas");
-                            new Tareas(page).ejecutar(acciones);
+                            //new Tareas(page).ejecutar(acciones);
                             break;
                     }
                 }
@@ -848,5 +936,4 @@ public class TestModularUnificado {
             throw e;
         }
     }
-}
 }

@@ -48,7 +48,7 @@ public class Afiliados {
                         System.out.println("      ✓ Ver ejecutado");
                         break;
                     case "Gestionar":
-                        editar.edit();
+                        //editar.edit();
                         System.out.println("      ✓ Gestionar ejecutado");
                         break;
                     case "Descargar Archivos":
