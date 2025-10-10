@@ -19,12 +19,14 @@ import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertTha
 public class CreateAseguramiento {
     private final aseguramiento.AfiliadosLocatorsCrear locatorsAfiliadosCrear;
     private final aseguramiento.PortabilidadLocatorsCrear locatorsPortabilidadCrear;
+    private final aseguramiento.ReportesLocatorsCrear locatorsReportesCrear;
     private final CrearUtils crearUtils;
 
 
     public CreateAseguramiento(Page page) {
         this.locatorsAfiliadosCrear = new aseguramiento.AfiliadosLocatorsCrear(page);
         this.locatorsPortabilidadCrear = new aseguramiento.PortabilidadLocatorsCrear(page);
+        this.locatorsReportesCrear = new aseguramiento.ReportesLocatorsCrear(page);
         this.crearUtils = new CrearUtils(page);
     }
 
@@ -723,6 +725,25 @@ public class CreateAseguramiento {
 
         //Guardar
         locatorsPortabilidadCrear.GUARDAR_PORTABILIDAD_BUTTON.click();
+    }
+
+    public void Reportes(Page page) {
+        locatorsReportesCrear.CREAR_REPORTE_BUTTON.click();
+        assertThat(locatorsReportesCrear.CREAR_REPORTE_DIALOG).isVisible();
+        System.out.println("✅ Ventana Crear Reporte abierta");
+
+        // Tipo reporte
+        List<String> tipos = Arrays.asList(
+                "Afiliados Nuevos (MS)", "Novedades de Afiliado (NS)", "Solicitud Traslado de Afiliado (S1)",
+                "Portabilidad", "Digitado por Usuario", "Encuestas Afiliados"
+        );
+        crearUtils.fillDropDownMenu(
+                tipos,
+                locatorsReportesCrear.TIPO_REPORTE_COMBOBOX,
+                "Tipo Reporte"
+        );
+
+
     }
 
 }

@@ -1,5 +1,11 @@
 import Login.Login;
 
+<<<<<<< HEAD
+=======
+import Module.Aseguramiento.Afiliados;
+import Module.Aseguramiento.ConsultarAfiliado;
+import Module.Aseguramiento.Portabilidad;
+>>>>>>> 7776253ffabf614c2403f69b42a22289c5cc3055
 import Module.Autorizaciones.*;
 import Module.Anticipos.*;
 import Module.GestionDelRiesgo.*;
@@ -659,7 +665,7 @@ public class TestModularUnificado {
                             break;
                         case "Afiliados":
                             login.navegarAModulo("Gestión del Riesgo", "Afiliados");
-                            //new Afiliados(page).ejecutar(acciones);
+                            new Afiliados(page).ejecutar(acciones);
                             break;
                         case "Carga Masiva":
                             login.navegarAModulo("Gestión del Riesgo", "Carga masiva");
@@ -731,7 +737,7 @@ public class TestModularUnificado {
                     switch (nombreSubModulo) {
                         case "Afiliados":
                             login.navegarAModulo("Aseguramiento", "Afiliados");
-                            //new AfiliadosAseguramiento(page).ejecutar(acciones);
+                            new Afiliados(page).ejecutar(acciones);
                             break;
                         case "Portabilidad":
                             login.navegarAModulo("Aseguramiento", "Portabilidad");
@@ -819,7 +825,7 @@ public class TestModularUnificado {
                             break;
                         case "Auditoría":
                             login.navegarAModulo("Cuentas Médicas", "Auditoría");
-                            //new AuditoriaCuentasMedicas(page).ejecutar(acciones);
+                            new Auditoria(page).ejecutar(acciones);
                             break;
                         case "Auditoría Masiva":
                             login.navegarAModulo("Cuentas Médicas", "Auditoría masiva");
@@ -937,3 +943,4 @@ public class TestModularUnificado {
         }
     }
 }
+

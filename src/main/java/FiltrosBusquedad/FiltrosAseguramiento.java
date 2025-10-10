@@ -13,12 +13,14 @@ public class FiltrosAseguramiento {
 
     private final aseguramiento.AfiliadosLocatorsFiltros locatorsAfiliadosFiltros;
     private final aseguramiento.PortabilidadLocatorsFiltros locatorsPortabilidadFiltros;
+    private final aseguramiento.ReportesLocatorsFiltros locatorsReportesFiltros;
     private final FiltrosUtils filtrosUtils;
 
     // The constructor initializes the Page, Locators, and the utility class.
     public FiltrosAseguramiento(Page page) {
         this.locatorsAfiliadosFiltros = new aseguramiento.AfiliadosLocatorsFiltros(page);
-        this.locatorsPortabilidadFiltros =new aseguramiento.PortabilidadLocatorsFiltros(page);
+        this.locatorsPortabilidadFiltros = new aseguramiento.PortabilidadLocatorsFiltros(page);
+        this.locatorsReportesFiltros = new aseguramiento.ReportesLocatorsFiltros(page);
         this.filtrosUtils = new FiltrosUtils(page);
     }
 
@@ -299,6 +301,59 @@ public class FiltrosAseguramiento {
                 locatorsPortabilidadFiltros.ORIGEN_SOLICITUD_COMBOBOX,
                 "//*[@id=\"frmPortabilidad:tablaRegistros_data\"]/tr[1]/td[15]/span[2]",
                 "Origen portabilidad"
+        );
+    }
+
+    public void Reportes() {
+        // ID archivo
+        filtrosUtils.applyAndValidateMultipleTextFieldFilter(
+                locatorsReportesFiltros.ID_ARCHIVO_HEADER,
+                locatorsReportesFiltros.ID_ARCHIVO_TEXTBOX,
+                "800",
+                "//*[@id=\"frmReportes:tablaRegistros_data\"]/tr[1]/td[2]/span[2]",
+                "ID archivo"
+        );
+
+        // Tipo de Archivo
+        List<String> tipos = Arrays.asList(
+                "Afiliados Nuevos (MS)", "Novedades de Afiliado (NS)", "Solicitud Traslado de Afiliado (S1)",
+                "Portabilidad", "Digitado por Usuario", "Encuestas Afiliados", "Actualización de Datos",
+                "Reporte Afiliados - Respaldo"
+        );
+        filtrosUtils.applyAndValidateDropdownFilter(
+                tipos,
+                locatorsReportesFiltros.TIPO_ARCHIVO_COMBOBOX,
+                "//*[@id=\"frmReportes:tablaRegistros_data\"]/tr[1]/td[3]/span[2]",
+                "Tipo de archivo"
+        );
+
+        // Nombre de Archivo
+        filtrosUtils.applyAndValidateMultipleTextFieldFilter(
+                locatorsReportesFiltros.NOMBRE_ARCHIVO_HEADER,
+                locatorsReportesFiltros.NOMBRE_ARCHIVO_TEXTBOX,
+                "NSEPSS4012082025_806",
+                "//*[@id=\"frmReportes:tablaRegistros_data\"]/tr[1]/td[4]/span[2]",
+                "Nombre de Archivo"
+        );
+
+        // Estado del proceso
+        List<String> estados = Arrays.asList(
+                "En Proceso", "Procesado", "Rechazado"
+        );
+        filtrosUtils.applyAndValidateDropdownFilter(
+                estados,
+                locatorsReportesFiltros.ESTADO_PROCESO_COMBOBOX,
+                "//*[@id=\"frmReportes:tablaRegistros_data\"]/tr[1]/td[5]/span[2]",
+                "Estado del proceso"
+        );
+
+        // Usuario responsable
+        filtrosUtils.applyAndValidateMultipleTextFieldFilter(
+                locatorsReportesFiltros.USUARIO_RESPONSABLE_HEADER,
+                locatorsReportesFiltros.USUARIO_RESPONSABLE_TEXTBOX,
+                "dpiedrar (DAVID PIEDRAHITA RIOS)",
+                "//*[@id=\"frmReportes:tablaRegistros_data\"]/tr[1]/td[11]/span[2]",
+                "Usuario Responsable"
         );
     }
 }

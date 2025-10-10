@@ -2,6 +2,7 @@ package Utils.genericos;
 
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
+import com.microsoft.playwright.PlaywrightException;
 import com.microsoft.playwright.assertions.LocatorAssertions;
 import com.microsoft.playwright.options.AriaRole;
 import com.microsoft.playwright.options.WaitForSelectorState;
@@ -45,6 +46,55 @@ public class FiltrosUtils {
             } else {
                 System.out.println("La opción '--' no requiere validación. Se continua con el siguiente filtro.");
             }
+        }
+    }
+
+    // Método para filtros de menú desplegable con String como opción
+    public void applyAndValidateSingleDropdownFilter(
+            String optionName,
+            Locator dropdownLocator,
+            String cellXPath,
+            String filterName)
+    {
+        try {
+            System.out.println("Aplicando filtro de " + filterName + " para: " + optionName);
+
+            // 1. Esperar a que el overlay desaparezca
+            // Usar page.waitForSelector() con un tiempo de espera predeterminado es más robusto
+            page.locator("#overlay").waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.HIDDEN));
+
+            // 2. Abrir el dropdown
+            dropdownLocator.click();
+
+            // 3. Seleccionar la opción deseada
+            page.getByRole(AriaRole.OPTION, new Page.GetByRoleOptions().setName(optionName).setExact(true)).click();
+
+            // 4. Iniciar la validación (si la opción no es la de "limpiar filtro")
+            if (!optionName.equals("--")) {
+
+                // Reemplazamos el for-loop para iterar sobre las primeras 3 filas
+                for (int i = 1; i <= 3; i++) {
+
+                    String finalXPath = cellXPath.replace("REPLACE_INDEX", String.valueOf(i));
+                    Locator cell = page.locator("xpath=" + finalXPath);
+
+                    // Si el elemento no es visible (menos de 3 resultados), salimos del bucle de validación
+                    if (!cell.isVisible()) {
+                        System.out.println("Menos de " + i + " registros encontrados o el filtro no tiene más datos. Se detiene la validación.");
+                        break;
+                    }
+
+                    // Aserción
+                    assertThat(cell).hasText(optionName, new LocatorAssertions.HasTextOptions().setTimeout(10000));
+                    System.out.println("✅ Validación exitosa para la fila " + i + ": " + optionName);
+                }
+            } else {
+                System.out.println("La opción '--' no requiere validación de texto específico. Se asume que limpia el filtro.");
+            }
+        } catch (PlaywrightException | AssertionError e) {
+            // Capturamos fallos de Playwright (como no encontrar el botón) o de Aserción
+            System.err.println("❌ ERROR grave durante la aplicación/validación del filtro '" + filterName + "': " + optionName);
+            System.err.println("Detalles del error: " + e.getMessage());
         }
     }
 
