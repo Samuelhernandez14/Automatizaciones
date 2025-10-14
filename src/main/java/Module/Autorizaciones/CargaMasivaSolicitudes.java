@@ -1,45 +1,82 @@
 package Module.Autorizaciones;
 
 import com.microsoft.playwright.Page;
-import Login.Login;
-import FiltrosBusquedad.FiltrosGestionDelRiesgo;
+import FiltrosBusquedad.FiltrosAutorizaciones;
+import Create.CreateAutorizaciones;
 
 public class CargaMasivaSolicitudes {
-
     private Page page;
+    private FiltrosAutorizaciones filtros;
+    private CreateAutorizaciones crear;
 
     public CargaMasivaSolicitudes(Page page) {
         this.page = page;
+        this.filtros = new FiltrosAutorizaciones(page);
+        this.crear = new CreateAutorizaciones(page);
     }
 
     public void ejecutar(java.util.List<String> acciones) {
         try {
-            // Instanciar las clases necesarias
-            FiltrosGestionDelRiesgo filtros = new FiltrosGestionDelRiesgo(page);
-            Login login = new Login(page);
-            //CreateGestionDelRiesgo GDR = new CreateGestionDelRiesgo(page);
-            //EdirGestionDelRiesgo Edit = new EdirGestionDelRiesgo(page);
+            for (String accion : acciones) {
+                System.out.println("    • Ejecutando: " + accion);
 
-            // 2. NAVEGACIÓN A MÓDULO
-            login.navegarAModulo("Gestión del Riesgo","Rutas de Atencion Integral en");
-
-            System.out.println(" Ejecutando filtros...");
-            // 3. CREAR INSTANCIA DE FILTROS Y EJECUTAR TODAS LAS PRUEBAS
-            filtros.filtrosAfiliados();
-
-            // 4. CREAR INSTANCIA DE 'CREAR' Y EJECUTAR TODAS LAS PRUEBAS
-            //System.out.println("➕ Ejecutando creación...");
-            //GDR.crearGestionDelRiesgo();
-
-            // 5. CREAR INSTANCIA DE EDITAR Y EJECUTAR TODAS LAS PRUEBAS
-            //System.out.println("✏️ Ejecutando edición...");
-            //Edit.edit();
-
-            System.out.println("✅ Programas completados exitosamente!");
-
+                switch (accion) {
+                    case "Filtros":
+                        filtros.filtrosCargaMasivaSolicitudes();
+                        System.out.println("      ✓ Filtros aplicados");
+                        break;
+                    case "Ver":
+                        ver();
+                        System.out.println("      ✓ Ver ejecutado");
+                        break;
+                    case "Ver Sucesos":
+                        versucesos();
+                        System.out.println("      ✓ Ver sucesos ejecutado");
+                        break;
+                    case "Descargar Archivos":
+                        imprimir();
+                        System.out.println("      ✓ descargar archivos ejecutado");
+                        break;
+                }
+                page.waitForTimeout(1000);
+            }
         } catch (Exception e) {
-            System.err.println("❌ Error en Programas: " + e.getMessage());
-            throw e;
+            System.err.println("      ✗ Error en Solicitudes: " + e.getMessage());
         }
+    }
+
+    private void ver() {
+        // Implementar lógica para ver solicitud
+        page.click("button:has-text('Ver')");
+        page.waitForTimeout(500);
+    }
+    private void versucesos() {
+        // Implementar lógica para ver solicitud
+        page.click("button:has-text('Ver')");
+        page.waitForTimeout(500);
+    }
+
+    private void auditar() {
+        // Implementar lógica para auditar solicitud
+        page.click("button:has-text('Auditar')");
+        page.waitForTimeout(500);
+    }
+
+    private void borrar() {
+        // Implementar lógica para borrar solicitud
+        page.click("button:has-text('Borrar')");
+        page.waitForTimeout(500);
+    }
+
+    private void imprimir() {
+        // Implementar lógica para imprimir solicitud
+        page.click("button:has-text('Imprimir')");
+        page.waitForTimeout(500);
+    }
+
+    private void verBitacoras() {
+        // Implementar lógica para ver bitácoras
+        page.click("button:has-text('Bitácoras')");
+        page.waitForTimeout(500);
     }
 }

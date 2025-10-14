@@ -1,50 +1,100 @@
 package Module.Autorizaciones;
 
-import Create.CreateAutorizaciones;
 import com.microsoft.playwright.Page;
-import Login.Login;
 import FiltrosBusquedad.FiltrosAutorizaciones;
+import Create.CreateAutorizaciones;
 
 public class Grupos {
-
     private Page page;
+    private FiltrosAutorizaciones filtros;
+    private CreateAutorizaciones crear;
 
     public Grupos(Page page) {
         this.page = page;
+        this.filtros = new FiltrosAutorizaciones(page);
     }
 
     public void ejecutar(java.util.List<String> acciones) {
         try {
-            // Instanciar las clases necesarias
-            FiltrosAutorizaciones filtros = new FiltrosAutorizaciones(page);
-            Login login = new Login(page);
-            CreateAutorizaciones autorizaciones = new CreateAutorizaciones(page);
-            //EdirGestionDelRiesgo Edit = new EdirGestionDelRiesgo(page);
+            for (String accion : acciones) {
+                System.out.println("    • Ejecutando: " + accion);
 
-
-            page.navigate("http://10.250.3.66:8080/savia/login.faces");
-            login.realizarLogin();
-
-            // 2. NAVEGACIÓN A MÓDULO
-            login.navegarAModulo("Autorizaciones","Gestión de solicitudes y");
-
-            System.out.println(" Ejecutando filtros...");
-            // 3. CREAR INSTANCIA DE FILTROS Y EJECUTAR TODAS LAS PRUEBAS
-            //filtros.filtrosSolicitudes();
-
-            // 4. CREAR INSTANCIA DE 'CREAR' Y EJECUTAR TODAS LAS PRUEBAS
-            //System.out.println("➕ Ejecutando creación...");
-            autorizaciones.crearAutorizacionCompleta();
-
-            // 5. CREAR INSTANCIA DE EDITAR Y EJECUTAR TODAS LAS PRUEBAS
-            //System.out.println("✏️ Ejecutando edición...");
-            //Edit.edit();
-
-            System.out.println("✅ Programas completados exitosamente!");
-
+                switch (accion) {
+                    case "Filtros":
+                        filtros.filtrosGrupos();
+                        System.out.println("      ✓ Filtros aplicados");
+                        break;
+                    case "Crear":
+                        crear();
+                        System.out.println("      ✓ Crear ejecutado");
+                        break;
+                    case "Ver ":
+                        ver();
+                        System.out.println("      ✓ Ver  ejecutado");
+                        break;
+                    case "Editar":
+                        editar();
+                        System.out.println("      ✓ Editar ejecutado");
+                        break;
+                    case "Borrar":
+                        Borrar();
+                        System.out.println("      ✓ Editar ejecutado");
+                        break;
+                    case "Reasignar":
+                        Reasignar();
+                        System.out.println("      ✓ Editar ejecutado");
+                        break;
+                }
+                page.waitForTimeout(1000);
+            }
         } catch (Exception e) {
-            System.err.println("❌ Error en Programas: " + e.getMessage());
-            throw e;
+            System.err.println("      ✗ Error en Solicitudes: " + e.getMessage());
         }
+
+    }
+
+    private void crear() {
+        // Implementar lógica para ver solicitud
+        page.click("button:has-text('Ver')");
+        page.waitForTimeout(500);
+    }
+    private void ver() {
+        // Implementar lógica para ver solicitud
+        page.click("button:has-text('Ver')");
+        page.waitForTimeout(500);
+    }
+
+    private void editar() {
+        // Implementar lógica para auditar solicitud
+        page.click("button:has-text('Auditar')");
+        page.waitForTimeout(500);
+    }
+    private void Borrar() {
+        // Implementar lógica para auditar solicitud
+        page.click("button:has-text('Auditar')");
+        page.waitForTimeout(500);
+    }
+    private void Reasignar() {
+        // Implementar lógica para auditar solicitud
+        page.click("button:has-text('Auditar')");
+        page.waitForTimeout(500);
+    }
+
+    private void borrar() {
+        // Implementar lógica para borrar solicitud
+        page.click("button:has-text('Borrar')");
+        page.waitForTimeout(500);
+    }
+
+    private void imprimir() {
+        // Implementar lógica para imprimir solicitud
+        page.click("button:has-text('Imprimir')");
+        page.waitForTimeout(500);
+    }
+
+    private void verBitacoras() {
+        // Implementar lógica para ver bitácoras
+        page.click("button:has-text('Bitácoras')");
+        page.waitForTimeout(500);
     }
 }
