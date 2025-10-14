@@ -636,7 +636,7 @@ public class TestModularUnificado {
         }
 
         System.out.println("\n╔════════════════════════════════════════════╗");
-        System.out.println("║  EJECUTANDO: GESTIÓN DEL RIESGO          ║");
+        System.out.println("║      EJECUTANDO: GESTIÓN DEL RIESGO          ║");
         System.out.println("╚════════════════════════════════════════════╝\n");
 
         try {
