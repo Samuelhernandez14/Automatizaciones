@@ -1,14 +1,17 @@
 package Module.CuentasMedicas;
 
 import Acciones.Gestionar.GestionarCuentasMedicas;
+import Login.Login;
 import com.microsoft.playwright.Page;
 
 public class Auditoria {
     private Page page;
+    private Login login;
     private Acciones.Gestionar.GestionarCuentasMedicas gestionar;
 
     public Auditoria(Page page) {
         this.page = page;
+        this.login = new Login(page);
         this.gestionar = new GestionarCuentasMedicas(page);
     }
 
@@ -20,7 +23,7 @@ public class Auditoria {
                 switch (accion) {
                     case "Gestionar":
                         gestionar.Auditoria(page);
-                        System.out.println("      ✓ Gestionar ejecutado");
+                        System.out.println("      ✓ Gestionar aplicados");
                         break;
                 }
                 page.waitForTimeout(1000);

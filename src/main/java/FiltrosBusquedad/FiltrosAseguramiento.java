@@ -14,6 +14,8 @@ public class FiltrosAseguramiento {
     private final aseguramiento.AfiliadosLocatorsFiltros locatorsAfiliadosFiltros;
     private final aseguramiento.PortabilidadLocatorsFiltros locatorsPortabilidadFiltros;
     private final aseguramiento.ReportesLocatorsFiltros locatorsReportesFiltros;
+    private final aseguramiento.CargasMasivasLocatorsFiltros locatorsCargasMasivasFiltros;
+    private final aseguramiento.ValidacionMasivaAfiliadosLocatorsFiltros locatorsValidacionMasivaFiltros;
     private final FiltrosUtils filtrosUtils;
 
     // The constructor initializes the Page, Locators, and the utility class.
@@ -21,6 +23,8 @@ public class FiltrosAseguramiento {
         this.locatorsAfiliadosFiltros = new aseguramiento.AfiliadosLocatorsFiltros(page);
         this.locatorsPortabilidadFiltros = new aseguramiento.PortabilidadLocatorsFiltros(page);
         this.locatorsReportesFiltros = new aseguramiento.ReportesLocatorsFiltros(page);
+        this.locatorsCargasMasivasFiltros = new aseguramiento.CargasMasivasLocatorsFiltros(page);
+        this.locatorsValidacionMasivaFiltros = new aseguramiento.ValidacionMasivaAfiliadosLocatorsFiltros(page);
         this.filtrosUtils = new FiltrosUtils(page);
     }
 
@@ -316,9 +320,9 @@ public class FiltrosAseguramiento {
 
         // Tipo de Archivo
         List<String> tipos = Arrays.asList(
-                "Afiliados Nuevos (MS)", "Novedades de Afiliado (NS)", "Solicitud Traslado de Afiliado (S1)",
+                "Afiliados Nuevos (MS)", "Novedades de Afiliado (NS)", "Solicitud Traslado de Afiliados (S1)",
                 "Portabilidad", "Digitado por Usuario", "Encuestas Afiliados", "Actualización de Datos",
-                "Reporte Afiliados - Respaldo"
+                "Reporte Afiliados - Respaldo", "--"
         );
         filtrosUtils.applyAndValidateDropdownFilter(
                 tipos,
@@ -356,4 +360,98 @@ public class FiltrosAseguramiento {
                 "Usuario Responsable"
         );
     }
+
+    public void CargasMasivas() {
+        //Id carga
+        filtrosUtils.applyAndValidateMultipleTextFieldFilter(
+                locatorsCargasMasivasFiltros.ID_CARGA_HEADER,
+                locatorsCargasMasivasFiltros.ID_CARGA_TEXTBOX,
+                executeSingleStringQuery("SELECT id FROM aseg_cargas ac ORDER BY RAND() LIMIT 1;"),
+                "//*[@id=\"frmCargaMasiva:tablaRegistros_data\"]/tr[1]/td[2]/span[2]",
+                "Id carga"
+        );
+
+        // Tipo de archivo
+        List<String> tipos = Arrays.asList(
+                "Afiliados", "Novedades de afiliados", "Novedades de afiliados V2", "--"
+        );
+        filtrosUtils.applyAndValidateDropdownFilter(
+                tipos,
+                locatorsCargasMasivasFiltros.TIPO_ARCHIVO_COMBOBOX,
+                "//*[@id=\"frmCargaMasiva:tablaRegistros_data\"]/tr[1]/td[3]/span[2]",
+                "Tipo de archivo"
+        );
+
+        // Nombre de archivo
+        filtrosUtils.applyAndValidateMultipleTextFieldFilter(
+                locatorsCargasMasivasFiltros.NOMBRE_ARCHIVO_HEADER,
+                locatorsCargasMasivasFiltros.NOMBRE_ARCHIVO_TEXTBOX,
+                executeSingleStringQuery("SELECT archivo FROM aseg_cargas ac ORDER BY RAND() LIMIT 1;"),
+                "//*[@id=\"frmCargaMasiva:tablaRegistros_data\"]/tr[1]/td[4]/span[2]",
+                "Nombre de archivo"
+        );
+
+        // Estado del proceso
+        List<String> estados = Arrays.asList(
+                "En Cola", "En Proceso",
+                "Procesado", "Cancelado", "--"
+        );
+        filtrosUtils.applyAndValidateDropdownFilter(
+                estados,
+                locatorsCargasMasivasFiltros.ESTADO_PROCESO_COMBOBOX,
+                "//*[@id=\"frmCargaMasiva:tablaRegistros_data\"]/tr[1]/td[5]/span[2]",
+                "Estado del proceso"
+        );
+
+        // Usuario responsable
+        filtrosUtils.applyAndValidateMultipleTextFieldFilter(
+                locatorsCargasMasivasFiltros.USUARIO_RESPONSABLE_HEADER,
+                locatorsCargasMasivasFiltros.USUARIO_RESPONSABLE_TEXTBOX,
+                executeSingleStringQuery("SELECT usuario_crea FROM aseg_cargas ac ORDER BY RAND() LIMIT 1;"),
+                "//*[@id=\"frmCargaMasiva:tablaRegistros_data\"]/tr[1]/td[11]/span[2]",
+                "Usuario responsable"
+        );
+    }
+
+    public void ValidacionMasivaAfiliados() {
+        // ID carga
+        filtrosUtils.applyAndValidateMultipleTextFieldFilter(
+                locatorsValidacionMasivaFiltros.ID_CARGA_HEADER,
+                locatorsValidacionMasivaFiltros.ID_CARGA_TEXTBOX,
+                executeSingleStringQuery("SELECT id FROM aseg_validacion_derechos avd ORDER BY RAND() LIMIT 1;"),
+                "//*[@id=\"frmValidacionDerechos:tablaRegistros_data\"]/tr[1]/td[2]/span[2]",
+                "ID carga"
+        );
+
+        // Nombre del archivo
+        filtrosUtils.applyAndValidateMultipleTextFieldFilter(
+                locatorsValidacionMasivaFiltros.NOMBRE_ARCHIVO_HEADER,
+                locatorsValidacionMasivaFiltros.NOMBRE_ARCHIVO_TEXTBOX,
+                executeSingleStringQuery("SELECT archivo FROM aseg_validacion_derechos avd ORDER BY RAND() LIMIT 1;"),
+                "//*[@id=\"frmValidacionDerechos:tablaRegistros_data\"]/tr/td[3]/span[2]",
+                "Nombre del archivo"
+        );
+
+        // Estado del proceso
+        List<String> estados = Arrays.asList(
+                "En Proceso", "Finalizado", "Cancelado", "Rechazado", "--"
+        );
+        filtrosUtils.applyAndValidateDropdownFilter(
+                estados,
+                locatorsValidacionMasivaFiltros.ESTADO_PROCESO_COMBOBOX,
+                "//*[@id=\"frmValidacionDerechos:tablaRegistros_data\"]/tr[1]/td[4]/span[2]",
+                "Estado del proceso"
+        );
+
+        // Responsable del proceso
+        filtrosUtils.applyAndValidateMultipleTextFieldFilter(
+                locatorsValidacionMasivaFiltros.RESPONSABLE_PROCESO_HEADER,
+                locatorsValidacionMasivaFiltros.RESPONSABLE_PROCESO_TEXTBOX,
+                executeSingleStringQuery("SELECT usuario_crea FROM aseg_validacion_derechos avd ORDER BY RAND() LIMIT 1;"),
+                "//*[@id=\"frmValidacionDerechos:tablaRegistros_data\"]/tr[1]/td[9]/span[2]",
+                "Responsable del proceso"
+        );
+    }
+
+
 }

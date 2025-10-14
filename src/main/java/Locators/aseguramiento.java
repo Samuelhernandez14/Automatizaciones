@@ -464,4 +464,48 @@ public class aseguramiento {
             this.GUARDAR_REPORTE_BUTTON = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Guardar"));
         }
     }
+
+    public static class CargasMasivasLocatorsFiltros {
+
+        public final Locator ID_CARGA_TEXTBOX;
+        public final Locator ID_CARGA_HEADER;
+        public final Locator TIPO_ARCHIVO_COMBOBOX;
+        public final Locator NOMBRE_ARCHIVO_TEXTBOX;
+        public final Locator NOMBRE_ARCHIVO_HEADER;
+        public final Locator ESTADO_PROCESO_COMBOBOX;
+        public final Locator USUARIO_RESPONSABLE_TEXTBOX;
+        public final Locator USUARIO_RESPONSABLE_HEADER;
+
+        public CargasMasivasLocatorsFiltros(Page page) {
+            this.ID_CARGA_TEXTBOX = page.locator("[id=\"frmCargaMasiva:tablaRegistros:j_idt47\"]");
+            this.ID_CARGA_HEADER = page.getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName("Id Carga: activate to sort"));
+            this.TIPO_ARCHIVO_COMBOBOX = page.locator("[id=\"frmCargaMasiva:tablaRegistros:j_idt50_label\"]");
+            this.NOMBRE_ARCHIVO_TEXTBOX = page.locator("[id=\"frmCargaMasiva:tablaRegistros:j_idt57\"]");
+            this.NOMBRE_ARCHIVO_HEADER = page.getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName("Nombre Archivo: activate to"));
+            this.ESTADO_PROCESO_COMBOBOX = page.locator("[id=\"frmCargaMasiva:tablaRegistros:j_idt60_label\"]");
+            this.USUARIO_RESPONSABLE_TEXTBOX = page.locator("[id=\"frmCargaMasiva:tablaRegistros:j_idt81\"]");
+            this.USUARIO_RESPONSABLE_HEADER = page.getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName("Usuario responsable: activate"));
+        }
+    }
+
+    public static class ValidacionMasivaAfiliadosLocatorsFiltros {
+
+        public final Locator ID_CARGA_TEXTBOX;
+        public final Locator ID_CARGA_HEADER;
+        public final Locator NOMBRE_ARCHIVO_TEXTBOX;
+        public final Locator NOMBRE_ARCHIVO_HEADER;
+        public final Locator ESTADO_PROCESO_COMBOBOX;
+        public final Locator RESPONSABLE_PROCESO_TEXTBOX;
+        public final Locator RESPONSABLE_PROCESO_HEADER;
+
+        public ValidacionMasivaAfiliadosLocatorsFiltros(Page page) {
+            this.ID_CARGA_TEXTBOX = page.locator("[id=\"frmValidacionDerechos:tablaRegistros:j_idt47\"]");
+            this.ID_CARGA_HEADER = page.getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName("Id Carga: activate to sort"));
+            this.NOMBRE_ARCHIVO_TEXTBOX = page.locator("[id=\"frmValidacionDerechos:tablaRegistros:j_idt50\"]");
+            this.NOMBRE_ARCHIVO_HEADER = page.getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName("Nombre del Archivo: activate"));
+            this.ESTADO_PROCESO_COMBOBOX = page.locator("[id=\"frmValidacionDerechos:tablaRegistros:j_idt53_label\"]");
+            this.RESPONSABLE_PROCESO_TEXTBOX = page.locator("[id=\"frmValidacionDerechos:tablaRegistros:j_idt70\"]");
+            this.RESPONSABLE_PROCESO_HEADER = page.getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("Acciones Id Carga: activate")).getByLabel("Responsable del Proceso:");
+        }
+    }
 }

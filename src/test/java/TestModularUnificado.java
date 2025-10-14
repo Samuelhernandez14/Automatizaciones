@@ -1,12 +1,12 @@
 import Login.Login;
 
 
-import Module.Aseguramiento.Afiliados;
-import Module.Aseguramiento.Portabilidad;
+import Module.Aseguramiento.*;
 import Module.Autorizaciones.*;
 import Module.Anticipos.*;
 import Module.CuentasMedicas.*;
 //import Module.ContratacionJuridica.*;
+import Module.GestionDelRiesgo.Afiliados;
 import com.microsoft.playwright.*;
 import org.junit.jupiter.api.*;
 import javax.swing.*;
@@ -389,8 +389,8 @@ public class TestModularUnificado {
                 "Buscar"));
         moduloCuentasMedicas.agregarSubModulo(new SubModulo("Respuesta Glosa Masiva",
                 "Filtros", "Ver", "Gestionar"));
-        moduloCuentasMedicas.agregarSubModulo(new SubModulo("Auditoría",
-                "Filtros", "Descargar", "Ver", "Auditar", "Marcar Glosa"));
+        moduloCuentasMedicas.agregarSubModulo(new SubModulo("Auditoria",
+                "Gestionar"));
         moduloCuentasMedicas.agregarSubModulo(new SubModulo("Auditoría Masiva",
                 "Filtros", "Ver", "Auditar", "Devolución"));
         moduloCuentasMedicas.agregarSubModulo(new SubModulo("Control Auditoría Masiva",
@@ -731,28 +731,28 @@ public class TestModularUnificado {
 
                     switch (nombreSubModulo) {
                         case "Afiliados":
-                            login.navegarAModulo("Aseguramiento", "Afiliados");
-                            new Afiliados(page).ejecutar(acciones);
+                            login.navegarAModulo("Aseguramiento", "Afiliaciones y Registro de Afiliados");
+                            new Afiliados_aseg(page).ejecutar(acciones);
                             break;
                         case "Portabilidad":
-                            login.navegarAModulo("Aseguramiento", "Portabilidad");
+                            login.navegarAModulo("Aseguramiento", "Gestión Portabilidad Afiliados");
                             new Portabilidad(page).ejecutar(acciones);
                             break;
                         case "Consultar Afiliado":
                             login.navegarAModulo("Aseguramiento", "Consultar afiliado");
-                            //new ConsultarAfiliado(page).ejecutar(acciones);
+                            new ConsultarAfiliado(page).ejecutar(acciones);
                             break;
                         case "Reportes":
-                            login.navegarAModulo("Aseguramiento", "Reportes");
-                            //new ReportesAseguramiento(page).ejecutar(acciones);
+                            login.navegarAModulo("Aseguramiento", "Generacion archivos ");
+                            new Reportes(page).ejecutar(acciones);
                             break;
                         case "Cargas Masivas":
-                            login.navegarAModulo("Aseguramiento", "Cargas masivas");
-                            //new CargasMasivasAseguramiento(page).ejecutar(acciones);
+                            login.navegarAModuloURL("aseguramiento", "carga_masiva");
+                            new CargasMasivas(page).ejecutar(acciones);
                             break;
                         case "Validación Masiva Afiliados":
-                            login.navegarAModulo("Aseguramiento", "Validación masiva afiliados");
-                            //new ValidacionMasivaAfiliados(page).ejecutar(acciones);
+                            login.navegarAModulo("Aseguramiento", "Validación Masiva Afiliados");
+                            new ValidacionMasivaAfiliados(page).ejecutar(acciones);
                             break;
                         case "Certificado de Aseguramiento":
                             login.navegarAModulo("Aseguramiento", "Certificado de aseguramiento");
@@ -818,8 +818,8 @@ public class TestModularUnificado {
                             login.navegarAModulo("Cuentas Médicas", "Respuesta glosa masiva");
                             //new RespuestaGlosaMasiva(page).ejecutar(acciones);
                             break;
-                        case "Auditoría":
-                            login.navegarAModulo("Cuentas Médicas", "Auditoría");
+                        case "Auditoria":
+                            login.navegarAModulo("Cuentas Médicas", "Auditoria");
                             new Auditoria(page).ejecutar(acciones);
                             break;
                         case "Auditoría Masiva":
