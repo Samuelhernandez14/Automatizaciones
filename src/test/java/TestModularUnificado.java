@@ -5,7 +5,7 @@ import Module.Aseguramiento.*;
 import Module.Autorizaciones.*;
 import Module.Anticipos.*;
 import Module.CuentasMedicas.*;
-import Module.Seguridad.*;
+//le quite este import     import Module.Seguridad.*;
 //import Module.ContratacionJuridica.*;
 import Module.GestionDelRiesgo.Afiliados;
 import com.microsoft.playwright.*;
