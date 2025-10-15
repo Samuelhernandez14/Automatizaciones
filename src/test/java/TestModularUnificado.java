@@ -1,11 +1,11 @@
 import Login.Login;
 
-
 import Module.Aseguramiento.Afiliados;
 import Module.Aseguramiento.Portabilidad;
 import Module.Autorizaciones.*;
 import Module.Anticipos.*;
 import Module.CuentasMedicas.*;
+import Module.Seguridad.*;
 //import Module.ContratacionJuridica.*;
 import com.microsoft.playwright.*;
 import org.junit.jupiter.api.*;
@@ -428,6 +428,16 @@ public class TestModularUnificado {
         moduloContratacionJuridica.agregarSubModulo(new SubModulo("Tareas",
                 "Filtros"));
         todosLosModulos.add(moduloContratacionJuridica);
+
+        // ==================== MÓDULO: SEGURIDAD (NUEVO) ====================
+        Modulo moduloSeguridad = new Modulo("Seguridad");
+        moduloSeguridad.agregarSubModulo(new SubModulo("Usuarios",
+                "Crear", "Editar", "Restaurar Contraseña", "Borrar"));
+        moduloSeguridad.agregarSubModulo(new SubModulo("Perfiles",
+                "Crear", "Editar", "Eliminar", "Buscar"));
+        moduloSeguridad.agregarSubModulo(new SubModulo("Roles",
+                "Filtros", "Crear", "Editar", "Eliminar", "Buscar"));
+        todosLosModulos.add(moduloSeguridad);
 
         // Mostrar selector
         modulosSeleccionados = mostrarSelectorModulos(null, "Seleccionar Módulos", todosLosModulos);
@@ -937,5 +947,58 @@ public class TestModularUnificado {
             throw e;
         }
     }
-}
 
+    // ==================== TEST SEGURIDAD (NUEVO) ====================
+
+    @Test
+    @Order(7)
+    void testSeguridad() {
+        if (!modulosSeleccionados.containsKey("Seguridad")) {
+            System.out.println("⏭️ Módulo 'Seguridad' no seleccionado");
+            Assumptions.assumeTrue(false);
+            return;
+        }
+
+        System.out.println("\n╔════════════════════════════════════════════╗");
+        System.out.println("║  EJECUTANDO: SEGURIDAD                    ║");
+        System.out.println("╚════════════════════════════════════════════╝\n");
+
+        try {
+            Login login = new Login(page);
+            page.navigate("http://10.250.3.66:8080/savia/login.faces");
+            login.realizarLogin();
+
+            List<Map<String, List<String>>> subModulos = modulosSeleccionados.get("Seguridad");
+
+            for (Map<String, List<String>> subModulo : subModulos) {
+                for (Map.Entry<String, List<String>> entry : subModulo.entrySet()) {
+                    String nombreSubModulo = entry.getKey();
+                    List<String> acciones = entry.getValue();
+
+                    System.out.println("▸ " + nombreSubModulo);
+
+                    switch (nombreSubModulo) {
+                        case "Usuarios":
+                            login.navegarAModulo("Seguridad", "Usuarios");
+                           // new Usuarios(page).ejecutar(acciones);
+                            break;
+                        case "Perfiles":
+                            login.navegarAModulo("Seguridad", "Perfiles");
+                            //new Perfiles(page).ejecutar(acciones);
+                            break;
+                        case "Roles":
+                            login.navegarAModulo("Seguridad", "Roles");
+                            //new Roles(page).ejecutar(acciones);
+                            break;
+                    }
+                }
+            }
+
+            System.out.println("\n✅ Seguridad completada");
+
+        } catch (Exception e) {
+            System.err.println("❌ Error: " + e.getMessage());
+            throw e;
+        }
+    }
+}
