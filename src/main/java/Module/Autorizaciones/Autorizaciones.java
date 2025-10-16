@@ -26,8 +26,7 @@ public class Autorizaciones {
 
     public void ejecutar(java.util.List<String> acciones) {
         try {
-            // Navegación inicial al módulo
-            login.navegarAModulo("Autorizaciones", "Visualización de Autorizaciones");
+
 
             for (String accion : acciones) {
                 System.out.println("    • Ejecutando: " + accion);

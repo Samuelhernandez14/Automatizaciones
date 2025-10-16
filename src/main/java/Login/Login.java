@@ -44,5 +44,12 @@ public class Login {
         // Esperar a que cargue la tabla del módulo
         page.waitForSelector("[id*='tablaRegistros']", new Page.WaitForSelectorOptions().setTimeout(5000));
         System.out.println("✅ Módulo " + nombreModulo + " cargado correctamente");
+
+    }
+    public void navegarAModuloURL(String nombreModulo, String oP) {
+        // Click en el módulo especificado
+        String url = String.format("http://10.250.3.66:8080/savia/%s/%s.faces", nombreModulo,oP);
+        page.navigate(url);
+        System.out.println("✅ Módulo " + nombreModulo + " cargado correctamente");
     }
 }

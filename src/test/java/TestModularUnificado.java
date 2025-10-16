@@ -522,67 +522,67 @@ public class TestModularUnificado {
 
                     switch (nombreSubModulo) {
                         case "Solicitudes":
-                            login.navegarAModulo("Autorizaciones", "Gestión de solicitudes y");
+                            login.navegarAModuloURL("autorizacion", "solicitudes");
                             new Solicitudes(page).ejecutar(acciones);
                             break;
                         case "Autorizaciones":
-                            login.navegarAModulo("Autorizaciones", "Autorizaciones");
+                            login.navegarAModuloURL("autorizacion", "autorizaciones");
                             new Autorizaciones(page).ejecutar(acciones);
                             break;
                         case "Cotizaciones":
-                            login.navegarAModulo("Autorizaciones", "Cotizaciones");
+                            login.navegarAModuloURL("autorizacion", "cotizaciones");
                             new Cotizacion(page).ejecutar(acciones);
                             break;
                         case "Carga Masiva Solicitudes":
-                            login.navegarAModulo("Autorizaciones", "Carga masiva de solicitudes");
+                            login.navegarAModuloURL("autorizacion", "au_carga_masiva");
                             new CargaMasivaSolicitudes(page).ejecutar(acciones);
                             break;
                         case "Zonas":
-                            login.navegarAModulo("Autorizaciones", "Zonas");
+                            login.navegarAModuloURL("autorizacion", "zonas");
                             new Zonas(page).ejecutar(acciones);
                             break;
                         case "Grupos":
-                            login.navegarAModulo("Autorizaciones", "Grupos");
+                            login.navegarAModuloURL("autorizacion", "grupos");
                             new Grupos(page).ejecutar(acciones);
                             break;
                         case "Impresión Autorizaciones":
-                            login.navegarAModulo("Autorizaciones", "Impresión de autorizaciones");
+                            login.navegarAModuloURL("autorizacion", "impresiones");
                             new ImpresionAutorizaciones(page).ejecutar(acciones);
                             break;
                         case "Validar Cobro Afiliados":
-                            login.navegarAModulo("Autorizaciones", "Validar cobro afiliados");
+                            login.navegarAModuloURL("autorizacion", "copago_moderadora");
                             new ValidarCobroAfiliado(page).ejecutar(acciones);
                             break;
                         case "Carga Masiva Entrega":
-                            login.navegarAModulo("Autorizaciones", "Carga masiva de entregas");
+                            login.navegarAModuloURL("autorizacion", "carga_masiva_entregas");
                             new CargaMasivaEntrega(page).ejecutar(acciones);
                             break;
                         case "Seguimiento":
-                            login.navegarAModulo("Autorizaciones", "Seguimiento");
+                            login.navegarAModuloURL("autorizacion", "Seguimiento");
                             new Seguimientos(page).ejecutar(acciones);
                             break;
                         case "Topes Afiliados":
-                            login.navegarAModulo("Autorizaciones", "Topes afiliados");
+                            login.navegarAModuloURL("autorizacion", "topes_afiliados");
                             new TopesAfiliados(page).ejecutar(acciones);
                             break;
                         case "Carga Entrega Sin Autorizaciones":
-                            login.navegarAModulo("Autorizaciones", "Carga de entregas sin autorizaciones");
+                            login.navegarAModuloURL("autorizacion", "carga_entregas_sin_autorizaciones");
                             new CargaEntregaSinAutorizaciones(page).ejecutar(acciones);
                             break;
                         case "Carga Masiva Sin Autorizaciones":
-                            login.navegarAModulo("Autorizaciones", "Carga masiva sin autorizaciones");
+                            login.navegarAModuloURL("Autorizaciones", "Carga masiva sin autorizaciones");
                             new CargaMasivaSinAutorizaciones(page).ejecutar(acciones);
                             break;
                         case "Sin Autorizaciones":
-                            login.navegarAModulo("Autorizaciones", "Sin autorizaciones");
+                            login.navegarAModuloURL("Autorizaciones", "carga_masiva_sin_autorizaciones");
                             new SinAutorizaciones(page).ejecutar(acciones);
                             break;
                         case "Carga Anulación Autorizaciones":
-                            login.navegarAModulo("Autorizaciones", "Carga anulación autorizaciones");
+                            login.navegarAModuloURL("Autorizaciones", "carga_anulacion_autorizacioness");
                             new CargaAnulacionAutorizaciones(page).ejecutar(acciones);
                             break;
                         case "Carga Anulación Solicitudes":
-                            login.navegarAModulo("Autorizaciones", "Carga anulación solicitudes");
+                            login.navegarAModuloURL("Autorizaciones", "carga_anulacion_solicitudes");
                             new CargaAnulacionSolicitudes(page).ejecutar(acciones);
                             break;
                     }
