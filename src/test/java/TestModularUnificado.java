@@ -1,12 +1,12 @@
 import Login.Login;
 
-import Module.Aseguramiento.Afiliados;
-import Module.Aseguramiento.Portabilidad;
+
+import Module.Aseguramiento.*;
 import Module.Autorizaciones.*;
 import Module.Anticipos.*;
 import Module.CuentasMedicas.*;
-//le quite este import     import Module.Seguridad.*;
 //import Module.ContratacionJuridica.*;
+import Module.GestionDelRiesgo.Afiliados;
 import com.microsoft.playwright.*;
 import org.junit.jupiter.api.*;
 import javax.swing.*;
@@ -429,16 +429,6 @@ public class TestModularUnificado {
                 "Filtros"));
         todosLosModulos.add(moduloContratacionJuridica);
 
-        // ==================== MÓDULO: SEGURIDAD (NUEVO) ====================
-        Modulo moduloSeguridad = new Modulo("Seguridad");
-        moduloSeguridad.agregarSubModulo(new SubModulo("Usuarios",
-                "Crear", "Editar", "Restaurar Contraseña", "Borrar"));
-        moduloSeguridad.agregarSubModulo(new SubModulo("Perfiles",
-                "Crear", "Editar", "Eliminar", "Buscar"));
-        moduloSeguridad.agregarSubModulo(new SubModulo("Roles",
-                "Filtros", "Crear", "Editar", "Eliminar", "Buscar"));
-        todosLosModulos.add(moduloSeguridad);
-
         // Mostrar selector
         modulosSeleccionados = mostrarSelectorModulos(null, "Seleccionar Módulos", todosLosModulos);
 
@@ -522,67 +512,67 @@ public class TestModularUnificado {
 
                     switch (nombreSubModulo) {
                         case "Solicitudes":
-                            login.navegarAModuloURL("autorizacion", "solicitudes");
+                            login.navegarAModulo("Autorizaciones", "Gestión de solicitudes y");
                             new Solicitudes(page).ejecutar(acciones);
                             break;
                         case "Autorizaciones":
-                            login.navegarAModuloURL("autorizacion", "autorizaciones");
+                            login.navegarAModulo("Autorizaciones", "Autorizaciones");
                             new Autorizaciones(page).ejecutar(acciones);
                             break;
                         case "Cotizaciones":
-                            login.navegarAModuloURL("autorizacion", "cotizaciones");
+                            login.navegarAModulo("Autorizaciones", "Cotizaciones");
                             new Cotizacion(page).ejecutar(acciones);
                             break;
                         case "Carga Masiva Solicitudes":
-                            login.navegarAModuloURL("autorizacion", "au_carga_masiva");
+                            login.navegarAModulo("Autorizaciones", "Carga masiva de solicitudes");
                             new CargaMasivaSolicitudes(page).ejecutar(acciones);
                             break;
                         case "Zonas":
-                            login.navegarAModuloURL("autorizacion", "zonas");
+                            login.navegarAModulo("Autorizaciones", "Zonas");
                             new Zonas(page).ejecutar(acciones);
                             break;
                         case "Grupos":
-                            login.navegarAModuloURL("autorizacion", "grupos");
+                            login.navegarAModulo("Autorizaciones", "Grupos");
                             new Grupos(page).ejecutar(acciones);
                             break;
                         case "Impresión Autorizaciones":
-                            login.navegarAModuloURL("autorizacion", "impresiones");
+                            login.navegarAModulo("Autorizaciones", "Impresión de autorizaciones");
                             new ImpresionAutorizaciones(page).ejecutar(acciones);
                             break;
                         case "Validar Cobro Afiliados":
-                            login.navegarAModuloURL("autorizacion", "copago_moderadora");
+                            login.navegarAModulo("Autorizaciones", "Validar cobro afiliados");
                             new ValidarCobroAfiliado(page).ejecutar(acciones);
                             break;
                         case "Carga Masiva Entrega":
-                            login.navegarAModuloURL("autorizacion", "carga_masiva_entregas");
+                            login.navegarAModulo("Autorizaciones", "Carga masiva de entregas");
                             new CargaMasivaEntrega(page).ejecutar(acciones);
                             break;
                         case "Seguimiento":
-                            login.navegarAModuloURL("autorizacion", "Seguimiento");
+                            login.navegarAModulo("Autorizaciones", "Seguimiento");
                             new Seguimientos(page).ejecutar(acciones);
                             break;
                         case "Topes Afiliados":
-                            login.navegarAModuloURL("autorizacion", "topes_afiliados");
+                            login.navegarAModulo("Autorizaciones", "Topes afiliados");
                             new TopesAfiliados(page).ejecutar(acciones);
                             break;
                         case "Carga Entrega Sin Autorizaciones":
-                            login.navegarAModuloURL("autorizacion", "carga_entregas_sin_autorizaciones");
+                            login.navegarAModulo("Autorizaciones", "Carga de entregas sin autorizaciones");
                             new CargaEntregaSinAutorizaciones(page).ejecutar(acciones);
                             break;
                         case "Carga Masiva Sin Autorizaciones":
-                            login.navegarAModuloURL("Autorizaciones", "Carga masiva sin autorizaciones");
+                            login.navegarAModulo("Autorizaciones", "Carga masiva sin autorizaciones");
                             new CargaMasivaSinAutorizaciones(page).ejecutar(acciones);
                             break;
                         case "Sin Autorizaciones":
-                            login.navegarAModuloURL("Autorizaciones", "carga_masiva_sin_autorizaciones");
+                            login.navegarAModulo("Autorizaciones", "Sin autorizaciones");
                             new SinAutorizaciones(page).ejecutar(acciones);
                             break;
                         case "Carga Anulación Autorizaciones":
-                            login.navegarAModuloURL("Autorizaciones", "carga_anulacion_autorizacioness");
+                            login.navegarAModulo("Autorizaciones", "Carga anulación autorizaciones");
                             new CargaAnulacionAutorizaciones(page).ejecutar(acciones);
                             break;
                         case "Carga Anulación Solicitudes":
-                            login.navegarAModuloURL("Autorizaciones", "carga_anulacion_solicitudes");
+                            login.navegarAModulo("Autorizaciones", "Carga anulación solicitudes");
                             new CargaAnulacionSolicitudes(page).ejecutar(acciones);
                             break;
                     }
@@ -646,7 +636,7 @@ public class TestModularUnificado {
         }
 
         System.out.println("\n╔════════════════════════════════════════════╗");
-        System.out.println("║      EJECUTANDO: GESTIÓN DEL RIESGO          ║");
+        System.out.println("║  EJECUTANDO: GESTIÓN DEL RIESGO          ║");
         System.out.println("╚════════════════════════════════════════════╝\n");
 
         try {
@@ -947,58 +937,5 @@ public class TestModularUnificado {
             throw e;
         }
     }
-
-    // ==================== TEST SEGURIDAD (NUEVO) ====================
-
-    @Test
-    @Order(7)
-    void testSeguridad() {
-        if (!modulosSeleccionados.containsKey("Seguridad")) {
-            System.out.println("⏭️ Módulo 'Seguridad' no seleccionado");
-            Assumptions.assumeTrue(false);
-            return;
-        }
-
-        System.out.println("\n╔════════════════════════════════════════════╗");
-        System.out.println("║  EJECUTANDO: SEGURIDAD                    ║");
-        System.out.println("╚════════════════════════════════════════════╝\n");
-
-        try {
-            Login login = new Login(page);
-            page.navigate("http://10.250.3.66:8080/savia/login.faces");
-            login.realizarLogin();
-
-            List<Map<String, List<String>>> subModulos = modulosSeleccionados.get("Seguridad");
-
-            for (Map<String, List<String>> subModulo : subModulos) {
-                for (Map.Entry<String, List<String>> entry : subModulo.entrySet()) {
-                    String nombreSubModulo = entry.getKey();
-                    List<String> acciones = entry.getValue();
-
-                    System.out.println("▸ " + nombreSubModulo);
-
-                    switch (nombreSubModulo) {
-                        case "Usuarios":
-                            login.navegarAModulo("Seguridad", "Usuarios");
-                           // new Usuarios(page).ejecutar(acciones);
-                            break;
-                        case "Perfiles":
-                            login.navegarAModulo("Seguridad", "Perfiles");
-                            //new Perfiles(page).ejecutar(acciones);
-                            break;
-                        case "Roles":
-                            login.navegarAModulo("Seguridad", "Roles");
-                            //new Roles(page).ejecutar(acciones);
-                            break;
-                    }
-                }
-            }
-
-            System.out.println("\n✅ Seguridad completada");
-
-        } catch (Exception e) {
-            System.err.println("❌ Error: " + e.getMessage());
-            throw e;
-        }
-    }
 }
+

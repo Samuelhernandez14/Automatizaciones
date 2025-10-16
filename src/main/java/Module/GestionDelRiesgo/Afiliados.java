@@ -1,11 +1,6 @@
 package Module.GestionDelRiesgo;
 
-
-
-
-
 import Acciones.Edit.EditGestionDelRiesgo;
-import Acciones.Edit.EditAseguramiento;
 import Create.CreateGestionDelRiesgo;
 import FiltrosBusquedad.FiltrosGestionDelRiesgo;
 import com.microsoft.playwright.Page;
@@ -18,15 +13,12 @@ public class Afiliados {
     private EditGestionDelRiesgo editar;
     private VerAfiliados ver;
 
-
     public Afiliados(Page page) {
         this.page = page;
         this.filtros = new FiltrosGestionDelRiesgo(page);
         this.crear = new CreateGestionDelRiesgo(page);
         this.editar = new EditGestionDelRiesgo(page);
         this.ver = new VerAfiliados(page);
-
-
     }
 
     public void ejecutar(java.util.List<String> acciones) {
