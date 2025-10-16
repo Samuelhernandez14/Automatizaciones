@@ -735,8 +735,8 @@ public class CreateAseguramiento {
 
         // Tipo reporte
         List<String> tipos = Arrays.asList(
-                "Afiliados Nuevos (MS)", "Novedades de Afiliado (NS)", "Solicitud Traslado de Afiliado (S1)",
-                "Portabilidad", "Digitado por Usuario", "Encuestas Afiliados"
+                "Afiliados Nuevos (MS)", "Novedades de Afiliado (NS)", "Solicitud Traslado de Afiliados (S1)",
+                "Portabilidad", "Digitado por Usuarios", "Encuestas Afiliados"
         );
         crearUtils.fillDropDownMenu(
                 tipos,
@@ -766,7 +766,7 @@ public class CreateAseguramiento {
                 locatorsReportesCrear.FECHA_FINAL_TEXTBOX,
                 "Fecha final"
         );
-        locatorsReportesCrear.FECHA_FINAL_TEXTBOX.press("TAB");
+        locatorsReportesCrear.FECHA_INICIAL_TEXTBOX.click();
         locatorsReportesCrear.GUARDAR_REPORTE_BUTTON.click();
     }
 

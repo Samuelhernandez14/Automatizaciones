@@ -18,13 +18,13 @@ public class Login {
         page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Usuario"))
                 .click();
         page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Usuario"))
-                .fill("shernanb");
+                .fill("dpiedrar");
 
         // Llenar contraseña y hacer click en ingresar
         page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Contraseña"))
                 .click();
         page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Contraseña"))
-                .fill("MbxZiC1Q");
+                .fill("i0BnXmZr");
 
         page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Ingresar"))
                 .click();
