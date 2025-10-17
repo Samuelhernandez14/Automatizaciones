@@ -175,15 +175,15 @@ public class aseguramiento {
             this.FECHA_AFILIACION_EPSS_TEXTBOX = page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Fecha Afiliación EPSS*"));
             this.MUNICIPIO_AFILIACION_TEXTBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Municipio de Afiliación"));
             this.DIRECCION_BUTTON = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Dirección").setExact(true));
-            this.TIPO_VIA_COMBOBOX = page.locator("[id=\"frmDireccion:j_idt858_label\"]");
+            this.TIPO_VIA_COMBOBOX = page.locator("[id=\"frmDireccion:j_idt859_label\"]");
             this.NUMERO_VIA_TEXTBOX = page.locator("[id=\"frmDireccion:numeroDirecion\"]");
-            this.COMPLEMENTO_COMBOBOX = page.locator("[id=\"frmDireccion:j_idt868_label\"]");
-            this.CUADRANTE_COMBOBOX = page.locator("[id=\"frmDireccion:j_idt899_label\"]");
+            this.COMPLEMENTO_COMBOBOX = page.locator("[id=\"frmDireccion:j_idt869_label\"]");
+            this.CUADRANTE_COMBOBOX = page.locator("[id=\"frmDireccion:j_idt900_label\"]");
             this.NUMERO_VIA_GENERADORA_TEXTBOX = page.locator("[id=\"frmDireccion:placa\"]");
-            this.COMPLEMENTO_2_COMBOBOX = page.locator("[id=\"frmDireccion:j_idt907_label\"]");
-            this.CUADRANTE_2_COMBOBOX = page.locator("[id=\"frmDireccion:j_idt938_label\"]");
+            this.COMPLEMENTO_2_COMBOBOX = page.locator("[id=\"frmDireccion:j_idt908_label\"]");
+            this.CUADRANTE_2_COMBOBOX = page.locator("[id=\"frmDireccion:j_idt939_label\"]");
             this.NUMERO_VIA_GENERADORA_2_TEXTBOX = page.locator("[id=\"frmDireccion:placa2\"]");
-            this.DESCRIPCION_DIRECCION_TEXTBOX = page.locator("[id=\"frmDireccion:j_idt947\"]");
+            this.DESCRIPCION_DIRECCION_TEXTBOX = page.locator("[id=\"frmDireccion:j_idt948\"]");
             this.ACTUALIZAR_UBICACION_BUTTON = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Actualizar Ubicación"));
             this.ACTUALIZAR_DIRECCION_BUTTON = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Actualizar").setExact(true));
             this.BARRIO_BUTTON = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Barrio"));
@@ -462,6 +462,50 @@ public class aseguramiento {
             this.FECHA_INICIAL_TEXTBOX = page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Fecha Inicial*"));
             this.FECHA_FINAL_TEXTBOX = page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Fecha Final*"));
             this.GUARDAR_REPORTE_BUTTON = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Guardar"));
+        }
+    }
+
+    public static class CargasMasivasLocatorsFiltros {
+
+        public final Locator ID_CARGA_TEXTBOX;
+        public final Locator ID_CARGA_HEADER;
+        public final Locator TIPO_ARCHIVO_COMBOBOX;
+        public final Locator NOMBRE_ARCHIVO_TEXTBOX;
+        public final Locator NOMBRE_ARCHIVO_HEADER;
+        public final Locator ESTADO_PROCESO_COMBOBOX;
+        public final Locator USUARIO_RESPONSABLE_TEXTBOX;
+        public final Locator USUARIO_RESPONSABLE_HEADER;
+
+        public CargasMasivasLocatorsFiltros(Page page) {
+            this.ID_CARGA_TEXTBOX = page.locator("[id=\"frmCargaMasiva:tablaRegistros:j_idt47\"]");
+            this.ID_CARGA_HEADER = page.getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName("Id Carga: activate to sort"));
+            this.TIPO_ARCHIVO_COMBOBOX = page.locator("[id=\"frmCargaMasiva:tablaRegistros:j_idt50_label\"]");
+            this.NOMBRE_ARCHIVO_TEXTBOX = page.locator("[id=\"frmCargaMasiva:tablaRegistros:j_idt57\"]");
+            this.NOMBRE_ARCHIVO_HEADER = page.getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName("Nombre Archivo: activate to"));
+            this.ESTADO_PROCESO_COMBOBOX = page.locator("[id=\"frmCargaMasiva:tablaRegistros:j_idt60_label\"]");
+            this.USUARIO_RESPONSABLE_TEXTBOX = page.locator("[id=\"frmCargaMasiva:tablaRegistros:j_idt81\"]");
+            this.USUARIO_RESPONSABLE_HEADER = page.getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName("Usuario responsable: activate"));
+        }
+    }
+
+    public static class ValidacionMasivaAfiliadosLocatorsFiltros {
+
+        public final Locator ID_CARGA_TEXTBOX;
+        public final Locator ID_CARGA_HEADER;
+        public final Locator NOMBRE_ARCHIVO_TEXTBOX;
+        public final Locator NOMBRE_ARCHIVO_HEADER;
+        public final Locator ESTADO_PROCESO_COMBOBOX;
+        public final Locator RESPONSABLE_PROCESO_TEXTBOX;
+        public final Locator RESPONSABLE_PROCESO_HEADER;
+
+        public ValidacionMasivaAfiliadosLocatorsFiltros(Page page) {
+            this.ID_CARGA_TEXTBOX = page.locator("[id=\"frmValidacionDerechos:tablaRegistros:j_idt47\"]");
+            this.ID_CARGA_HEADER = page.getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName("Id Carga: activate to sort"));
+            this.NOMBRE_ARCHIVO_TEXTBOX = page.locator("[id=\"frmValidacionDerechos:tablaRegistros:j_idt50\"]");
+            this.NOMBRE_ARCHIVO_HEADER = page.getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName("Nombre del Archivo: activate"));
+            this.ESTADO_PROCESO_COMBOBOX = page.locator("[id=\"frmValidacionDerechos:tablaRegistros:j_idt53_label\"]");
+            this.RESPONSABLE_PROCESO_TEXTBOX = page.locator("[id=\"frmValidacionDerechos:tablaRegistros:j_idt70\"]");
+            this.RESPONSABLE_PROCESO_HEADER = page.getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("Acciones Id Carga: activate")).getByLabel("Responsable del Proceso:");
         }
     }
 }

@@ -10,7 +10,7 @@ import Acciones.Imprimir.ImprimirAseguramiento;
 import Acciones.Delete.DeleteAseguramiento;
 import Upload.UploadAseguramiento;
 
-public class Afiliados {
+public class Afiliados_aseg {
     private Page page;
     private FiltrosAseguramiento filtros;
     private CreateAseguramiento crear;
@@ -20,7 +20,7 @@ public class Afiliados {
     private DeleteAseguramiento delete;
     private UploadAseguramiento upload;
 
-    public Afiliados(Page page) {
+    public Afiliados_aseg(Page page) {
         this.page = page;
         this.filtros = new FiltrosAseguramiento(page);
         this.crear = new CreateAseguramiento(page);

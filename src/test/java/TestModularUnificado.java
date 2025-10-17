@@ -1,12 +1,12 @@
 import Login.Login;
 
-import Module.Aseguramiento.Afiliados;
-import Module.Aseguramiento.Portabilidad;
+
+import Module.Aseguramiento.*;
 import Module.Autorizaciones.*;
 import Module.Anticipos.*;
 import Module.CuentasMedicas.*;
-//le quite este import     import Module.Seguridad.*;
 //import Module.ContratacionJuridica.*;
+import Module.GestionDelRiesgo.Afiliados;
 import com.microsoft.playwright.*;
 import org.junit.jupiter.api.*;
 import javax.swing.*;

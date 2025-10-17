@@ -12,6 +12,7 @@ import java.time.format.DateTimeFormatter;
 import java.util.Arrays;
 import java.util.List;
 import java.util.Objects;
+import java.util.Random;
 
 import static Utils.execQuery.executeSingleStringQuery;
 import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
@@ -734,8 +735,8 @@ public class CreateAseguramiento {
 
         // Tipo reporte
         List<String> tipos = Arrays.asList(
-                "Afiliados Nuevos (MS)", "Novedades de Afiliado (NS)", "Solicitud Traslado de Afiliado (S1)",
-                "Portabilidad", "Digitado por Usuario", "Encuestas Afiliados"
+                "Afiliados Nuevos (MS)", "Novedades de Afiliado (NS)", "Solicitud Traslado de Afiliados (S1)",
+                "Portabilidad", "Digitado por Usuarios", "Encuestas Afiliados"
         );
         crearUtils.fillDropDownMenu(
                 tipos,
@@ -743,7 +744,30 @@ public class CreateAseguramiento {
                 "Tipo Reporte"
         );
 
+        LocalDate fechaActual = LocalDate.now();
+        Random numeroAleatorio = new Random();
+        int menosMeses = numeroAleatorio.nextInt(12 - 1 + 1) + 1;
+        int masDias = numeroAleatorio.nextInt(50 - 1 + 1) + 1;
+        LocalDate fechaInicial = fechaActual.minusMonths(menosMeses);
+        String fechaIncialStr = fechaInicial.format(DateTimeFormatter.ISO_LOCAL_DATE);
+        LocalDate fechaFinal = fechaInicial.plusDays(masDias);
+        String fechaFinalStr = fechaFinal.format(DateTimeFormatter.ISO_LOCAL_DATE);
 
+        // Fecha inicial
+        crearUtils.fillTextBox(
+                fechaIncialStr,
+                locatorsReportesCrear.FECHA_INICIAL_TEXTBOX,
+                "Fecha incial"
+        );
+
+        // Fecha final
+        crearUtils.fillTextBox(
+                fechaFinalStr,
+                locatorsReportesCrear.FECHA_FINAL_TEXTBOX,
+                "Fecha final"
+        );
+        locatorsReportesCrear.FECHA_INICIAL_TEXTBOX.click();
+        locatorsReportesCrear.GUARDAR_REPORTE_BUTTON.click();
     }
 
 }
