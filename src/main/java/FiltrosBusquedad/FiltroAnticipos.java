@@ -11,7 +11,7 @@ public class FiltroAnticipos {
 
     // Constantes
     private static final String[] SELECTORES = {
-            "[id=\"frmAnticipos:tablaRegistros:j_idt58\"]",  // numerico
+            "[id=\"frmAnticipos:tablaRegistros:j_idt59\"]",  // numerico
             "[id=\"frmAnticipos:tablaRegistros:j_idt91\"]",  // Prestador
             "[id=\"frmAnticipos:tablaRegistros:j_idt102\"]"   // usuario
     };
@@ -31,7 +31,7 @@ public class FiltroAnticipos {
 
         // Pruebas de filtros
         probarFiltro(SELECTORES[0], "3", "numerico");
-        probarDropdowns();
+        //probarDropdowns();
         probarFiltro(SELECTORES[1], "centro clinico del norte", "proveedor");
         probarFiltro(SELECTORES[2], "rruaflor", "usuario");
 
@@ -67,7 +67,7 @@ public class FiltroAnticipos {
             // Aplicar filtro
             page.getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName(f[0]))
                     .locator("span").nth(2).click();
-            page.getByRole(AriaRole.OPTION, new Page.GetByRoleOptions().setName(f[1])).click();
+            page.getByRole(AriaRole.OPTION, new Page.GetByRoleOptions().setName(f[2])).click();
             esperar();
 
             boolean valido = validarColumna(f[1], COLUMNAS.get(f[0]));

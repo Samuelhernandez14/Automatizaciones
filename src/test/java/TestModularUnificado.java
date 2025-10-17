@@ -614,7 +614,7 @@ public class TestModularUnificado {
             Login login = new Login(page);
             page.navigate("http://10.250.3.66:8080/savia/login.faces");
             login.realizarLogin();
-            login.navegarAModulo("Anticipos", "Anticipos");
+            login.navegarAModuloURL("anticipo", "anticipos");
 
             List<Map<String, List<String>>> subModulos = modulosSeleccionados.get("Anticipos");
 
@@ -665,39 +665,39 @@ public class TestModularUnificado {
 
                     switch (nombreSubModulo) {
                         case "Programas":
-                            login.navegarAModulo("Gestión del Riesgo", "Programas");
+                            login.navegarAModuloURL("especial", "gestion_programa");
                             //new Programas(page).ejecutar(acciones);
                             break;
                         case "Afiliados":
-                            login.navegarAModulo("Gestión del Riesgo", "Afiliados");
+                            login.navegarAModuloURL("especial", "gestion_afiliados");
                             new Afiliados(page).ejecutar(acciones);
                             break;
                         case "Carga Masiva":
-                            login.navegarAModulo("Gestión del Riesgo", "Carga masiva");
+                            login.navegarAModuloURL("especial", "gestion_carga_masiva");
                             //new CargaMasivaGestionRiesgo(page).ejecutar(acciones);
                             break;
                         case "Direccionados":
-                            login.navegarAModulo("Gestión del Riesgo", "Direccionados");
+                            login.navegarAModuloURL("especial", "gestion_direccionados");
                             //new Direccionados(page).ejecutar(acciones);
                             break;
                         case "Sugeridos":
-                            login.navegarAModulo("Gestión del Riesgo", "Sugeridos");
+                            login.navegarAModuloURL("especial", "gestion_sugeridos");
                             //new Sugeridos(page).ejecutar(acciones);
                             break;
                         case "Carga Masiva Gestiones":
-                            login.navegarAModulo("Gestión del Riesgo", "Carga masiva gestiones");
+                            login.navegarAModuloURL("especial", "carga_masiva_gestion");
                             //new CargaMasivaGestiones(page).ejecutar(acciones);
                             break;
                         case "Variables Específicas":
-                            login.navegarAModulo("Gestión del Riesgo", "Variables específicas");
+                            login.navegarAModuloURL("especial", "variables_especificas");
                             //new VariablesEspecificas(page).ejecutar(acciones);
                             break;
                         case "Carga Masiva Variables":
-                            login.navegarAModulo("Gestión del Riesgo", "Carga masiva variables");
+                            login.navegarAModuloURL("especial", "carga_masiva_variables");
                             //new CargaMasivaVariables(page).ejecutar(acciones);
                             break;
                         case "Control Cierres":
-                            login.navegarAModulo("Gestión del Riesgo", "Control cierres");
+                            login.navegarAModuloURL("especial", "control_cierre_variables");
                             //new ControlCierres(page).ejecutar(acciones);
                             break;
                     }
@@ -959,9 +959,12 @@ public class TestModularUnificado {
             return;
         }
 
+
+
+
         System.out.println("\n╔════════════════════════════════════════════╗");
-        System.out.println("║  EJECUTANDO: SEGURIDAD                    ║");
-        System.out.println("╚════════════════════════════════════════════╝\n");
+        System.out.println("  ║  EJECUTANDO: SEGURIDAD                     ║");
+        System.out.println("  ╚════════════════════════════════════════════╝\n");
 
         try {
             Login login = new Login(page);
