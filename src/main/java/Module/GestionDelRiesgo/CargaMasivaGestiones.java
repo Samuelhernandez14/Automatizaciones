@@ -22,7 +22,7 @@ public class CargaMasivaGestiones {
             //EdirGestionDelRiesgo Edit = new EdirGestionDelRiesgo(page);
 
             // 2. NAVEGACIÓN A MÓDULO
-            login.navegarAModulo("Gestión del Riesgo","Carga masiva de gestiones");
+            login.navegarAModuloURL("Gestión del Riesgo","Carga masiva de gestiones");
 
             System.out.println(" Ejecutando filtros...");
             // 3. CREAR INSTANCIA DE FILTROS Y EJECUTAR TODAS LAS PRUEBAS

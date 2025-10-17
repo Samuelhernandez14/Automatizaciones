@@ -17,7 +17,7 @@ public class Cotizacion {
     public void ejecutar(java.util.List<String> acciones) {
         try {
             // Navegación inicial al módulo
-            login.navegarAModulo("Gestión del Riesgo", "Rutas de Atencion Integral en");
+            login.navegarAModuloURL("Gestión del Riesgo", "Rutas de Atencion Integral en");
 
             for (String accion : acciones) {
                 System.out.println("    • Ejecutando: " + accion);

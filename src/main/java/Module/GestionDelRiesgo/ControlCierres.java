@@ -23,7 +23,7 @@ public class ControlCierres {
             //EdirGestionDelRiesgo Edit = new EdirGestionDelRiesgo(page);
 
             // 2. NAVEGACIÓN A MÓDULO
-            login.navegarAModulo("Gestión del Riesgo","ControlCierres");
+            login.navegarAModuloURL("Gestión del Riesgo","ControlCierres");
 
             System.out.println(" Ejecutando filtros...");
             // 3. CREAR INSTANCIA DE FILTROS Y EJECUTAR TODAS LAS PRUEBAS

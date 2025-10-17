@@ -23,7 +23,7 @@ public class CargaMasiva {
             System.out.println(" Navegando a la aplicación...");
             // 1. NAVEGAR A LA APLICACIÓN
 
-            login.navegarAModulo("Gestión del Riesgo","Carga masiva para activar y");
+            login.navegarAModuloURL("Gestión del Riesgo","Carga masiva para activar y");
 
             //System.out.println("🔍 Ejecutando filtros...");
             // 3. CREAR INSTANCIA DE FILTROS Y EJECUTAR TODAS LAS PRUEBAS

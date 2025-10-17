@@ -27,7 +27,7 @@ public class Programas {
             System.out.println("🔐 Realizando login...");
             // 2. LOGIN Y NAVEGACIÓN A MÓDULO
             login.realizarLogin();
-            login.navegarAModulo("Gestión del Riesgo","Programas y RIAS");
+            login.navegarAModuloURL("Gestión del Riesgo","Programas y RIAS");
 
             //System.out.println("🔍 Ejecutando filtros...");
             // 3. CREAR INSTANCIA DE FILTROS Y EJECUTAR TODAS LAS PRUEBAS

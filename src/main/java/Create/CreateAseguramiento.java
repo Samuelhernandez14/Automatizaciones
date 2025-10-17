@@ -121,11 +121,21 @@ public class CreateAseguramiento {
         );
 
         // Pais Nacimiento
-        String paisNacimiento = crearUtils.fillDropDownMenuWithQuery(
-                executeSingleStringQuery("SELECT nombre FROM gn_ubicaciones gu WHERE tipo = 1 ORDER BY RAND() LIMIT 1;"),
-                locatorsAfiliadosCrear.PAIS_NACIMIENTO_COMBOBOX,
-                "Pais Nacimiento"
-        );
+        String paisNacimiento = null;
+        if (Objects.equals(tipoDocumentoSeleccionado, "Permiso por Protección Temporal")) {
+            paisNacimiento = crearUtils.fillDropDownMenuWithQuery(
+                    "VENEZUELA",
+                    locatorsAfiliadosCrear.PAIS_NACIMIENTO_COMBOBOX,
+                    "Pais Nacimiento"
+            );
+        } else {
+            paisNacimiento = crearUtils.fillDropDownMenuWithQuery(
+                    executeSingleStringQuery("SELECT nombre FROM gn_ubicaciones gu WHERE tipo = 1 ORDER BY RAND() LIMIT 1;"),
+                    locatorsAfiliadosCrear.PAIS_NACIMIENTO_COMBOBOX,
+                    "Pais Nacimiento"
+            );
+        }
+
 
         // Lugar de Nacimiento
         List<String> lugarNacimiento = Arrays.asList(
@@ -133,7 +143,6 @@ public class CreateAseguramiento {
                 "ANTIOQUIA - ALEJANDRIA", "ANTIOQUIA - AMAGA", "ANTIOQUIA - AMALFI",
                 "ANTIOQUIA - ANDES", "ANTIOQUIA - ANGELOPOLIS", "ANTIOQUIA - ANGOSTURA"
         );
-
         if (Objects.equals(paisNacimiento, "COLOMBIA")) {
             crearUtils.fillDropDownMenu(
                     lugarNacimiento,
@@ -143,11 +152,19 @@ public class CreateAseguramiento {
         }
 
         // Pais Nacionalidad
-        crearUtils.fillDropDownMenuWithQuery(
-                executeSingleStringQuery("SELECT nombre FROM gn_ubicaciones gu WHERE tipo = 1 ORDER BY RAND() LIMIT 1;"),
-                locatorsAfiliadosCrear.PAIS_NACIONALIDAD_COMBOBOX,
-                "Pais Nacionalidad"
-        );
+        if (Objects.equals(tipoDocumentoSeleccionado, "Permiso por Protección Temporal")) {
+            crearUtils.fillDropDownMenuWithQuery(
+                    "VENEZUELA",
+                    locatorsAfiliadosCrear.PAIS_NACIONALIDAD_COMBOBOX,
+                    "Pais Nacionalidad"
+            );
+        } else {
+            crearUtils.fillDropDownMenuWithQuery(
+                    executeSingleStringQuery("SELECT nombre FROM gn_ubicaciones gu WHERE tipo = 1 ORDER BY RAND() LIMIT 1;"),
+                    locatorsAfiliadosCrear.PAIS_NACIONALIDAD_COMBOBOX,
+                    "Pais Nacionalidad"
+            );
+        }
 
         // Genero
         List<String> genero = Arrays.asList(

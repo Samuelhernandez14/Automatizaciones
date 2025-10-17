@@ -22,7 +22,7 @@ public class CargaMasivaVariables {
             //EdirGestionDelRiesgo Edit = new EdirGestionDelRiesgo(page);
 
             // 2. NAVEGACIÓN A MÓDULO
-            login.navegarAModulo("Gestión del Riesgo","Carga Masiva Variables");
+            login.navegarAModuloURL("Gestión del Riesgo","Carga Masiva Variables");
 
             System.out.println(" Ejecutando filtros...");
             // 3. CREAR INSTANCIA DE FILTROS Y EJECUTAR TODAS LAS PRUEBAS
