@@ -220,21 +220,41 @@ public class aseguramiento {
         public final Locator VER_BUTTON;
         public final Locator VER_VENTANA;
         public final Locator VER_CERRAR;
+
         public final Locator EDITAR_BUTTON;
         public final Locator EDITAR_VENTANA;
-        public final Locator EDITAR_CERRAR;
+        public final Locator REGIMEN_COMBOBOX;
+        public final Locator TIPO_AFILIADO_COMBOBOX;
+        public final Locator FECHA_MOVILIDAD_COMBOBOX;
+        public final Locator CATEGORIA_REGIMEN_COMBOBOX;
+        public final Locator ACTIVIDAD_ECONOMICA_COMBOBOX;
+        public final Locator TIPO_DOCUMENTO_APORTANTE_COMBOBOX;
+        public final Locator NUMERO_DOCUMENTO_APORTANTE_TEXTBOX;
+        public final Locator ARL_COMBOBOX;
+        public final Locator AFP_COMBOBOX;
+        public final Locator CCF_COMBOBOX;
+        public final Locator MUNICIPIO_AFILIACION_TEXTBOX;
+        public final Locator MUNICIPIO_RESIDENCIA_TEXTBOX;
+        public final Locator IPS_PRIMARIA_COMBOBOX;
+        public final Locator IPS_PRIMARIA_OPCION;
+        public final Locator MODIFICAR_BUTTON;
+
         public final Locator HISTORICO_REGISTRO_NOVEDADES_BUTTON;
         public final Locator HISTORICO_REGISTRO_NOVEDADES_VENTANA;
         public final Locator HISTORICO_REGISTRO_NOVEDADES_CERRAR;
+
         public final Locator ADJUNTOS_BUTTON;
         public final Locator ADJUNTOS_VENTANA;
         public final Locator ADJUNTOS_CERRAR;
+
         public final Locator BORRAR_BUTTON;
         public final Locator BORRAR_VENTANA;
         public final Locator BORRAR_CONFIRMACION_BUTTON;
+
         public final Locator REPORTES_BUTTON;
         public final Locator REPORTES_VENTANA;
         public final Locator REPORTES_CERRAR;
+
         public final Locator CERTIFICADO_CONTACTOS_BUTTON;
         public final Locator CERTIFICADO_COTACTOS_VENTANA;
         public final Locator CERTIFICADO_CONTACTOS_CERRAR;
@@ -243,21 +263,41 @@ public class aseguramiento {
             this.VER_BUTTON = page.locator("[id=\"frmAfiliados:tablaRegistros:0:j_idt45\"]");
             this.VER_VENTANA = page.getByRole(AriaRole.DIALOG, new Page.GetByRoleOptions().setName("Ver"));
             this.VER_CERRAR = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Cerrar"));
+
             this.EDITAR_BUTTON = page.locator("[id=\"frmAfiliados:tablaRegistros:0:j_idt46\"]");
             this.EDITAR_VENTANA = page.getByRole(AriaRole.DIALOG, new Page.GetByRoleOptions().setName("Editar"));
-            this.EDITAR_CERRAR = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Cerrar"));
+            this.REGIMEN_COMBOBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Régimen*"));
+            this.TIPO_AFILIADO_COMBOBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Tipo Afiliado*"));
+            this.FECHA_MOVILIDAD_COMBOBOX = page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Fecha de Movilidad"));
+            this.CATEGORIA_REGIMEN_COMBOBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Categoría Régimen"));
+            this.ACTIVIDAD_ECONOMICA_COMBOBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Actividad Económica"));
+            this.TIPO_DOCUMENTO_APORTANTE_COMBOBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Tipo Documento Aportante"));
+            this.NUMERO_DOCUMENTO_APORTANTE_TEXTBOX = page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Número Documento Aportante"));
+            this.ARL_COMBOBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("ARL"));
+            this.AFP_COMBOBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("AFP"));
+            this.CCF_COMBOBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("CCF"));
+            this.MUNICIPIO_AFILIACION_TEXTBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Municipio Afiliación"));
+            this.MUNICIPIO_RESIDENCIA_TEXTBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Municipio Residencia"));
+            this.IPS_PRIMARIA_COMBOBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Sede IPS Primaria a cambiar"));
+            this.IPS_PRIMARIA_OPCION = page.locator("//*[@id=\"frmEditar:sedeIpsPrimaria_1\"]");
+            this.MODIFICAR_BUTTON = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Modificar"));
+
             this.HISTORICO_REGISTRO_NOVEDADES_BUTTON = page.locator("[id=\"frmAfiliados:tablaRegistros:0:j_idt47\"]");
             this.HISTORICO_REGISTRO_NOVEDADES_VENTANA = page.getByRole(AriaRole.DIALOG, new Page.GetByRoleOptions().setName("Historial de Novedades"));
             this.HISTORICO_REGISTRO_NOVEDADES_CERRAR = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Close"));
+
             this.ADJUNTOS_BUTTON = page.locator("[id=\"frmAfiliados:tablaRegistros:0:j_idt48\"]");
             this.ADJUNTOS_VENTANA = page.getByRole(AriaRole.DIALOG, new Page.GetByRoleOptions().setName("Adjuntos"));
             this.ADJUNTOS_CERRAR = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Close"));
+
             this.BORRAR_BUTTON = page.locator("[id=\"frmAfiliados:tablaRegistros:0:j_idt49\"]");
             this.BORRAR_VENTANA = page.getByRole(AriaRole.ALERTDIALOG, new Page.GetByRoleOptions().setName("Confirmación"));
             this.BORRAR_CONFIRMACION_BUTTON = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Si").setExact(true));
+
             this.REPORTES_BUTTON = page.locator("[id=\"frmAfiliados:tablaRegistros:0:j_idt50\"]");
             this.REPORTES_VENTANA = page.getByRole(AriaRole.DIALOG, new Page.GetByRoleOptions().setName("Reportes"));
             this.REPORTES_CERRAR = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Cerrar"));
+
             this.CERTIFICADO_CONTACTOS_BUTTON = page.locator("[id=\"frmAfiliados:tablaRegistros:0:j_idt52\"]");
             this.CERTIFICADO_COTACTOS_VENTANA =  page.getByRole(AriaRole.DIALOG, new Page.GetByRoleOptions().setName("Certificado de Contactos"));
             this.CERTIFICADO_CONTACTOS_CERRAR = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Cancelar"));

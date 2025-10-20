@@ -267,7 +267,7 @@ public class CreateAseguramiento {
         System.out.println("Rellenando campo Municipio Afiliacion");
         locatorsAfiliadosCrear.MUNICIPIO_AFILIACION_TEXTBOX.clear();
         String municipio = executeSingleStringQuery("SELECT nombre FROM gn_ubicaciones gu WHERE tipo = 3 AND gn_ubicaciones_id = 2 AND nombre IS NOT NULL ORDER BY RAND() LIMIT 1;");
-        locatorsAfiliadosCrear.MUNICIPIO_AFILIACION_TEXTBOX.type(municipio);
+        locatorsAfiliadosCrear.MUNICIPIO_AFILIACION_TEXTBOX.pressSequentially(municipio);
         locatorsAfiliadosCrear.MUNICIPIO_AFILIACION_TEXTBOX.press("Enter");
         System.out.println("✅ Validación exitosa: El campo de Municipio Afiliación se llenó correctamente.");
 
