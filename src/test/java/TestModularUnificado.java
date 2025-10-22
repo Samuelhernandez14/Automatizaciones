@@ -656,39 +656,39 @@ public class TestModularUnificado {
 
                     switch (nombreSubModulo) {
                         case "Programas":
-                            login.navegarAModuloURL("Gestión del Riesgo", "Programas");
+                            login.navegarAModuloURL("especial", "gestion_programa");
                             //new Programas(page).ejecutar(acciones);
                             break;
                         case "Afiliados":
-                            login.navegarAModuloURL("Gestión del Riesgo", "Afiliados");
+                            login.navegarAModuloURL("especial", "gestion_afiliados");
                             new Afiliados(page).ejecutar(acciones);
                             break;
                         case "Carga Masiva":
-                            login.navegarAModuloURL("Gestión del Riesgo", "Carga masiva");
+                            login.navegarAModuloURL("especial", "gestion_carga_masiva");
                             //new CargaMasivaGestionRiesgo(page).ejecutar(acciones);
                             break;
                         case "Direccionados":
-                            login.navegarAModuloURL("Gestión del Riesgo", "Direccionados");
+                            login.navegarAModuloURL("especial", "gestion_direccionados");
                             //new Direccionados(page).ejecutar(acciones);
                             break;
                         case "Sugeridos":
-                            login.navegarAModuloURL("Gestión del Riesgo", "Sugeridos");
+                            login.navegarAModuloURL("especial", "gestion_sugeridos");
                             //new Sugeridos(page).ejecutar(acciones);
                             break;
                         case "Carga Masiva Gestiones":
-                            login.navegarAModuloURL("Gestión del Riesgo", "Carga masiva gestiones");
+                            login.navegarAModuloURL("especial", "carga_masiva_gestion");
                             //new CargaMasivaGestiones(page).ejecutar(acciones);
                             break;
                         case "Variables Específicas":
-                            login.navegarAModuloURL("Gestión del Riesgo", "Variables específicas");
+                            login.navegarAModuloURL("especial", "variables_especificas");
                             //new VariablesEspecificas(page).ejecutar(acciones);
                             break;
                         case "Carga Masiva Variables":
-                            login.navegarAModuloURL("Gestión del Riesgo", "Carga masiva variables");
+                            login.navegarAModuloURL("especial", "carga_masiva_variables");
                             //new CargaMasivaVariables(page).ejecutar(acciones);
                             break;
                         case "Control Cierres":
-                            login.navegarAModuloURL("Gestión del Riesgo", "Control cierres");
+                            login.navegarAModuloURL("especial", "control_cierre_variables");
                             //new ControlCierres(page).ejecutar(acciones);
                             break;
                     }
@@ -804,55 +804,55 @@ public class TestModularUnificado {
 
                     switch (nombreSubModulo) {
                         case "Grupos y Usuarios":
-                            login.navegarAModuloURL("Cuentas Médicas", "Grupos y usuarios");
+                            login.navegarAModuloURL("cuenta_medica/auditoria/asignacion", "grupos");
                             //new GruposYUsuarios(page).ejecutar(acciones);
                             break;
                         case "Facturas":
-                            login.navegarAModuloURL("Cuentas Médicas", "Facturas");
+                            login.navegarAModuloURL("cuenta_medica/facturas", "facturas");
                             //new Facturas(page).ejecutar(acciones);
                             break;
                         case "Facturas Usuario":
-                            login.navegarAModuloURL("Cuentas Médicas", "Facturas usuario");
+                            login.navegarAModuloURL("cuenta_medica/facturasusuario", "facturas");
                             //new FacturasUsuario(page).ejecutar(acciones);
                             break;
                         case "Respuesta Glosa Masiva":
-                            login.navegarAModuloURL("Cuentas Médicas", "Respuesta glosa masiva");
+                            login.navegarAModuloURL("cuenta_medica/conciliacion", "glosas_masivas");
                             //new RespuestaGlosaMasiva(page).ejecutar(acciones);
                             break;
                         case "Auditoría":
-                            login.navegarAModuloURL("Cuentas Médicas", "Auditoría");
+                            login.navegarAModuloURL("cuenta_medica/auditoria", "auditoria_evento");
                             new Auditoria(page).ejecutar(acciones);
                             break;
                         case "Auditoría Masiva":
-                            login.navegarAModuloURL("Cuentas Médicas", "Auditoría masiva");
+                            login.navegarAModuloURL("cuenta_medica/auditoriamasiva", "carga_masiva_auditoria");
                             //new AuditoriaMasiva(page).ejecutar(acciones);
                             break;
                         case "Control Auditoría Masiva":
-                            login.navegarAModuloURL("Cuentas Médicas", "Control auditoría masiva");
+                            login.navegarAModuloURL("cuenta_medica/auditoriamasiva", "control_auditoria_masiva");
                             //new ControlAuditoriaMasiva(page).ejecutar(acciones);
                             break;
                         case "Respuesta Glosas":
-                            login.navegarAModuloURL("Cuentas Médicas", "Respuesta glosas");
+                            login.navegarAModuloURL("cuenta_medica/conciliacion", "glosas");
                             //new RespuestaGlosas(page).ejecutar(acciones);
                             break;
                         case "Conciliaciones":
-                            login.navegarAModuloURL("Cuentas Médicas", "Conciliaciones");
+                            login.navegarAModuloURL("cuenta_medica/conciliacion", "conciliaciones");
                             //new Conciliaciones(page).ejecutar(acciones);
                             break;
                         case "Carga Masiva Conciliaciones":
-                            login.navegarAModuloURL("Cuentas Médicas", "Carga masiva conciliaciones");
+                            login.navegarAModuloURL("cuenta_medica/conciliacion", "carga_masiva_conciliacion");
                             //new CargaMasivaConciliaciones(page).ejecutar(acciones);
                             break;
                         case "Reasignar":
-                            login.navegarAModuloURL("Cuentas Médicas", "Reasignar");
+                            login.navegarAModuloURL("cuenta_medica/auditoria", "auditoria_evento_lider");
                             //new Reasignar(page).ejecutar(acciones);
                             break;
                         case "Reintento Envío SAP":
-                            login.navegarAModuloURL("Cuentas Médicas", "Reintento envío SAP");
+                            login.navegarAModuloURL("cuenta_medica/conciliacion", "envios");
                             //new ReintentoEnvioSAP(page).ejecutar(acciones);
                             break;
                         case "Marcación Masiva IPS":
-                            login.navegarAModuloURL("Cuentas Médicas", "Marcación masiva IPS");
+                            login.navegarAModuloURL("cuenta_medica/conciliacion", "marcacion_masiva_ips");
                             //new MarcacionMasivaIPS(page).ejecutar(acciones);
                             break;
                     }

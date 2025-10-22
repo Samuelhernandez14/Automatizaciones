@@ -80,6 +80,8 @@ public class aseguramiento {
 
         // --- Localizadores ---
         public final Locator BOTON_NUEVO;
+        public final Locator CREAR_DIALOG;
+        
         public final Locator TIPO_DOCUMENTO_COMBOBOX;
         public final Locator NUMERO_DOCUMENTO_TEXTBOX;
         public final Locator FECHA_EXPEDICION_DOCUMENTO_TEXTBOX;
@@ -97,11 +99,24 @@ public class aseguramiento {
         public final Locator TIPO_AFILIADO_COMBOBOX;
         public final Locator PARENTESCO_CON_CF_COMBOBOX;
         public final Locator ORIGEN_AFILIADO_COMBOBOX;
+        
         public final Locator TIPO_DOCUMENTO_CF_COMBOBOX;
         public final Locator NUMERO_DOCUMENTO_CF_TEXTBOX;
         public final Locator NOMBRES_CF_TEXTBOX;
         public final Locator APELLIDOS_CF_TEXTBOX;
+        
+        public final Locator REGISTRO_BDUA_BUTTON;
+        public final Locator SERIAL_TEXTBOX_BDUA;
+        public final Locator TIPO_DOCUMENTO_BDUA_COMBOBOX;
+        public final Locator NUMERO_DOCUMENTO_BDUA_TEXTBOX;
+        public final Locator PRIMER_APELLIDO_BDUA_TEXTBOX;
+        public final Locator SEGUNDO_APELLIDO_BDUA_TEXTBOX;
+        public final Locator PRIMER_NOMBRE_BDUA_TEXTBOX;
+        public final Locator SEGUNDO_NOMBRE_BDUA_TEXTBOX;
+        public final Locator FECHA_NACIMIENTO_BDUA_TEXTBOX;
         public final Locator EPS_TEXTBOX;
+        public final Locator EPS_OPCION;
+        
         public final Locator FECHA_AFILIACION_SGSSS_TEXTBOX;
         public final Locator FECHA_AFILIACION_EPSS_TEXTBOX;
         public final Locator MUNICIPIO_AFILIACION_TEXTBOX;
@@ -130,8 +145,10 @@ public class aseguramiento {
         public final Locator GUARDAR_CONTACTO_BUTTON;
         public final Locator AUTORIZO_SMS_BUTTON;
         public final Locator AUTORIZO_CORREO_BUTTON;
+        
         public final Locator IPS_ATENCION_PRIMARIA_COMBOBOX;
         public final Locator IPS_ATENCION_PRIMARIA_SELECCION_BUTTON;
+        
         public final Locator GRUPO_POBLACIONAL_COMBOBOX;
         public final Locator GRUPO_ETNICO_COMBOBOX;
         public final Locator COMUNIDAD_ETNICA_COMBOBOX;
@@ -140,6 +157,7 @@ public class aseguramiento {
         public final Locator VICTIMA_NO_BUTTON;
         public final Locator METODOLOGIA_GRUPO_POBLACIONAL_COMBOBOX;
         public final Locator NIVEL_COMBOBOX;
+        
         public final Locator CAUSA_NOVEDAD_COMBOBOX;
         public final Locator GUARDAR_BUTTON;
 
@@ -149,6 +167,8 @@ public class aseguramiento {
 
             // --- Inicialización de los localizadores dentro del constructor ---
             this.BOTON_NUEVO = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Nuevo"));
+            this.CREAR_DIALOG = page.getByRole(AriaRole.DIALOG, new Page.GetByRoleOptions().setName("Crear"));
+            
             this.TIPO_DOCUMENTO_COMBOBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Tipo Documento*"));
             this.NUMERO_DOCUMENTO_TEXTBOX = page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Número Documento*"));
             this.FECHA_EXPEDICION_DOCUMENTO_TEXTBOX = page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Fecha Expedición Documento"));
@@ -166,11 +186,24 @@ public class aseguramiento {
             this.TIPO_AFILIADO_COMBOBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Tipo Afiliado*"));
             this.PARENTESCO_CON_CF_COMBOBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Parentesco con el CF"));
             this.ORIGEN_AFILIADO_COMBOBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Origen Afiliado*"));
+
             this.TIPO_DOCUMENTO_CF_COMBOBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Tipo Documento CF"));
             this.NUMERO_DOCUMENTO_CF_TEXTBOX = page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Número Documento CF"));
             this.NOMBRES_CF_TEXTBOX = page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Nombres"));
             this.APELLIDOS_CF_TEXTBOX = page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Apellidos"));
+
+            this.REGISTRO_BDUA_BUTTON = page.getByLabel("Crear", new Page.GetByLabelOptions().setExact(true)).getByLabel("Registrado en BDUA").getByText("Si", new Locator.GetByTextOptions().setExact(true));
+            this.SERIAL_TEXTBOX_BDUA = page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Serial"));
+            this.TIPO_DOCUMENTO_BDUA_COMBOBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Tipo Documento").setExact(true));
+            this.NUMERO_DOCUMENTO_BDUA_TEXTBOX = page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Número Documento").setExact(true));
+            this.PRIMER_APELLIDO_BDUA_TEXTBOX = page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Primer Apellido").setExact(true));
+            this.SEGUNDO_APELLIDO_BDUA_TEXTBOX = page.getByRole(AriaRole.REGION, new Page.GetByRoleOptions().setName("Registrado en BDUA Toggle")).getByLabel("Segundo Apellido");
+            this.PRIMER_NOMBRE_BDUA_TEXTBOX = page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Primer Nombre").setExact(true));
+            this.SEGUNDO_NOMBRE_BDUA_TEXTBOX = page.getByRole(AriaRole.REGION, new Page.GetByRoleOptions().setName("Registrado en BDUA Toggle")).getByLabel("Segundo Nombre");
+            this.FECHA_NACIMIENTO_BDUA_TEXTBOX = page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Fecha de Nacimiento"));
             this.EPS_TEXTBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("EPS"));
+            this.EPS_OPCION = page.locator("//*[@id=\"frmCrear:epsBDUA_item_0\"]");
+
             this.FECHA_AFILIACION_SGSSS_TEXTBOX = page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Fecha Afiliacion SGSSS *"));
             this.FECHA_AFILIACION_EPSS_TEXTBOX = page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Fecha Afiliación EPSS*"));
             this.MUNICIPIO_AFILIACION_TEXTBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Municipio de Afiliación"));
@@ -199,8 +232,10 @@ public class aseguramiento {
             this.GUARDAR_CONTACTO_BUTTON = page.getByLabel("Crear Contacto").getByRole(AriaRole.BUTTON, new Locator.GetByRoleOptions().setName("Guardar"));
             this.AUTORIZO_SMS_BUTTON = page.locator("[id=\"frmCrear:autorizoSMS\"]").getByText("No");
             this.AUTORIZO_CORREO_BUTTON = page.locator("[id=\"frmCrear:autorizoEmail\"]").getByText("No");
+
             this.IPS_ATENCION_PRIMARIA_COMBOBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("IPS Atención Primaria*"));
             this.IPS_ATENCION_PRIMARIA_SELECCION_BUTTON = page.locator("#frmCrear\\:sedeIpsPrimaria_1");
+            
             this.GRUPO_POBLACIONAL_COMBOBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Grupo Poblacional*"));
             this.GRUPO_ETNICO_COMBOBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Grupo Etnico*"));
             this.COMUNIDAD_ETNICA_COMBOBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Comunidad Etnica"));
@@ -209,6 +244,7 @@ public class aseguramiento {
             this.SUBGRUPO_SISBEN_COMBOBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Sub-Grupo SISBEN"));
             this.METODOLOGIA_GRUPO_POBLACIONAL_COMBOBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Metodología Grupo Poblacional"));
             this.NIVEL_COMBOBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Nivel*"));
+            
             this.CAUSA_NOVEDAD_COMBOBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Causa Novedad*"));
             this.GUARDAR_BUTTON = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Guardar"));
         }

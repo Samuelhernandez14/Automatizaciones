@@ -1,9 +1,8 @@
 package Create;
 
-import com.microsoft.playwright.Locator;
+import Utils.genericos.Verificacion;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.AriaRole;
-import com.microsoft.playwright.options.WaitForSelectorState;
 import Utils.genericos.CrearUtils;
 import Locators.aseguramiento;
 
@@ -21,6 +20,7 @@ public class CreateAseguramiento {
     private final aseguramiento.AfiliadosLocatorsCrear locatorsAfiliadosCrear;
     private final aseguramiento.PortabilidadLocatorsCrear locatorsPortabilidadCrear;
     private final aseguramiento.ReportesLocatorsCrear locatorsReportesCrear;
+    private final Verificacion verificacion;
     private final CrearUtils crearUtils;
 
 
@@ -28,6 +28,7 @@ public class CreateAseguramiento {
         this.locatorsAfiliadosCrear = new aseguramiento.AfiliadosLocatorsCrear(page);
         this.locatorsPortabilidadCrear = new aseguramiento.PortabilidadLocatorsCrear(page);
         this.locatorsReportesCrear = new aseguramiento.ReportesLocatorsCrear(page);
+        this.verificacion = new Verificacion(page);
         this.crearUtils = new CrearUtils(page);
     }
 
@@ -122,7 +123,7 @@ public class CreateAseguramiento {
 
         // Pais Nacimiento
         String paisNacimiento = null;
-        if (Objects.equals(tipoDocumentoSeleccionado, "Permiso por Protección Temporal")) {
+        if (Objects.equals(tipoDocumentoSeleccionado, "Permiso por Protección Temporal") || Objects.equals(tipoDocumentoSeleccionado, "Permiso Especial Permanencia")) {
             paisNacimiento = crearUtils.fillDropDownMenuWithQuery(
                     "VENEZUELA",
                     locatorsAfiliadosCrear.PAIS_NACIMIENTO_COMBOBOX,
@@ -237,12 +238,66 @@ public class CreateAseguramiento {
         }
 
         /////// REGISTRADO EN BDUA ///////
+        if(locatorsAfiliadosCrear.REGISTRO_BDUA_BUTTON.isVisible()) {
+            // Serial
+            crearUtils.fillTextBox(
+                    "0",
+                    locatorsAfiliadosCrear.SERIAL_TEXTBOX_BDUA,
+                    "Serial"
+            );
+
+            // Tipo Documento BDUA
+            tipoDocumentoSeleccionado = crearUtils.fillDropDownMenu(
+                    tipoDocumento,
+                    locatorsAfiliadosCrear.TIPO_DOCUMENTO_BDUA_COMBOBOX,
+                    "Tipo Documento BDUA"
+            );
+
+            // Numero Documento BDUA
+            crearUtils.fillNumeroDocumentoTextBox(
+                    tipoDocumentoSeleccionado,
+                    locatorsAfiliadosCrear.NUMERO_DOCUMENTO_BDUA_TEXTBOX
+            );
+
+            // Primer Apellido BDUA
+            crearUtils.fillTextBox(
+                    executeSingleStringQuery("SELECT primer_apellido FROM gs_afiliados ga WHERE primer_apellido IS NOT NULL ORDER BY RAND() LIMIT 1;"),
+                    locatorsAfiliadosCrear.PRIMER_APELLIDO_BDUA_TEXTBOX,
+                    "Primer Apellido BDUA"
+            );
+
+            // Segundo Apellido BDUA
+            crearUtils.fillTextBox(
+                    executeSingleStringQuery("SELECT segundo_apellido FROM gs_afiliados ga WHERE segundo_apellido IS NOT NULL ORDER BY RAND() LIMIT 1;"),
+                    locatorsAfiliadosCrear.SEGUNDO_APELLIDO_BDUA_TEXTBOX,
+                    "Primer Apellido BDUA"
+            );
+
+            // Primer Nombre BDUA
+            crearUtils.fillTextBox(
+                    executeSingleStringQuery("SELECT primer_nombre  FROM gs_afiliados ga WHERE primer_nombre IS NOT NULL ORDER BY RAND() LIMIT 1;"),
+                    locatorsAfiliadosCrear.PRIMER_NOMBRE_BDUA_TEXTBOX,
+                    "Primer Apellido BDUA"
+            );
+
+            // Segundo Nombre BDUA
+            crearUtils.fillTextBox(
+                    executeSingleStringQuery("SELECT segundo_apellido FROM gs_afiliados ga WHERE segundo_nombre IS NOT NULL ORDER BY RAND() LIMIT 1;"),
+                    locatorsAfiliadosCrear.SEGUNDO_NOMBRE_BDUA_TEXTBOX,
+                    "Primer Apellido BDUA"
+            );
+
+            // FECHA DE NACIMIENTO BDUA
+            crearUtils.fillTextBox(
+                    fechaNacimiento,
+                    locatorsAfiliadosCrear.FECHA_NACIMIENTO_BDUA_TEXTBOX,
+                    "Fecha nacimiento BDUA"
+            );
+        }
+
         // EPS
-        crearUtils.fillTextBox(
-                executeSingleStringQuery("SELECT nombre  FROM gn_maestros gm WHERE tipo = 34 ORDER BY RAND() LIMIT 1;"),
-                locatorsAfiliadosCrear.EPS_TEXTBOX,
-                "EPS"
-        );
+        locatorsAfiliadosCrear.EPS_TEXTBOX.pressSequentially(executeSingleStringQuery("SELECT nombre  FROM gn_maestros gm WHERE tipo = 34 ORDER BY RAND() LIMIT 1;"));
+        locatorsAfiliadosCrear.EPS_OPCION.click();
 
         /////// DATOS AFILIACION ///////
         // Fecha Afiliacion SGSSS
@@ -402,7 +457,7 @@ public class CreateAseguramiento {
         /////// DATOS SOCIOECONOMICOS ///////
         // Grupo poblacional
         String grupoPoblacional = crearUtils.fillDropDownMenuWithQuery(
-                executeSingleStringQuery("SELECT nombre FROM gn_maestros gm WHERE tipo = 22 ORDER BY RAND() LIMIT 1;"),
+                executeSingleStringQuery("SELECT nombre FROM gn_maestros gm WHERE tipo = 22 AND activo = 1 ORDER BY RAND() LIMIT 1;"),
                 locatorsAfiliadosCrear.GRUPO_POBLACIONAL_COMBOBOX,
                 "Grupo Poblacional"
         );
@@ -462,21 +517,21 @@ public class CreateAseguramiento {
             );
 
             if (Objects.equals(grupoSisben, "Grupo A")) {
-                // Suggrupo SISBEN
+                // Subgrupo SISBEN
                 crearUtils.fillDropDownMenuWithQuery(
                         executeSingleStringQuery("SELECT nombre FROM gn_maestros gm WHERE tipo = 36 AND nombre LIKE '%A%' ORDER BY RAND() LIMIT 1;"),
                         locatorsAfiliadosCrear.SUBGRUPO_SISBEN_COMBOBOX,
                         "Subgrupo Sisben"
                 );
             }else if (Objects.equals(grupoSisben, "Grupo B")) {
-                // Suggrupo SISBEN
+                // Subgrupo SISBEN
                 crearUtils.fillDropDownMenuWithQuery(
                         executeSingleStringQuery("SELECT nombre FROM gn_maestros gm WHERE tipo = 36 AND nombre LIKE '%B%' ORDER BY RAND() LIMIT 1;"),
                         locatorsAfiliadosCrear.SUBGRUPO_SISBEN_COMBOBOX,
                         "Subgrupo Sisben"
                 );
             }else if (Objects.equals(grupoSisben, "Grupo C")) {
-                // Suggrupo SISBEN
+                // Subgrupo SISBEN
                 crearUtils.fillDropDownMenuWithQuery(
                         executeSingleStringQuery("SELECT nombre FROM gn_maestros gm WHERE tipo = 36 AND nombre LIKE '%C%' ORDER BY RAND() LIMIT 1;"),
                         locatorsAfiliadosCrear.SUBGRUPO_SISBEN_COMBOBOX,
@@ -560,9 +615,7 @@ public class CreateAseguramiento {
 
         // Guardar
         locatorsAfiliadosCrear.GUARDAR_BUTTON.click();
-        System.out.println("Finaliza la creación de Afiliado");
-        page.locator("#overlay").waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.HIDDEN));
-        page.locator("#overlay").waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.VISIBLE));
+        verificacion.screenshot(locatorsAfiliadosCrear.CREAR_DIALOG);
     }
 
     public void Portabilidad(Page page) {
@@ -743,6 +796,7 @@ public class CreateAseguramiento {
 
         //Guardar
         locatorsPortabilidadCrear.GUARDAR_PORTABILIDAD_BUTTON.click();
+        verificacion.screenshot(locatorsPortabilidadCrear.VENTANA_CREAR_DIALOG);
     }
 
     public void Reportes(Page page) {

@@ -1,5 +1,6 @@
 package Acciones.Edit;
 
+import Utils.genericos.Verificacion;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.WaitForSelectorState;
@@ -18,11 +19,13 @@ import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertTha
 public class EditAseguramiento {
     private final aseguramiento.AfiliadosLocatorsAcciones locatorsAfiliadosAcciones;
     private final aseguramiento.PortabilidadLocatorsAcciones locatorsPortabilidadAcciones;
+    private final Verificacion verificacion;
     private final CrearUtils crearUtils;
 
     public EditAseguramiento(Page page) {
         this.locatorsAfiliadosAcciones = new aseguramiento.AfiliadosLocatorsAcciones(page);
         this.locatorsPortabilidadAcciones = new aseguramiento.PortabilidadLocatorsAcciones(page);
+        this.verificacion = new Verificacion(page);
         this.crearUtils = new CrearUtils(page);
     }
 
@@ -141,10 +144,8 @@ public class EditAseguramiento {
         locatorsAfiliadosAcciones.IPS_PRIMARIA_OPCION.click();
 
         locatorsAfiliadosAcciones.MODIFICAR_BUTTON.click();
-        System.out.println("Cerrando ventana de Realizar Novedad...");
-        page.locator("#overlay").waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.HIDDEN));
-        assertThat(locatorsAfiliadosAcciones.EDITAR_VENTANA).not().isVisible();
-        System.out.println("✅ Realizar Novedad validado con éxito.");
+        verificacion.screenshot(locatorsAfiliadosAcciones.EDITAR_VENTANA);
+
     }
 
     public void EditPortabilidad() {
