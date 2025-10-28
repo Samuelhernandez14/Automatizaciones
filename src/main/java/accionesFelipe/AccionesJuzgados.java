@@ -1,14 +1,13 @@
 package accionesFelipe;
-
+import Utils.Consultas;
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.AriaRole;
 
-import databaseFelipe.Consultas;
-import utilsFelipe.Utils;
+import Utils.Utils;
 
 
-import static utilsFelipe.Utils.page;
+import static Utils.Utils.page;
 
 public class AccionesJuzgados {
     public static void editarJuzgados(){
@@ -21,12 +20,12 @@ public class AccionesJuzgados {
 
         page.waitForTimeout(2000);
 
-        String nombres= databaseFelipe.Consultas.nombres();
+        String nombres= Consultas.nombres();
         Utils.hacerClicEnCampoTexto("Nombre juzgado*");
 
         Utils.llenarCampoTexto("Nombre juzgado*",nombres);
 
-        String codigo= databaseFelipe.Consultas.codigoContrato();
+        String codigo= Consultas.codigoContrato();
         Utils.hacerClicEnCampoTexto("Codigo despacho*");
 
         Utils.llenarCampoTexto("Codigo despacho*",codigo);

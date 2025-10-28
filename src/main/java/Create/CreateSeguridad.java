@@ -1,11 +1,10 @@
-package crearFelipe;
+package Create;
 
 import com.microsoft.playwright.options.AriaRole;
+import Utils.Consultas;
+import Utils.Utils;
 
-import databaseFelipe.Consultas;
-import utilsFelipe.Utils;
-
-public class Crear {
+public class CreateSeguridad {
 
     public static void crearPerfil(String nombrePerfil, String descripcion) {
         // Hacer clic en botón Crear
@@ -28,8 +27,8 @@ public class Crear {
     }
 
     public static void crearPerfilCompleto() {
-        String nombre = databaseFelipe.Consultas.Nombre();
-        String comentario= databaseFelipe.Consultas.comentario();
+        String nombre = Consultas.Nombre();
+        String comentario= Consultas.comentario();
         crearPerfil(nombre,comentario);
     }
     // Método para crear un rol con nombre y descripción específicos
@@ -63,14 +62,14 @@ public class Crear {
 
     // Método para crear rol completo con datos aleatorios
     public static void crearRolCompleto() {
-        String nombre = databaseFelipe.Consultas.Nombre();
-        String comentario = databaseFelipe.Consultas.comentario();
+        String nombre = Consultas.Nombre();
+        String comentario = Consultas.comentario();
         crearRol(nombre, comentario);
     }
     public static void crearUsuario(){
         // Hacer clic en botón Crear
         Utils.hacerClicPorRole(AriaRole.BUTTON, " Crear");
-        String Usuario= databaseFelipe.Consultas.Nombre();
+        String Usuario= Consultas.Nombre();
         // Hacer clic en campo Descripción
         Utils.hacerClicEnCampoTexto("Usuario*");
 
@@ -93,7 +92,7 @@ public class Crear {
 
         Utils.hacerClicEnCampoTexto("Nombre*");
 
-        String Nombre= databaseFelipe.Consultas.nombres();
+        String Nombre= Consultas.nombres();
         Utils.llenarCampoTexto("Nombre*", Nombre);
 
 
@@ -103,14 +102,14 @@ public class Crear {
 
         Utils.seleccionarCargo();
 
-        String celular = databaseFelipe.Consultas.Celular();
+        String celular = Consultas.Celular();
         // Hacer clic en campo Descripción
         Utils.hacerClicEnCampoTexto("Celular");
 
         // Llenar campo Descripción
         Utils.llenarCampoTexto("Celular",celular );
 
-        String documento = databaseFelipe.Consultas.numeroDocumento();
+        String documento = Consultas.numeroDocumento();
         // Hacer clic en campo Descripción
         Utils.hacerClicEnCampoTexto("Documento*");
 
@@ -129,7 +128,7 @@ public class Crear {
 // Seleccionar un área aleatoriamente
         Utils.seleccionarArea();
 
-        String correo = databaseFelipe.Consultas.Correo();
+        String correo = Consultas.Correo();
         // Hacer clic en campo Descripción
         Utils.hacerClicEnCampoTexto("Correo Electrónico*");
 
@@ -142,7 +141,7 @@ public class Crear {
         Utils.llenarCampoTexto("Correo Electrónico*",correo );
 
 
-        String telefono = databaseFelipe.Consultas.Celular();
+        String telefono = Consultas.Celular();
         Utils.hacerClicEnCampoTexto("Telefono");
 
         try {

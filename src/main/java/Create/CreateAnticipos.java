@@ -44,8 +44,8 @@ public class CreateAnticipos {
             clickAndWait(AriaRole.BUTTON, "Agregar Afiliado");
             page.waitForTimeout(5000);
             // Seleccionar afiliado por cédula
-            Utils.Utils.establecerPagina(page);
-            Utils.Utils.seleccionarAfiliado();
+            Utils.Utils1.establecerPagina(page);
+            Utils.Utils1.seleccionarAfiliado();
 
 
             // 4. Agregar IPS

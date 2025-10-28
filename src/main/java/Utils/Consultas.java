@@ -1,4 +1,5 @@
-package databaseFelipe;
+package Utils;
+
 import java.sql.Connection;
 import java.sql.PreparedStatement;
 import java.sql.ResultSet;
@@ -29,79 +30,7 @@ public class Consultas {
         return codigo;
     }
 
-        public static String obtenerRazonSocialAleatoria() {
-            String razonSocial = null;
-            String query = "SELECT razon_social FROM cnt_prestadores cp ORDER BY RAND() LIMIT 1";
 
-            try (Connection conn = conexionBD.getConnection();
-                 PreparedStatement stmt = conn.prepareStatement(query);
-                 ResultSet rs = stmt.executeQuery()) {
-
-                if (rs.next()) {
-                    razonSocial = rs.getString("razon_social");
-                }
-            } catch (SQLException e) {
-                e.printStackTrace();
-                throw new RuntimeException("Error al ejecutar la consulta SQL: " + e.getMessage());
-            }
-
-            if (razonSocial == null) {
-                throw new RuntimeException("No se encontró ninguna razón social en la base de datos.");
-            }
-
-            return razonSocial;
-        }
-
- public static String numeroDocumentoIps() {
-            String numeroDocumentoIps= null;
-            String query = "select numero_documento  from cnt_prestadores cp ORDER BY RAND() LIMIT 1";
-
-            try (Connection conn = conexionBD.getConnection();
-                 PreparedStatement stmt = conn.prepareStatement(query);
-                 ResultSet rs = stmt.executeQuery()) {
-
-                if (rs.next()) {
-                   numeroDocumentoIps = rs.getString("numero_documento");
-                }
-            } catch (SQLException e) {
-                e.printStackTrace();
-                throw new RuntimeException("Error al ejecutar la consulta SQL: " + e.getMessage());
-            }
-
-            if (numeroDocumentoIps == null) {
-                throw new RuntimeException("No se encontró ninguna razón social en la base de datos.");
-            }
-
-            return numeroDocumentoIps;
-        }
-
- public static String numeroDocumentoRep() {
-            String numeroDocumentoRep= null;
-            String query = "\n" +
-                    "SELECT numero_documento_rep FROM cnt_prestadores\n" +
-                    "WHERE numero_documento_rep IS NOT NULL\n" +
-                    "AND numero_documento_rep > 0\n" +
-                    "ORDER BY RAND()\n" +
-                    "limit 1;";
-
-            try (Connection conn = conexionBD.getConnection();
-                 PreparedStatement stmt = conn.prepareStatement(query);
-                 ResultSet rs = stmt.executeQuery()) {
-
-                if (rs.next()) {
-                   numeroDocumentoRep= rs.getString("numero_documento_rep");
-                }
-            } catch (SQLException e) {
-                e.printStackTrace();
-                throw new RuntimeException("Error al ejecutar la consulta SQL: " + e.getMessage());
-            }
-
-            if (numeroDocumentoRep == null) {
-                throw new RuntimeException("No se encontró ninguna numero documento rep en la base de datos.");
-            }
-
-            return numeroDocumentoRep;
-        }
 
 public static String Celular() {
             String celular= null;
@@ -287,28 +216,6 @@ public static String nombres() {
         return codigoContrato;
     }
 
- public static String valorContrato() {
-        String valorContrato= null;
-        String query = "select valor_manual from cnt_contrato_detalles ccd where valor_manual is not null and valor_manual >1000 order by rand() limit 1";
-
-        try (Connection conn = conexionBD.getConnection();
-             PreparedStatement stmt = conn.prepareStatement(query);
-             ResultSet rs = stmt.executeQuery()) {
-
-            if (rs.next()) {
-                valorContrato= rs.getString("valor_manual");
-            }
-        } catch (SQLException e) {
-            e.printStackTrace();
-            throw new RuntimeException("Error al ejecutar la consulta SQL: " + e.getMessage());
-        }
-
-        if (valorContrato == null) {
-            throw new RuntimeException("No se encontró registro en la base de datos.");
-        }
-
-        return valorContrato;
-    }
 
 
     public static String perfiles() {

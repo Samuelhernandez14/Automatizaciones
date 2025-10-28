@@ -5,8 +5,10 @@ import Module.Aseguramiento.Portabilidad;
 import Module.Autorizaciones.*;
 import Module.Anticipos.*;
 import Module.CuentasMedicas.*;
-//le quite este import     import Module.Seguridad.*;
-//import Module.ContratacionJuridica.*;
+import Module.Seguridad.Perfiles;
+import Module.Seguridad.Roles;
+import Module.Seguridad.Usuarios;
+import Module.Tutelas.*;
 import com.microsoft.playwright.*;
 import org.junit.jupiter.api.*;
 import javax.swing.*;
@@ -379,6 +381,27 @@ public class TestModularUnificado {
                 "Filtros", "Crear", "Imprimir", "Ver", "Gestionar"));
         todosLosModulos.add(moduloAseguramiento);
 
+
+// ==================== MÓDULO: TUTELAS ====================
+        Modulo moduloTutelas = new Modulo("Tutelas");
+        moduloTutelas.agregarSubModulo(new SubModulo("Tutelas",
+                "Crear", "Editar", "Poder", "Eliminar","Gestionar","Estado"));
+        moduloTutelas.agregarSubModulo(new SubModulo("Juzgados",
+                "Crear", "Eliminar"));
+        moduloTutelas.agregarSubModulo(new SubModulo("Gestion Item",
+                "GestionItem"));
+        moduloTutelas.agregarSubModulo(new SubModulo("Personal",
+                "Crear", "Eliminar"));
+        moduloTutelas.agregarSubModulo(new SubModulo("Representantes",
+                "Crear","Editar"));
+        moduloTutelas.agregarSubModulo(new SubModulo("Grupos",
+                "Filtros", "Ver"));
+        todosLosModulos.add(moduloTutelas);
+
+
+
+
+
         // MÓDULO: CUENTAS MÉDICAS
         Modulo moduloCuentasMedicas = new Modulo("Cuentas Médicas");
         moduloCuentasMedicas.agregarSubModulo(new SubModulo("Grupos y Usuarios",
@@ -429,7 +452,7 @@ public class TestModularUnificado {
                 "Filtros"));
         todosLosModulos.add(moduloContratacionJuridica);
 
-        // ==================== MÓDULO: SEGURIDAD (NUEVO) ====================
+        // ==================== MÓDULO: SEGURIDAD ====================
         Modulo moduloSeguridad = new Modulo("Seguridad");
         moduloSeguridad.agregarSubModulo(new SubModulo("Usuarios",
                 "Crear", "Editar", "Restaurar Contraseña", "Borrar"));
@@ -949,7 +972,6 @@ public class TestModularUnificado {
     }
 
     // ==================== TEST SEGURIDAD (NUEVO) ====================
-
     @Test
     @Order(7)
     void testSeguridad() {
@@ -966,7 +988,7 @@ public class TestModularUnificado {
         try {
             Login login = new Login(page);
             page.navigate("http://10.250.3.66:8080/savia/login.faces");
-            login.realizarLogin();
+            login.realizarLogin2();
 
             List<Map<String, List<String>>> subModulos = modulosSeleccionados.get("Seguridad");
 
@@ -979,17 +1001,19 @@ public class TestModularUnificado {
 
                     switch (nombreSubModulo) {
                         case "Usuarios":
-                            login.navegarAModulo("Seguridad", "Usuarios");
-                           // new Usuarios(page).ejecutar(acciones);
+                            login.navegarAModulo("Seguridad", "Administración de Usuarios");
+                            new Usuarios(page).ejecutar(acciones);
                             break;
                         case "Perfiles":
                             login.navegarAModulo("Seguridad", "Perfiles");
-                            //new Perfiles(page).ejecutar(acciones);
+                            new Perfiles(page).ejecutar(acciones);
                             break;
                         case "Roles":
                             login.navegarAModulo("Seguridad", "Roles");
-                            //new Roles(page).ejecutar(acciones);
+                            new Roles(page).ejecutar(acciones);
                             break;
+                        default:
+                            System.out.println("  ⚠ Submódulo no reconocido: " + nombreSubModulo);
                     }
                 }
             }
@@ -997,8 +1021,75 @@ public class TestModularUnificado {
             System.out.println("\n✅ Seguridad completada");
 
         } catch (Exception e) {
-            System.err.println("❌ Error: " + e.getMessage());
+            System.err.println("❌ Error en Seguridad: " + e.getMessage());
+            e.printStackTrace();
+            throw e;
+        }
+    }
+
+    // ==================== TEST TUTELAS ====================
+    @Test
+    @Order(8) // Ajusta el número según el orden que quieras
+    void testTutelas() {
+        if (!TestModularUnificado.modulosSeleccionados.containsKey("Tutelas")) {
+            System.out.println("⏭️ Módulo 'Tutelas' no seleccionado");
+            Assumptions.assumeTrue(false);
+            return;
+        }
+
+        System.out.println("\n╔════════════════════════════════════════════╗");
+        System.out.println("║  EJECUTANDO: TUTELAS                      ║");
+        System.out.println("╚════════════════════════════════════════════╝\n");
+
+        try {
+            Login login = new Login(page);
+            page.navigate("http://10.250.3.66:8080/savia/login.faces");
+            login.realizarLogin2();
+
+            List<Map<String, List<String>>> subModulos = TestModularUnificado.modulosSeleccionados.get("Tutelas");
+
+            for (Map<String, List<String>> subModulo : subModulos) {
+                for (Map.Entry<String, List<String>> entry : subModulo.entrySet()) {
+                    String nombreSubModulo = entry.getKey();
+                    List<String> acciones = entry.getValue();
+
+                    System.out.println("▸ " + nombreSubModulo);
+
+                    switch (nombreSubModulo) {
+                        case "Tutelas":
+                            login.navegarAModulo("Tutelas", "Tutelas");
+                            new Tutelas(page).ejecutar(acciones);
+                            break;
+                        case "Juzgados":
+                            login.navegarAModulo("Tutelas", "Juzgados");
+                            new Juzgados(page).ejecutar(acciones);
+                            break;
+                        case "Personal":
+                            login.navegarAModulo("Tutelas", "Personal");
+                            new Personal(page).ejecutar(acciones);
+                            break;
+                        case "Representantes":
+                            login.navegarAModulo("Tutelas", "Representantes");
+                            new Representantes(page).ejecutar(acciones);
+                            break;
+                        case "Gestion Item":
+                            login.navegarAModulo("Tutelas", "Gestion Items");
+                            new GestionItem(page).ejecutar(acciones);
+                            break;
+                        default:
+                            System.out.println("  ⚠ Submódulo no reconocido: " + nombreSubModulo);
+                    }
+                }
+            }
+
+            System.out.println("\n✅ Tutelas completado");
+
+        } catch (Exception e) {
+            System.err.println("❌ Error en Tutelas: " + e.getMessage());
+            e.printStackTrace();
             throw e;
         }
     }
 }
+
+

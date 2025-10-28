@@ -1,30 +1,30 @@
 package filtrosFelipe.Seguridad;
 
-import databaseFelipe.Consultas;
+import Utils.Consultas;
 
 
 import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.options.AriaRole;
-import utilsFelipe.Utils;
+import Utils.Utils;
 
 public class buscarUsuario {
 
         // ==================== BUSCAR USUARIO ====================
         public static void buscarUsuarioEnTabla() {
             String usuarioBuscado = Consultas.usuario();
-            utilsFelipe.Utils.imprimirEnConsola("🔍 Buscando usuario: " + usuarioBuscado);
+            Utils.imprimirEnConsola("🔍 Buscando usuario: " + usuarioBuscado);
 
-            utilsFelipe.Utils.escribirTextoYPresionarEnter("frmUsuarios:tablaRegistros:j_idt44", usuarioBuscado);
+            Utils.escribirTextoYPresionarEnter("frmUsuarios:tablaRegistros:j_idt44", usuarioBuscado);
             esperarCargaResultados();
             validarYMostrarResultadoUsuario(usuarioBuscado);
         }
 
         private static void validarYMostrarResultadoUsuario(String usuarioBuscado) {
             try {
-                Locator gridcells = utilsFelipe.Utils.obtenerPagina().getByRole(AriaRole.GRIDCELL);
+                Locator gridcells = Utils.obtenerPagina().getByRole(AriaRole.GRIDCELL);
 
                 if (gridcells.count() < 5) {
-                    utilsFelipe.Utils.imprimirEnConsola("❌ No se encontraron suficientes campos para: " + usuarioBuscado);
+                    Utils.imprimirEnConsola("❌ No se encontraron suficientes campos para: " + usuarioBuscado);
                     return;
                 }
 
@@ -48,14 +48,14 @@ public class buscarUsuario {
                 String fechaIngreso = gridcells.count() > 8 ? limpiarTexto(gridcells.nth(8).textContent()) : "";
 
                 if (usuarioEncontrado.isEmpty()) {
-                    utilsFelipe.Utils.imprimirEnConsola("❌ No se encontraron resultados para: " + usuarioBuscado);
+                    Utils.imprimirEnConsola("❌ No se encontraron resultados para: " + usuarioBuscado);
                     return;
                 }
 
                 mostrarResultadoUsuario(usuarioBuscado, usuarioEncontrado, nombreCompleto, documento, area, email, perfil, fechaIngreso);
 
             } catch (Exception e) {
-                utilsFelipe.Utils.imprimirEnConsola("Error al obtener los datos del usuario: " + e.getMessage());
+                Utils.imprimirEnConsola("Error al obtener los datos del usuario: " + e.getMessage());
                 e.printStackTrace();
             }
         }
@@ -63,25 +63,25 @@ public class buscarUsuario {
         private static void mostrarResultadoUsuario(String buscado, String encontrado, String nombre,
                                                     String documento, String area, String email,
                                                     String perfil, String fechaIngreso) {
-            utilsFelipe.Utils.imprimirEnConsola("=== RESULTADO DE LA BÚSQUEDA ===");
-            utilsFelipe.Utils.imprimirEnConsola("Usuario buscado: " + buscado);
-            utilsFelipe.Utils.imprimirEnConsola("Usuario encontrado: " + encontrado);
+            Utils.imprimirEnConsola("=== RESULTADO DE LA BÚSQUEDA ===");
+            Utils.imprimirEnConsola("Usuario buscado: " + buscado);
+            Utils.imprimirEnConsola("Usuario encontrado: " + encontrado);
 
             if (encontrado.equals(buscado)) {
-                utilsFelipe.Utils.imprimirEnConsola("✅ COINCIDENCIA: El usuario encontrado coincide con el buscado");
+                Utils.imprimirEnConsola("✅ COINCIDENCIA: El usuario encontrado coincide con el buscado");
             } else {
-                utilsFelipe.Utils.imprimirEnConsola("⚠️ NO COINCIDE: El usuario encontrado NO coincide con el buscado");
+                Utils.imprimirEnConsola("⚠️ NO COINCIDE: El usuario encontrado NO coincide con el buscado");
             }
 
-            utilsFelipe.Utils.imprimirEnConsola("\n=== DETALLES DEL USUARIO ===");
-            utilsFelipe.Utils.imprimirEnConsola("Usuario: " + encontrado);
-            utilsFelipe.Utils.imprimirEnConsola("Nombre Completo: " + nombre);
-            utilsFelipe.Utils.imprimirEnConsola("Documento: " + documento);
-            utilsFelipe.Utils.imprimirEnConsola("Área: " + area);
-            utilsFelipe.Utils.imprimirEnConsola("Email: " + email);
-            utilsFelipe.Utils.imprimirEnConsola("Perfil: " + perfil);
-            utilsFelipe.Utils.imprimirEnConsola("Fecha de Ingreso: " + fechaIngreso);
-            utilsFelipe.Utils.imprimirEnConsola("=====================================");
+            Utils.imprimirEnConsola("\n=== DETALLES DEL USUARIO ===");
+            Utils.imprimirEnConsola("Usuario: " + encontrado);
+            Utils.imprimirEnConsola("Nombre Completo: " + nombre);
+            Utils.imprimirEnConsola("Documento: " + documento);
+            Utils.imprimirEnConsola("Área: " + area);
+            Utils.imprimirEnConsola("Email: " + email);
+            Utils.imprimirEnConsola("Perfil: " + perfil);
+            Utils.imprimirEnConsola("Fecha de Ingreso: " + fechaIngreso);
+            Utils.imprimirEnConsola("=====================================");
         }
 
         // ==================== MÉTODOS UTILITARIOS ====================
@@ -112,17 +112,17 @@ public class buscarUsuario {
         // ==================== MÉTODO PARA DEBUG ====================
         public static void debugGridCells() {
             try {
-                Locator gridcells = utilsFelipe.Utils.obtenerPagina().getByRole(AriaRole.GRIDCELL);
-                utilsFelipe.Utils.imprimirEnConsola("=== DEBUG GRIDCELLS ===");
-                utilsFelipe.Utils.imprimirEnConsola("Total de GridCells encontrados: " + gridcells.count());
+                Locator gridcells = Utils.obtenerPagina().getByRole(AriaRole.GRIDCELL);
+                Utils.imprimirEnConsola("=== DEBUG GRIDCELLS ===");
+                Utils.imprimirEnConsola("Total de GridCells encontrados: " + gridcells.count());
 
                 for (int i = 0; i < Math.min(gridcells.count(), 10); i++) {
                     String contenido = gridcells.nth(i).textContent();
-                    utilsFelipe.Utils.imprimirEnConsola("GridCell[" + i + "]: '" + contenido + "'");
+                    Utils.imprimirEnConsola("GridCell[" + i + "]: '" + contenido + "'");
                 }
-                utilsFelipe.Utils.imprimirEnConsola("========================");
+                Utils.imprimirEnConsola("========================");
             } catch (Exception e) {
-                utilsFelipe.Utils.imprimirEnConsola("Error en debug: " + e.getMessage());
+                Utils.imprimirEnConsola("Error en debug: " + e.getMessage());
             }
         }
     }

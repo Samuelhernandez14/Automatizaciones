@@ -1,11 +1,10 @@
 package accionesFelipe;
 
+import Utils.Consultas;
+import Utils.Utils;
 
-import databaseFelipe.Consultas;
-import utilsFelipe.Utils;
 
-
-import static utilsFelipe.Utils.page;
+import static Utils.Utils.page;
 
 public class AccionesGestionItems {
     public static void gestionItem() {
@@ -15,7 +14,7 @@ public class AccionesGestionItems {
 
         Utils.seleccionarEstado();
 
-        String comentario = databaseFelipe.Consultas.comentario();
+        String comentario = Consultas.comentario();
         Utils.hacerClicEnCampoTexto("Descripción*");
 
         Utils.llenarCampoTexto("Descripción*",comentario);
