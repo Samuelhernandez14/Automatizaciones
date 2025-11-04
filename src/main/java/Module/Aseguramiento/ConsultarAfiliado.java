@@ -18,7 +18,7 @@ public class ConsultarAfiliado {
                 System.out.println("    • Ejecutando: " + accion);
 
                 switch (accion) {
-                    case "Busqueda":
+                    case "Buscar":
                         busqueda.consultarAfiliado(page);
                         System.out.println("      ✓ Busqueda aplicada");
                         break;

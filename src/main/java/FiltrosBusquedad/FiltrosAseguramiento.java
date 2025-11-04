@@ -4,6 +4,7 @@ import com.microsoft.playwright.Page;
 import Utils.genericos.FiltrosUtils;
 import Locators.aseguramiento;
 
+import java.lang.reflect.Array;
 import java.util.Arrays;
 import java.util.List;
 
@@ -16,6 +17,7 @@ public class FiltrosAseguramiento {
     private final aseguramiento.ReportesLocatorsFiltros locatorsReportesFiltros;
     private final aseguramiento.CargasMasivasLocatorsFiltros locatorsCargasMasivasFiltros;
     private final aseguramiento.ValidacionMasivaAfiliadosLocatorsFiltros locatorsValidacionMasivaFiltros;
+    private final aseguramiento.CertificadoAseguramientoFiltros locatorsCertificadoAseguramiento;
     private final FiltrosUtils filtrosUtils;
 
     // The constructor initializes the Page, Locators, and the utility class.
@@ -25,6 +27,7 @@ public class FiltrosAseguramiento {
         this.locatorsReportesFiltros = new aseguramiento.ReportesLocatorsFiltros(page);
         this.locatorsCargasMasivasFiltros = new aseguramiento.CargasMasivasLocatorsFiltros(page);
         this.locatorsValidacionMasivaFiltros = new aseguramiento.ValidacionMasivaAfiliadosLocatorsFiltros(page);
+        this.locatorsCertificadoAseguramiento = new aseguramiento.CertificadoAseguramientoFiltros(page);
         this.filtrosUtils = new FiltrosUtils(page);
     }
 
@@ -450,6 +453,90 @@ public class FiltrosAseguramiento {
                 executeSingleStringQuery("SELECT usuario_crea FROM aseg_validacion_derechos avd ORDER BY RAND() LIMIT 1;"),
                 "//*[@id=\"frmValidacionDerechos:tablaRegistros_data\"]/tr[1]/td[9]/span[2]",
                 "Responsable del proceso"
+        );
+    }
+
+    public void CertificadoAseguramiento() {
+        // Codigo
+        filtrosUtils.applyAndValidateMultipleTextFieldFilter(
+                locatorsCertificadoAseguramiento.CODIGO_HEADER,
+                locatorsCertificadoAseguramiento.CODIGO_TEXTBOX,
+                "3788023",
+                "//*[@id=\"frmCertificados:tablaRegistros_data\"]/tr/td[2]/span[2]",
+                "Codigo"
+        );
+
+        // Contrato afiliado
+        filtrosUtils.applyAndValidateJustTextField(
+                locatorsCertificadoAseguramiento.CONTRATO_AFILIADO_TEXTBOX,
+                "050011800135730",
+                "//*[@id=\"frmCertificados:tablaRegistros_data\"]/tr[1]/td[3]/span[2]",
+                "Contrato afiliado"
+        );
+
+        // Tipo Documento
+        List<String> tipoDocumento = Arrays.asList(
+                "Adulto sin Identificacion", "Cedula Ciudadania", "Carné Diplomático",
+                "Cédula Extranjería", "Certificado de nacido vivo", "Menor sin Identificación",
+                "Pasaporte", "Permiso Especial Permanencia", "Permiso por Protección Temporal",
+                "Registro Civil", "Salvoconducto", "Tarjeta Identidad", "--"
+        );
+        filtrosUtils.applyAndValidateDropdownFilter(
+                tipoDocumento,
+                locatorsCertificadoAseguramiento.TIPO_DOCUMENTO_COMBOBOX,
+                "//*[@id=\"frmCertificados:tablaRegistros_data\"]/tr[1]/td[4]/span[2]",
+                "Tipo documento"
+        );
+
+        // Numero documento
+        filtrosUtils.applyAndValidateJustTextField(
+                locatorsCertificadoAseguramiento.NUMERO_DOCUMENTO_TEXTBOX,
+                executeSingleStringQuery("SELECT numero_documento FROM aseg_afiliados aa WHERE numero_documento IS NOT NULL ORDER BY RAND() LIMIT 1;"),
+                "//*[@id=\"frmCertificados:tablaRegistros_data\"]/tr[1]/td[5]/span[2]",
+                "Numero documento"
+        );
+
+        // Primer apellido
+        filtrosUtils.applyAndValidateJustTextField(
+                locatorsCertificadoAseguramiento.PRIMER_APELLIDO_TEXTBOX,
+                executeSingleStringQuery("SELECT primer_apellido FROM aseg_afiliados aa WHERE primer_apellido IS NOT NULL ORDER BY RAND() LIMIT 1;"),
+                "//*[@id=\"frmCertificados:tablaRegistros_data\"]/tr[1]/td[6]/span[2]",
+                "Primer apellido"
+        );
+
+        // Filtro de Segundo Apellido
+        filtrosUtils.applyAndValidateJustTextField(
+                locatorsCertificadoAseguramiento.SEGUNDO_APELLIDO_TEXTBOX,
+                executeSingleStringQuery("SELECT segundo_apellido FROM aseg_afiliados aa WHERE segundo_apellido IS NOT NULL ORDER BY RAND() LIMIT 1;"),
+                "//*[@id=\"frmCertificados:tablaRegistros_data\"]/tr[1]/td[7]/span[2]",
+                "Segundo Apellido"
+        );
+
+        // Filtro de Primer Nombre
+        filtrosUtils.applyAndValidateJustTextField(
+                locatorsCertificadoAseguramiento.PRIMER_NOMBRE_TEXTBOX,
+                executeSingleStringQuery("SELECT primer_nombre FROM aseg_afiliados aa WHERE primer_nombre IS NOT NULL ORDER BY RAND() LIMIT 1;"),
+                "//*[@id=\"frmCertificados:tablaRegistros_data\"]/tr[1]/td[8]/span[2]",
+                "Primer Nombre"
+        );
+
+        // Filtro de Segundo Nombre
+        filtrosUtils.applyAndValidateJustTextField(
+                locatorsCertificadoAseguramiento.SEGUNDO_NOMBRE_TEXTBOX,
+                executeSingleStringQuery("SELECT segundo_nombre FROM aseg_afiliados aa WHERE segundo_nombre IS NOT NULL  ORDER BY RAND() LIMIT 1;"),
+                "//*[@id=\"frmCertificados:tablaRegistros_data\"]/tr[1]/td[9]/span[2]",
+                "Segundo Nombre"
+        );
+
+        // Tipo
+        List<String> tipo = Arrays.asList(
+                "Certificado de Afiliación", "Certificado de Portabilidad", "Certificado Fiscalia", "--"
+        );
+        filtrosUtils.applyAndValidateDropdownFilter(
+                tipo,
+                locatorsCertificadoAseguramiento.TIPO_COMBOBOX,
+                "//*[@id=\"frmCertificados:tablaRegistros_data\"]/tr[1]/td[14]/span[2]",
+                "Tipo"
         );
     }
 

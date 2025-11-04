@@ -757,7 +757,7 @@ public class TestModularUnificado {
                             break;
                         case "Certificado de Aseguramiento":
                             login.navegarAModuloURL("aseguramiento", "certificados");
-                            //new CertificadoAseguramiento(page).ejecutar(acciones);
+                            new CertificadoAseguramiento(page).ejecutar(acciones);
                             break;
                         case "Anexo 1":
                             login.navegarAModuloURL("aseguramiento", "anexo1");

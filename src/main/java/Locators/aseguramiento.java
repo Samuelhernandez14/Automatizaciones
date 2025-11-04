@@ -423,7 +423,7 @@ public class aseguramiento {
             this.VENTANA_CREAR_DIALOG = page.getByRole(AriaRole.DIALOG, new Page.GetByRoleOptions().setName("Crear"));
             this.AFILIADO_BUTTON = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Afiliado").setExact(true));
             this.CONSULTAR_AFILIADO_DIALOG = page.getByRole(AriaRole.DIALOG, new Page.GetByRoleOptions().setName("Consultar Afiliados"));
-            this.NUMERO_DOCUMENTO_TEXTBOX = page.locator("[id=\"frmAfiliadoBusqueda:tablaRegistrosAfiliados:j_idt344\"]");
+            this.NUMERO_DOCUMENTO_TEXTBOX = page.locator("[id=\"frmAfiliadoBusqueda:tablaRegistrosAfiliados:j_idt346\"]");
             this.SELECCION_AFILIADO_BUTTON = page.locator("//*[@id=\"frmAfiliadoBusqueda:tablaRegistrosAfiliados_data\"]/tr[1]");
             this.MOTIVO_PORTABILIDAD_COMBOBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Motivo Portabilidad"));
             this.PERIODO_INCIAL_TEXTBOX = page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Periodo Inicial*"));
@@ -431,23 +431,23 @@ public class aseguramiento {
             this.ORIGEN_COMBOBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Origen*"));
             this.MUNICIPIO_PORTABILIDAD_TEXTBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Municipio Portabilidad*"));
             this.DIRECCION_BUTTON = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Dirección"));
-            this.TIPO_VIA_COMBOBOX = page.locator("[id=\"frmDireccion:j_idt302_label\"]");
-            this.NUMERO_VIA_TEXTBOX = page.locator("[id=\"frmDireccion:j_idt305\"]");
-            this.COMPLEMENTO_COMBOBOX = page.locator("[id=\"frmDireccion:j_idt306_label\"]");
-            this.CUADRANTE_COMBOBOX = page.locator("[id=\"frmDireccion:j_idt309_label\"]");
-            this.NUMERO_VIA_GENERADORA_TEXTBOX = page.locator("[id=\"frmDireccion:j_idt313\"]");
-            this.COMPLEMENTO_2_COMBOBOX = page.locator("[id=\"frmDireccion:j_idt314_label\"]");
-            this.CUADRANTE_2_COMBOBOX = page.locator("[id=\"frmDireccion:j_idt317_label\"]");
-            this.NUMERO_VIA_GENERADORA_2_TEXTBOX = page.locator("[id=\"frmDireccion:j_idt321\"]");
-            this.DESCRIPCION_DIRECCION_TEXTBOX = page.locator("[id=\"frmDireccion:j_idt323\"]");
+            this.TIPO_VIA_COMBOBOX = page.locator("[id=\"frmDireccion:j_idt304_label\"]");
+            this.NUMERO_VIA_TEXTBOX = page.locator("[id=\"frmDireccion:j_idt307\"]");
+            this.COMPLEMENTO_COMBOBOX = page.locator("[id=\"frmDireccion:j_idt308_label\"]");
+            this.CUADRANTE_COMBOBOX = page.locator("[id=\"frmDireccion:j_idt311_label\"]");
+            this.NUMERO_VIA_GENERADORA_TEXTBOX = page.locator("[id=\"frmDireccion:j_idt315\"]");
+            this.COMPLEMENTO_2_COMBOBOX = page.locator("[id=\"frmDireccion:j_idt316_label\"]");
+            this.CUADRANTE_2_COMBOBOX = page.locator("[id=\"frmDireccion:j_idt319_label\"]");
+            this.NUMERO_VIA_GENERADORA_2_TEXTBOX = page.locator("[id=\"frmDireccion:j_idt323\"]");
+            this.DESCRIPCION_DIRECCION_TEXTBOX = page.locator("[id=\"frmDireccion:j_idt325\"]");
             this.ACTUALIZAR_DIRECCION_BUTTON = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Actualizar"));
             this.TELEFONO_TEXTBOX = page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Teléfono"));
             this.CELULAR_TEXTBOX = page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Celular"));
             this.CORREO_ELECTRONICO_TEXTBOX = page.getByRole(AriaRole.TEXTBOX, new Page.GetByRoleOptions().setName("Correo Electrónico*"));
-            this.OBSERVACION_TEXTBOX = page.locator("[id=\"frmCrear:j_idt212\"]");
+            this.OBSERVACION_TEXTBOX = page.locator("[id=\"frmCrear:j_idt213\"]");
             this.IPS_ASIGNADA_COMBOBOX = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Sede IPS Asignada*"));
             this.ESTADO_PORTABILIDAD = page.getByRole(AriaRole.COMBOBOX, new Page.GetByRoleOptions().setName("Estado Portabilidad*"));
-            this.OBSERVACION_ASEGURAMIENTO_TEXTBOX = page.locator("[id=\"frmCrear:j_idt221\"]");
+            this.OBSERVACION_ASEGURAMIENTO_TEXTBOX = page.locator("[id=\"frmCrear:j_idt222\"]");
             this.GUARDAR_PORTABILIDAD_BUTTON = page.getByRole(AriaRole.BUTTON, new Page.GetByRoleOptions().setName("Guardar"));
             this.IPS_ASIGNADA_OPCION_BUTTON = page.locator("//*[@id=\"frmCrear:sedeIpsPrimaria_1\"]");
         }
@@ -582,6 +582,40 @@ public class aseguramiento {
             this.ESTADO_PROCESO_COMBOBOX = page.locator("[id=\"frmValidacionDerechos:tablaRegistros:j_idt53_label\"]");
             this.RESPONSABLE_PROCESO_TEXTBOX = page.locator("[id=\"frmValidacionDerechos:tablaRegistros:j_idt70\"]");
             this.RESPONSABLE_PROCESO_HEADER = page.getByRole(AriaRole.ROW, new Page.GetByRoleOptions().setName("Acciones Id Carga: activate")).getByLabel("Responsable del Proceso:");
+        }
+    }
+
+    public static class CertificadoAseguramientoFiltros {
+        public final Locator CODIGO_HEADER;
+        public final Locator CODIGO_TEXTBOX;
+        public final Locator CONTRATO_AFILIADO_TEXTBOX;
+        public final Locator TIPO_DOCUMENTO_COMBOBOX;
+        public final Locator NUMERO_DOCUMENTO_TEXTBOX;
+        public final Locator PRIMER_APELLIDO_TEXTBOX;
+        public final Locator SEGUNDO_APELLIDO_TEXTBOX;
+        public final Locator PRIMER_NOMBRE_TEXTBOX;
+        public final Locator SEGUNDO_NOMBRE_TEXTBOX;
+        public final Locator TIPO_COMBOBOX;
+
+        public CertificadoAseguramientoFiltros(Page page) {
+            this.CODIGO_HEADER = page.getByRole(AriaRole.COLUMNHEADER, new Page.GetByRoleOptions().setName("Código: activate to sort"));
+            this.CODIGO_TEXTBOX = page.locator("[id=\"frmCertificados:tablaRegistros:j_idt43\"]");
+            this.CONTRATO_AFILIADO_TEXTBOX = page.locator("[id=\"frmCertificados:tablaRegistros:j_idt46\"]");
+            this.TIPO_DOCUMENTO_COMBOBOX = page.locator("[id=\"frmCertificados:tablaRegistros:j_idt49_label\"]");
+            this.NUMERO_DOCUMENTO_TEXTBOX = page.locator("[id=\"frmCertificados:tablaRegistros:j_idt54\"]");
+            this.PRIMER_APELLIDO_TEXTBOX = page.locator("[id=\"frmCertificados:tablaRegistros:j_idt57\"]");
+            this.SEGUNDO_APELLIDO_TEXTBOX = page.locator("[id=\"frmCertificados:tablaRegistros:j_idt60\"]");
+            this.PRIMER_NOMBRE_TEXTBOX = page.locator("[id=\"frmCertificados:tablaRegistros:j_idt63\"]");
+            this.SEGUNDO_NOMBRE_TEXTBOX = page.locator("[id=\"frmCertificados:tablaRegistros:j_idt66\"]");
+            this.TIPO_COMBOBOX = page.locator("[id=\"frmCertificados:tablaRegistros:j_idt77_label\"]");
+        }
+    }
+
+    public static class CertificadoAseguramientoImprimir {
+        public Locator IMPRIMIR_CERTIFICADO_BUTTON;
+
+        public void CertificadoAseguramientoFiltros(Page page) {
+            this.IMPRIMIR_CERTIFICADO_BUTTON = page.locator("[id=\"frmCertificados:tablaRegistros:0:j_idt41\"]");
         }
     }
 }

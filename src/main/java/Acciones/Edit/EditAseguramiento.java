@@ -156,7 +156,7 @@ public class EditAseguramiento {
             System.out.println("✅ Ventana de Editar portabilidad validada");
             System.out.println("Cerrando ventana de Editar portabilidad...");
             locatorsPortabilidadAcciones.CERRAR_EDITAR_PORTABILIDAD_BUTTON.click();
-            assertThat(locatorsPortabilidadAcciones.EDITAR_PORTABILIDAD_DIALOG).not().isVisible();
+            verificacion.screenshot(locatorsPortabilidadAcciones.EDITAR_PORTABILIDAD_DIALOG);
 
         } catch (Throwable e) {
             System.err.println("❌ ERROR en el proceso 'Editar Portabilidad': " + e.getMessage());

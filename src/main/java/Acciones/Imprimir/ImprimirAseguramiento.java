@@ -11,11 +11,13 @@ import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertTha
 public class ImprimirAseguramiento {
     private final aseguramiento.AfiliadosLocatorsAcciones locatorsAfiliadosAcciones;
     private final aseguramiento.PortabilidadLocatorsAcciones locatorsPortabilidadAcciones;
+    private final aseguramiento.CertificadoAseguramientoImprimir locatorsCertificadoAseguramiento;
     private final CrearUtils crearUtils;
 
     public ImprimirAseguramiento(Page page) {
         this.locatorsAfiliadosAcciones = new aseguramiento.AfiliadosLocatorsAcciones(page);
         this.locatorsPortabilidadAcciones = new aseguramiento.PortabilidadLocatorsAcciones(page);
+        this.locatorsCertificadoAseguramiento = new aseguramiento.CertificadoAseguramientoImprimir();
         this.crearUtils = new CrearUtils(page);
     }
 
@@ -44,10 +46,21 @@ public class ImprimirAseguramiento {
         System.out.println("✅ Reportes validado con éxito.");
     }
 
-    public void ImprimirPortabilidad () {
+    public void ImprimirPortabilidad() {
         try {
             System.out.println("Generando formulario de portabilidad...");
             locatorsPortabilidadAcciones.GENERAR_FORMULARIO_PORTABILIDAD_BUTTON.click();
+            System.out.println("✅ Proceso 'Generar Formulario' ejecutado");
+
+        } catch (Throwable e) {
+            System.err.println("❌ ERROR en el proceso 'Generar Formulario': " + e.getMessage());
+        }
+    }
+
+    public void CertificadoAseguramiento() {
+        try {
+            System.out.println("Generando formulario de portabilidad...");
+            locatorsCertificadoAseguramiento.IMPRIMIR_CERTIFICADO_BUTTON.click();
             System.out.println("✅ Proceso 'Generar Formulario' ejecutado");
 
         } catch (Throwable e) {
