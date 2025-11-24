@@ -26,7 +26,7 @@ public class CertificadoAseguramiento {
                         System.out.println("      ✓ Filtros aplicados");
                         break;
                     case "Imprimir":
-                        imprimir.CertificadoAseguramiento();
+                        imprimir.ImprimirCertificadoAseguramiento();
                 }
                 page.waitForTimeout(1000);
             }

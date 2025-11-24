@@ -17,7 +17,7 @@ public class ImprimirAseguramiento {
     public ImprimirAseguramiento(Page page) {
         this.locatorsAfiliadosAcciones = new aseguramiento.AfiliadosLocatorsAcciones(page);
         this.locatorsPortabilidadAcciones = new aseguramiento.PortabilidadLocatorsAcciones(page);
-        this.locatorsCertificadoAseguramiento = new aseguramiento.CertificadoAseguramientoImprimir();
+        this.locatorsCertificadoAseguramiento = new aseguramiento.CertificadoAseguramientoImprimir(page);
         this.crearUtils = new CrearUtils(page);
     }
 
@@ -57,7 +57,7 @@ public class ImprimirAseguramiento {
         }
     }
 
-    public void CertificadoAseguramiento() {
+    public void ImprimirCertificadoAseguramiento() {
         try {
             System.out.println("Generando formulario de portabilidad...");
             locatorsCertificadoAseguramiento.IMPRIMIR_CERTIFICADO_BUTTON.click();

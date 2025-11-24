@@ -25,6 +25,10 @@ public class ValidacionMasivaAfiliados {
                         filtros.ValidacionMasivaAfiliados();
                         System.out.println("      ✓ Filtros aplicados");
                         break;
+                    case "Crear" :
+                        crear.ValidacionMasivaAfiliados(page);
+                        System.out.println("      ✓ Filtros aplicados");
+                        break;
                 }
                 page.waitForTimeout(1000);
             }

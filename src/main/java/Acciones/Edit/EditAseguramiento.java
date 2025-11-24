@@ -19,12 +19,14 @@ import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertTha
 public class EditAseguramiento {
     private final aseguramiento.AfiliadosLocatorsAcciones locatorsAfiliadosAcciones;
     private final aseguramiento.PortabilidadLocatorsAcciones locatorsPortabilidadAcciones;
+    private final aseguramiento.PortabilidadLocatorsFiltros locatorsPortabilidadFiltros;
     private final Verificacion verificacion;
     private final CrearUtils crearUtils;
 
     public EditAseguramiento(Page page) {
         this.locatorsAfiliadosAcciones = new aseguramiento.AfiliadosLocatorsAcciones(page);
         this.locatorsPortabilidadAcciones = new aseguramiento.PortabilidadLocatorsAcciones(page);
+        this.locatorsPortabilidadFiltros = new aseguramiento.PortabilidadLocatorsFiltros(page);
         this.verificacion = new Verificacion(page);
         this.crearUtils = new CrearUtils(page);
     }
@@ -150,12 +152,31 @@ public class EditAseguramiento {
 
     public void EditPortabilidad() {
         try {
+            // Filtrar estado "EN TRAMITE"
+            crearUtils.fillDropDownMenuWithQuery(
+                    "EN TRAMITE",
+                    locatorsPortabilidadFiltros.ESTADO_PORTABILIDAD_COMBOBOX,
+                    "Estado portabilidad"
+            );
+
             System.out.println("Abriendo la ventana de Editar portabilidad...");
             locatorsPortabilidadAcciones.EDITAR_PORTABILIDAD_BUTTON.click();
             assertThat(locatorsPortabilidadAcciones.EDITAR_PORTABILIDAD_DIALOG).isVisible();
             System.out.println("✅ Ventana de Editar portabilidad validada");
+
+            // Estado portabilidad
+            List<String> estado = Arrays.asList(
+                    "APROBADA", "RECHAZADA", " CANCELADA POR USUARIO"
+            );
+            crearUtils.fillDropDownMenu(
+                    estado,
+                    locatorsPortabilidadAcciones.ESTADO_PORTABILIDAD_COMBOBOX,
+                    "Estado portabilidad"
+            );
+
+            // Confirmar gestion
             System.out.println("Cerrando ventana de Editar portabilidad...");
-            locatorsPortabilidadAcciones.CERRAR_EDITAR_PORTABILIDAD_BUTTON.click();
+            locatorsPortabilidadAcciones.CONFIRMAR_EDITAR_PORTABILIDAD_BUTTON.click();
             verificacion.screenshot(locatorsPortabilidadAcciones.EDITAR_PORTABILIDAD_DIALOG);
 
         } catch (Throwable e) {

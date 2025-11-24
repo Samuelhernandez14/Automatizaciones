@@ -1,11 +1,14 @@
 package Create;
 
 import Utils.genericos.Verificacion;
+import com.microsoft.playwright.Locator;
 import com.microsoft.playwright.Page;
 import com.microsoft.playwright.options.AriaRole;
 import Utils.genericos.CrearUtils;
 import Locators.aseguramiento;
+import com.microsoft.playwright.options.WaitForSelectorState;
 
+import java.nio.file.Path;
 import java.time.LocalDate;
 import java.time.format.DateTimeFormatter;
 import java.util.Arrays;
@@ -20,6 +23,8 @@ public class CreateAseguramiento {
     private final aseguramiento.AfiliadosLocatorsCrear locatorsAfiliadosCrear;
     private final aseguramiento.PortabilidadLocatorsCrear locatorsPortabilidadCrear;
     private final aseguramiento.ReportesLocatorsCrear locatorsReportesCrear;
+    private final aseguramiento.ValidacionMasivaAfiliadosCrear locatorsValidacionMasivaAfiliadosCrear;
+    private final aseguramiento.Anexo1Create locatorsAnexo1Crear;
     private final Verificacion verificacion;
     private final CrearUtils crearUtils;
 
@@ -28,6 +33,8 @@ public class CreateAseguramiento {
         this.locatorsAfiliadosCrear = new aseguramiento.AfiliadosLocatorsCrear(page);
         this.locatorsPortabilidadCrear = new aseguramiento.PortabilidadLocatorsCrear(page);
         this.locatorsReportesCrear = new aseguramiento.ReportesLocatorsCrear(page);
+        this.locatorsValidacionMasivaAfiliadosCrear = new aseguramiento.ValidacionMasivaAfiliadosCrear(page);
+        this.locatorsAnexo1Crear = new aseguramiento.Anexo1Create(page);
         this.verificacion = new Verificacion(page);
         this.crearUtils = new CrearUtils(page);
     }
@@ -779,7 +786,7 @@ public class CreateAseguramiento {
 
         // Estado portabilidad
         List<String> estadoPortabilidad = Arrays.asList(
-                "EN TRAMITE", "APROBADA"
+                "EN TRAMITE"
         );
         crearUtils.fillDropDownMenu(
                 estadoPortabilidad,
@@ -839,6 +846,64 @@ public class CreateAseguramiento {
         );
         locatorsReportesCrear.FECHA_INICIAL_TEXTBOX.click();
         locatorsReportesCrear.GUARDAR_REPORTE_BUTTON.click();
+    }
+
+    public void ValidacionMasivaAfiliados(Page page) {
+        locatorsValidacionMasivaAfiliadosCrear.CREAR_BUTTON.click();
+        System.out.println("Abriendo ventana de Crear...");
+        page.locator("#overlay").waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.HIDDEN));
+        assertThat(locatorsValidacionMasivaAfiliadosCrear.CREAR_DIALOG).isVisible();
+
+        locatorsValidacionMasivaAfiliadosCrear.CONTRATO_AFILIADO_BUTTON.click();
+        locatorsValidacionMasivaAfiliadosCrear.AGREGAR_DOCUMENTO_BUTTON.setInputFiles(Path.of("src/main/java/Utils/Archivos/Aseguramiento_ValidacionMasiva.txt"));
+    }
+
+    public void Anexo1(Page page) {
+        locatorsAnexo1Crear.CREAR_BUTTON.click();
+        locatorsAnexo1Crear.AFILIADO_BUTTON.click();
+        page.locator("#overlay").waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.HIDDEN));
+
+        // Afiliado
+        String id = executeSingleStringQuery("SELECT numero_documento FROM aseg_afiliados aa WHERE numero_documento IS NOT NULL ORDER BY RAND() LIMIT 1;");
+        locatorsAnexo1Crear.ID_AFILIADO_TEXTBOX.fill(id);
+        locatorsAnexo1Crear.ID_AFILIADO_TEXTBOX.press("Enter");
+        locatorsAnexo1Crear.AFILIADO_OPCION.click();
+
+        // Sexo
+        List<String> sexo = Arrays.asList(
+                "Femenino", "Masculino", "Sin Identificar"
+        );
+        crearUtils.fillDropDownMenu(
+                sexo,
+                locatorsAnexo1Crear.SEXO_COMBOBOX,
+                "Sexo"
+        );
+
+        // Municipio Residencia
+        System.out.println("Rellenando campo Municipio Afiliacion");
+        locatorsAnexo1Crear.MUNICIPIO_RESIDENCIA_TEXTBOX.clear();
+        String municipio = executeSingleStringQuery("SELECT nombre FROM gn_ubicaciones gu WHERE tipo = 3 AND gn_ubicaciones_id = 2 AND nombre IS NOT NULL ORDER BY RAND() LIMIT 1;");
+        locatorsAnexo1Crear.MUNICIPIO_RESIDENCIA_TEXTBOX.pressSequentially(municipio);
+        locatorsAnexo1Crear.MUNICIPIO_RESIDENCIA_TEXTBOX.press("Enter");
+        System.out.println("✅ Validación exitosa: El campo de Municipio Afiliación se llenó correctamente.");
+
+        // Correo Electronico
+        String primerNombre = executeSingleStringQuery("SELECT primer_nombre FROM aseg_afiliados aa WHERE numero_documento = '" + id + "' ORDER BY RAND() LIMIT 1;");
+        String primerApellido = executeSingleStringQuery("SELECT primer_apellido FROM aseg_afiliados aa WHERE numero_documento = '" + id + "' ORDER BY RAND() LIMIT 1;");
+        String correo = primerNombre + "." + primerApellido + "@gmail.com";
+        crearUtils.fillTextBox(
+                correo,
+                locatorsAnexo1Crear.CORREO_ELECTRONICO_TEXTBOX,
+                "Correo Electronico"
+        );
+
+        // Crear Adjunto
+        locatorsAnexo1Crear.CREAR_ADJUNTOS_BUTTON.click();
+        page.locator("#overlay").waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.HIDDEN));
+        locatorsAnexo1Crear.ADJUNTOS_BUTTON.click();
+        locatorsAnexo1Crear.AGREGAR_ADJUNTO_BUTTON.setInputFiles(Path.of("src/main/java/Utils/Archivos/Aseguramiento_Anexo1.pdf"));
+        page.locator("#overlay").waitFor(new Locator.WaitForOptions().setState(WaitForSelectorState.HIDDEN));
+        locatorsAnexo1Crear.GUARDAR_BUTTON.click();
     }
 
 }

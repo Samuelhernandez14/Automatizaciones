@@ -2,17 +2,18 @@ package Module.Aseguramiento;
 
 import Create.CreateAseguramiento;
 import FiltrosBusquedad.FiltrosAseguramiento;
+import Upload.UploadAseguramiento;
 import com.microsoft.playwright.Page;
 
 public class CargasMasivas {
     private Page page;
     private FiltrosAseguramiento filtros;
-    private CreateAseguramiento crear;
+    private UploadAseguramiento crear;
 
     public CargasMasivas(Page page) {
         this.page = page;
         this.filtros = new FiltrosAseguramiento(page);
-        this.crear = new CreateAseguramiento(page);
+        this.crear = new UploadAseguramiento(page);
     }
 
     public void ejecutar(java.util.List<String> acciones) {
@@ -23,6 +24,10 @@ public class CargasMasivas {
                 switch (accion) {
                     case "Filtros" :
                         filtros.CargasMasivas();
+                        System.out.println("      ✓ Filtros aplicados");
+                        break;
+                    case "Crear" :
+                        crear.UploadCargasMasivas(page);
                         System.out.println("      ✓ Filtros aplicados");
                         break;
                 }

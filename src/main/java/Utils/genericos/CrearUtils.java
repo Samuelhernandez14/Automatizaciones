@@ -201,4 +201,14 @@ public class CrearUtils {
 
         return selectedOptionText;
     }
+
+    public void verificaryLlenarCombobox(Locator locator, List<String> opciones, String nombreCampo) {
+        if (locator.isEditable()) {
+            fillDropDownMenu(
+                    opciones,
+                    locator,
+                    nombreCampo
+            );
+        }
+    }
 }

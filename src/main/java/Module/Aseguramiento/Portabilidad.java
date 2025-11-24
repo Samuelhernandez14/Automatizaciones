@@ -48,7 +48,7 @@ public class Portabilidad {
                         ver.VerPortabilidad();
                         System.out.println("      ✓ Ver ejecutado");
                         break;
-                    case "Editar":
+                    case "Gestionar":
                         editar.EditPortabilidad();
                         System.out.println("      ✓ Editar ejecutado");
                         break;

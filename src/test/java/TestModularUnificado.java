@@ -4,9 +4,8 @@ import Login.Login;
 import Module.Aseguramiento.*;
 import Module.Autorizaciones.*;
 import Module.Anticipos.*;
+import Module.ContratacionJuridica.Procesos;
 import Module.CuentasMedicas.*;
-//le quite este import     import Module.Seguridad.*;
-//import Module.ContratacionJuridica.*;
 import Module.GestionDelRiesgo.Afiliados;
 import com.microsoft.playwright.*;
 import org.junit.jupiter.api.*;
@@ -753,7 +752,7 @@ public class TestModularUnificado {
                             break;
                         case "Validación Masiva Afiliados":
                             login.navegarAModuloURL("aseguramiento", "validacion_derechos");
-                            //new ValidacionMasivaAfiliados(page).ejecutar(acciones);
+                            new ValidacionMasivaAfiliados(page).ejecutar(acciones);
                             break;
                         case "Certificado de Aseguramiento":
                             login.navegarAModuloURL("aseguramiento", "certificados");
@@ -761,7 +760,7 @@ public class TestModularUnificado {
                             break;
                         case "Anexo 1":
                             login.navegarAModuloURL("aseguramiento", "anexo1");
-                            //new Anexo1(page).ejecutar(acciones);
+                            new Anexo1(page).ejecutar(acciones);
                             break;
                     }
                 }
@@ -896,35 +895,35 @@ public class TestModularUnificado {
 
                     switch (nombreSubModulo) {
                         case "Procesos":
-                            login.navegarAModuloURL("Contratación Jurídica", "Procesos");
-                            //new Procesos(page).ejecutar(acciones);
+                            login.navegarAModuloURL("juridico", "procesos");
+                            new Procesos(page).ejecutar(acciones);
                             break;
                         case "Plantillas":
-                            login.navegarAModuloURL("Contratación Jurídica", "Plantillas");
+                            login.navegarAModuloURL("juridico", "Plantillas");
                             //new Plantillas(page).ejecutar(acciones);
                             break;
                         case "Grupos":
-                            login.navegarAModuloURL("Contratación Jurídica", "Grupos");
+                            login.navegarAModuloURL("juridico", "Grupos");
                             //new GruposContratacion(page).ejecutar(acciones);
                             break;
                         case "Terceros":
-                            login.navegarAModuloURL("Contratación Jurídica", "Terceros");
+                            login.navegarAModuloURL("juridico", "Terceros");
                             //new Terceros(page).ejecutar(acciones);
                             break;
                         case "Comités":
-                            login.navegarAModuloURL("Contratación Jurídica", "Comités");
+                            login.navegarAModuloURL("juridico", "Comités");
                             //new Comites(page).ejecutar(acciones);
                             break;
                         case "Expedientes":
-                            login.navegarAModuloURL("Contratación Jurídica", "Expedientes");
+                            login.navegarAModuloURL("juridico", "Expedientes");
                             //new Expedientes(page).ejecutar(acciones);
                             break;
                         case "Contratos":
-                            login.navegarAModuloURL("Contratación Jurídica", "Contratos");
+                            login.navegarAModuloURL("juridico", "Contratos");
                             //new Contratos(page).ejecutar(acciones);
                             break;
                         case "Tareas":
-                            login.navegarAModuloURL("Contratación Jurídica", "Tareas");
+                            login.navegarAModuloURL("juridico", "Tareas");
                             //new Tareas(page).ejecutar(acciones);
                             break;
                     }

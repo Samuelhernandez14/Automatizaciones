@@ -18,6 +18,7 @@ public class FiltrosAseguramiento {
     private final aseguramiento.CargasMasivasLocatorsFiltros locatorsCargasMasivasFiltros;
     private final aseguramiento.ValidacionMasivaAfiliadosLocatorsFiltros locatorsValidacionMasivaFiltros;
     private final aseguramiento.CertificadoAseguramientoFiltros locatorsCertificadoAseguramiento;
+    private final aseguramiento.Anexo1Filtros locatorsAnexo1;
     private final FiltrosUtils filtrosUtils;
 
     // The constructor initializes the Page, Locators, and the utility class.
@@ -28,6 +29,7 @@ public class FiltrosAseguramiento {
         this.locatorsCargasMasivasFiltros = new aseguramiento.CargasMasivasLocatorsFiltros(page);
         this.locatorsValidacionMasivaFiltros = new aseguramiento.ValidacionMasivaAfiliadosLocatorsFiltros(page);
         this.locatorsCertificadoAseguramiento = new aseguramiento.CertificadoAseguramientoFiltros(page);
+        this.locatorsAnexo1 = new aseguramiento.Anexo1Filtros(page);
         this.filtrosUtils = new FiltrosUtils(page);
     }
 
@@ -265,7 +267,7 @@ public class FiltrosAseguramiento {
         );
         filtrosUtils.applyAndValidateDropdownFilter(
                 genero,
-                locatorsAfiliadosFiltros.GENERO_DROPDOWN,
+                locatorsPortabilidadFiltros.GENERO_COMBOBOX,
                 "//*[@id=\"frmPortabilidad:tablaRegistros_data\"]/tr[1]/td[8]/span[2]",
                 "Genero"
         );
@@ -537,6 +539,60 @@ public class FiltrosAseguramiento {
                 locatorsCertificadoAseguramiento.TIPO_COMBOBOX,
                 "//*[@id=\"frmCertificados:tablaRegistros_data\"]/tr[1]/td[14]/span[2]",
                 "Tipo"
+        );
+    }
+
+    public void Anexo1() {
+        // Radicado
+        filtrosUtils.applyAndValidateMultipleTextFieldFilter(
+                locatorsAnexo1.RADICADO_HEADER,
+                locatorsAnexo1.RADICADO_TEXTBOX,
+                executeSingleStringQuery("SELECT id FROM aseg_anexos1 aa ORDER BY RAND() LIMIT 1;"),
+                "//*[@id=\"frmAnexo1:tablaRegistros_data\"]/tr[1]/td[2]/span[2]",
+                "Radicado"
+        );
+
+        // Primer Apellido
+        filtrosUtils.applyAndValidateJustTextField(
+                locatorsAnexo1.PRIMER_APELLIDO_TEXTBOX,
+                executeSingleStringQuery("SELECT apellido1_nuevo FROM aseg_anexos1 aa ORDER BY RAND() LIMIT 1;"),
+                "//*[@id=\"frmAnexo1:tablaRegistros_data\"]/tr[1]/td[5]/span[2]",
+                "Primer Apellido"
+        );
+
+        // Segundo Apellido
+        filtrosUtils.applyAndValidateJustTextField(
+                locatorsAnexo1.SEGUNDO_APELLIDO_TEXTBOX,
+                executeSingleStringQuery("SELECT apellido2_nuevo FROM aseg_anexos1 aa WHERE apellido2_nuevo IS NOT NULL ORDER BY RAND() LIMIT 1;"),
+                "//*[@id=\"frmAnexo1:tablaRegistros_data\"]/tr[1]/td[6]/span[2]",
+                "Segundo Apellido"
+        );
+
+        // Primer nombre
+        filtrosUtils.applyAndValidateJustTextField(
+                locatorsAnexo1.PRIMER_NOMBRE_TEXTBOX,
+                executeSingleStringQuery("SELECT nombre1_nuevo FROM aseg_anexos1 aa WHERE nombre1_nuevo IS NOT NULL ORDER BY RAND() LIMIT 1;"),
+                "//*[@id=\"frmAnexo1:tablaRegistros_data\"]/tr[1]/td[7]/span[2]",
+                "Primer Nombre"
+        );
+
+        // Segundo Nombre
+        filtrosUtils.applyAndValidateJustTextField(
+                locatorsAnexo1.SEGUNDO_NOMBRE_TEXTBOX,
+                executeSingleStringQuery("SELECT nombre2_nuevo FROM aseg_anexos1 aa WHERE nombre2_nuevo IS NOT NULL ORDER BY RAND() LIMIT 1;"),
+                "//*[@id=\"frmAnexo1:tablaRegistros_data\"]/tr[1]/td[8]/span[2]",
+                "Segundo Nombre"
+        );
+
+        // Estado Actualizacion
+        List<String> estado = Arrays.asList(
+                "Pendiente", "Gestionado", "Rechazado", "--"
+        );
+        filtrosUtils.applyAndValidateDropdownFilter(
+                estado,
+                locatorsAnexo1.ESTADO_ACTUALIZACION_COMBOBOX,
+                "//*[@id=\"frmAnexo1:tablaRegistros_data\"]/tr[1]/td[9]/span[2]",
+                "Estado Actualizacion"
         );
     }
 

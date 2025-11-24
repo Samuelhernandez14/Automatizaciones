@@ -3,6 +3,8 @@ package Login;
 import com.microsoft.playwright.*;
 import com.microsoft.playwright.options.*;
 
+import static com.microsoft.playwright.assertions.PlaywrightAssertions.assertThat;
+
 public class Login {
 
     private Page page;
@@ -31,6 +33,7 @@ public class Login {
 
         // Esperar a que cargue la página principal
         page.waitForLoadState(LoadState.NETWORKIDLE);
+        assertThat(page.locator("#frmDashBoard div").filter(new Locator.FilterOptions().setHasText("Mensajesprueba MeloVer")).first()).isVisible();
         System.out.println("✅ Login exitoso");
     }
 
